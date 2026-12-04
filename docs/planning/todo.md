@@ -1864,7 +1864,9 @@ title: Analytics integration tests
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added AnalyticsIT covering D1-D3 and C2 across empty ranges, invalid range/days params, 23:30 vs 00:30 Asia/Kolkata day boundaries, and strict multi-customer isolation; mvnw verify -Dit.test=AnalyticsIT green (2/2 passed)
+completed: 2026-12-04
 depends: T4-013, T4-014
 requires: FR-ANA-01, FR-ANA-02, NFR-TST-01
 est: 100
