@@ -703,7 +703,7 @@ title: Authentication and RBAC integration tests
 owner: VK
 support: SK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T1-013, T1-014, T1-016, T1-009
 requires: NFR-TST-01, FR-AUTH-01, FR-AUTH-02, FR-AUTH-03, FR-AUTH-04, FR-AUTH-05
 est: 150
