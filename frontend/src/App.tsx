@@ -3,7 +3,7 @@ import { RequireRole } from './auth';
 import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
-import { AuditLogsPage } from './pages/admin';
+import { AuditLogsPage, RulesPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
 import { ProfilePage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
@@ -133,15 +133,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="rules"
-            element={
-              <PlaceholderPage
-                title="Detection Rules"
-                description="Configure rule weights, parameters, and thresholds."
-              />
-            }
-          />
+          <Route path="rules" element={<RulesPage />} />
           <Route
             path="cases"
             element={

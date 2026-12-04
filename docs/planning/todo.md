@@ -2261,7 +2261,9 @@ title: Admin detection rules page
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RulesPage.tsx with per-rule cards, weight-sum indicator, classification thresholds card, inline server validation, and 409 conflict reload; verified npm run lint and npm run build
+completed: 2026-12-04
 depends: T5-005, T3-015
 requires: FR-ADM-05, FR-CFG-01, FR-CFG-02
 est: 240
