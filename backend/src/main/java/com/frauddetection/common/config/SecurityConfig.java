@@ -1,5 +1,6 @@
 package com.frauddetection.common.config;
 
+import com.frauddetection.common.security.ActiveUserLookup;
 import com.frauddetection.common.security.CorsProperties;
 import com.frauddetection.common.security.JwtProperties;
 import com.frauddetection.common.security.JwtRoleAuthenticationConverter;
@@ -54,7 +55,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             ProblemAuthenticationEntryPoint authenticationEntryPoint,
-            ProblemAccessDeniedHandler accessDeniedHandler) throws Exception {
+            ProblemAccessDeniedHandler accessDeniedHandler,
+            ActiveUserLookup activeUserLookup) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
@@ -72,7 +74,7 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .authenticationEntryPoint(authenticationEntryPoint)
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(new JwtRoleAuthenticationConverter())))
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(new JwtRoleAuthenticationConverter(activeUserLookup))))
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(authenticationEntryPoint)
                         .accessDeniedHandler(accessDeniedHandler))

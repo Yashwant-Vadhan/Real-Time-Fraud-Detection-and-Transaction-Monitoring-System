@@ -129,4 +129,40 @@ class AuthLoginIT extends AbstractIntegrationTest {
                 .filteredOn(a -> a.getAction() == AuditAction.LOGIN_FAILURE)
                 .hasSizeGreaterThanOrEqualTo(2);
     }
+
+    @Test
+    void existingTokenStopsWorkingImmediatelyWhenUserIsDisabledAndLoginReturnsGeneric401() throws Exception {
+        registrationService.register(new RegisterRequest("Meera N", "meera.disabled@example.com", "Secret123", "Delhi"));
+
+        MvcResult loginRes = mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"meera.disabled@example.com\",\"password\":\"Secret123\"}"))
+                .andExpect(status().isOk())
+                .andReturn();
+        String token = (String) jsonParser.parseMap(loginRes.getResponse().getContentAsString()).get("accessToken");
+
+        // Token works before disabling
+        mockMvc.perform(get("/api/v1/auth/me")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("meera.disabled@example.com"));
+
+        // Disable user in database
+        User user = userRepository.findByEmailIgnoreCase("meera.disabled@example.com").orElseThrow();
+        user.setEnabled(false, Instant.now());
+        userRepository.saveAndFlush(user);
+
+        // Existing token immediately returns 401 on next request
+        mockMvc.perform(get("/api/v1/auth/me")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
+
+        // Subsequent login returns generic 401
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"meera.disabled@example.com\",\"password\":\"Secret123\"}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
+    }
 }

@@ -3,6 +3,7 @@ package com.frauddetection.auth.service;
 import com.frauddetection.auth.domain.User;
 import com.frauddetection.auth.domain.UserRole;
 import com.frauddetection.auth.repository.UserRepository;
+import com.frauddetection.common.security.ActiveUserLookup;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +22,7 @@ import java.util.stream.Collectors;
  * Read-only query facade exposing user summary data across module boundaries.
  */
 @Service
-public class UserQueryService {
+public class UserQueryService implements ActiveUserLookup {
 
     private static final int MAX_SEARCH_LIMIT = 200;
 
@@ -47,6 +48,17 @@ public class UserQueryService {
             boolean enabled,
             Instant lastLoginAt,
             Instant createdAt) {
+    }
+
+    /**
+     * Returns {@code true} if the user exists and is enabled.
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isActive(UUID userId) {
+        return userRepository.findById(userId)
+                .map(User::isEnabled)
+                .orElse(false);
     }
 
     /**

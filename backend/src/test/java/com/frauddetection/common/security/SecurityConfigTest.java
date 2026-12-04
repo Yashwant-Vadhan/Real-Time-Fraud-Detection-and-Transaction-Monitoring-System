@@ -7,6 +7,7 @@ import com.frauddetection.common.web.RequestIdFilter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
@@ -72,7 +73,13 @@ class SecurityConfigTest {
             DummyRoutesController.class
     })
     static class TestWebConfig {
+        @Bean
+        ActiveUserLookup activeUserLookup() {
+            return userId -> !DISABLED_USER_ID.equals(userId);
+        }
     }
+
+    private static final UUID DISABLED_USER_ID = UUID.fromString("00000000-0000-0000-0000-00000000dead");
 
     @Autowired
     private JwtTokenService jwtTokenService;
@@ -154,6 +161,16 @@ class SecurityConfigTest {
         String encoded = passwordEncoder.encode("TestPass123");
         assertThat(encoded).startsWith("$2a$04$");
         assertThat(passwordEncoder.matches("TestPass123", encoded)).isTrue();
+    }
+
+    @Test
+    void disabledUserTokenIsRejectedWith401() throws Exception {
+        String disabledToken = jwtTokenService.generateToken(DISABLED_USER_ID, "CUSTOMER");
+
+        mockMvc.perform(get("/api/v1/auth/me").header("Authorization", "Bearer " + disabledToken))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
     }
 
     @RestController

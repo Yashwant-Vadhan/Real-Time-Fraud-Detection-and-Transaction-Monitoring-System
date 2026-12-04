@@ -747,8 +747,9 @@ title: Reject disabled accounts on every request
 owner: YV
 support: SK
 priority: P1
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Added ActiveUserLookup port, updated JwtRoleAuthenticationConverter and SecurityConfig to reject disabled/missing accounts on every request, implemented ActiveUserLookup in UserQueryService, and verified with JwtRoleAuthenticationConverterTest, SecurityConfigTest (9/9), and AuthLoginIT/RbacIT/AuthorizationMatrixIT (11/11).
+completed: 2026-12-05
 depends: T1-013, T1-016
 requires: FR-AUTH-06
 est: 60
