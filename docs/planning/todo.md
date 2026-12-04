@@ -2561,7 +2561,8 @@ title: Define and assign the Fraud Detection Quality Gate
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: SONAR_TOKEN in .env is a Global Analysis Token (provisioning+scan only); creating and assigning the Fraud Detection Quality Gate requires SonarQube admin credentials or a User Token.
 depends: T6-004
 requires: DR-SNR-02
 est: 60
@@ -2904,7 +2905,9 @@ title: Pipeline stage 6 - test and coverage reports
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added Stage 6 (Coverage & test reports) and post { always } junit, jacoco, and archiveArtifacts steps to Jenkinsfile (commit 680489e). Verified on Jenkins build #50 (SUCCESS): JUnit pass=281 fail=0 skip=0, JaCoCo line=94% (3128/3319), artifacts=645.
+completed: 2026-12-04
 depends: T7-002, T6-003
 requires: DR-TST-01, DOC-04
 est: 60

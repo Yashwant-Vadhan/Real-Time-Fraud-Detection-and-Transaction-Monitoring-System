@@ -26,6 +26,7 @@ dist-ssr/
 
 # Testing & Analysis
 .scannerwork/
+.sonar/
 coverage/
 *.jtl
 jmeter.log
