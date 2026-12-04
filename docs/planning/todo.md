@@ -239,8 +239,9 @@ title: Environment and secrets policy
 owner: YV
 support: YW, SK
 priority: P0
-status: NOT_STARTED
-note: reassigned SK->YV: YV completing Phase 0 infrastructure and setup
+status: COMPLETED
+evidence: Verified all TECH_RULES s13.3 variables in .env.example have CHANGE_ME, documented secret generation, Jenkins credential IDs (sonar-token, artifactory-credentials, fraud-test-db) and scan checklist in docs/infra/SECRETS_POLICY.md, and ran git grep secret check with 0 real secrets found.
+completed: 2026-12-04
 depends: T0-001
 requires: NFR-SEC-01, DR-JEN-02
 est: 60
