@@ -2264,7 +2264,9 @@ title: Admin audit logs page
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented AuditLogsPage (actor, action, entityType, date range filters, pagination, expandable JSON details, loading/empty/error states) and wired /admin/audit-logs in App.tsx; npm run format, npm run lint, and npm run build green
+completed: 2026-12-04
 depends: T5-005, T4-010
 requires: FR-ADM-07, FR-AUD-02
 est: 90

@@ -3,6 +3,7 @@ import { RequireRole } from './auth';
 import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
+import { AuditLogsPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
 import { ProfilePage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
@@ -159,15 +160,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="audit-logs"
-            element={
-              <PlaceholderPage
-                title="Audit Logs"
-                description="Append-only security and administrative audit trail."
-              />
-            }
-          />
+          <Route path="audit-logs" element={<AuditLogsPage />} />
         </Route>
       </Route>
 
