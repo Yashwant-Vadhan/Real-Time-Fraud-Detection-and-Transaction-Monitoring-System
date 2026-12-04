@@ -1729,7 +1729,7 @@ title: Admin customer endpoints
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T4-001, T2-007
 requires: FR-CUS-02
 est: 150

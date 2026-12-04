@@ -9,9 +9,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -64,6 +66,28 @@ public class AlertQueryService {
     public long countOpenByCustomerId(UUID customerId) {
         return alertRepository.countByCustomerIdAndInvestigationStatus(
                 customerId, InvestigationStatus.UNDER_INVESTIGATION);
+    }
+
+    /**
+     * Counts total alerts for a single customer.
+     */
+    public long countByCustomerId(UUID customerId) {
+        return alertRepository.countByCustomerId(customerId);
+    }
+
+    /**
+     * Batch-counts alerts per customer id (TECH_RULES §3.2 rule 8).
+     */
+    public Map<UUID, Long> countByCustomerIds(Set<UUID> customerIds) {
+        if (customerIds == null || customerIds.isEmpty()) {
+            return Map.of();
+        }
+        Map<UUID, Long> counts = new HashMap<>(customerIds.size());
+        for (FraudAlertRepository.CustomerAlertCountProjection row :
+                alertRepository.countByCustomerIdIn(customerIds)) {
+            counts.put(row.getCustomerId(), row.getTotal());
+        }
+        return counts;
     }
 
     public List<InvestigationStatusHistory> findStatusHistory(UUID alertId) {

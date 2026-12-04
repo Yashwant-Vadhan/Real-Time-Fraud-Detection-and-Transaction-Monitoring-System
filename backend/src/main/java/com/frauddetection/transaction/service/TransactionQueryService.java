@@ -20,7 +20,12 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -85,5 +90,80 @@ public class TransactionQueryService {
     @Transactional(readOnly = true)
     public long countSimulatedByCustomerId(UUID customerId) {
         return transactionRepository.countByCustomerIdAndSourceNot(customerId, TransactionSource.MANUAL);
+    }
+
+    /**
+     * Batch-counts transactions per customer id (TECH_RULES §3.2 rule 8).
+     */
+    @Transactional(readOnly = true)
+    public Map<UUID, Long> countByCustomerIds(Set<UUID> customerIds) {
+        if (customerIds == null || customerIds.isEmpty()) {
+            return Map.of();
+        }
+        Map<UUID, Long> counts = new HashMap<>(customerIds.size());
+        for (TransactionRepository.CustomerCountProjection row :
+                transactionRepository.countByCustomerIdIn(customerIds)) {
+            counts.put(row.getCustomerId(), row.getTotal());
+        }
+        return counts;
+    }
+
+    /**
+     * Counts total transactions for a single customer.
+     */
+    @Transactional(readOnly = true)
+    public long countByCustomerId(UUID customerId) {
+        return transactionRepository.countByCustomerId(customerId);
+    }
+
+    /**
+     * Aggregates classification counts, status counts, and approved amount for one customer.
+     */
+    @Transactional(readOnly = true)
+    public CustomerTransactionStatsView getCustomerStats(UUID customerId) {
+        long normal = 0L;
+        long suspicious = 0L;
+        long highRisk = 0L;
+        for (TransactionRepository.ClassificationCountProjection row :
+                transactionRepository.countByRiskClassificationForCustomer(customerId)) {
+            switch (row.getClassification()) {
+                case NORMAL -> normal = row.getTotal();
+                case SUSPICIOUS -> suspicious = row.getTotal();
+                case HIGH_RISK -> highRisk = row.getTotal();
+            }
+        }
+
+        long approved = 0L;
+        long flagged = 0L;
+        long blocked = 0L;
+        for (TransactionRepository.StatusCountProjection row :
+                transactionRepository.countByStatusForCustomer(customerId)) {
+            switch (row.getStatus()) {
+                case APPROVED -> approved = row.getTotal();
+                case FLAGGED -> flagged = row.getTotal();
+                case BLOCKED -> blocked = row.getTotal();
+            }
+        }
+
+        BigDecimal totalApprovedAmount = transactionRepository
+                .sumAmountByCustomerIdAndStatus(customerId, TransactionStatus.APPROVED)
+                .setScale(2, RoundingMode.HALF_UP);
+
+        return new CustomerTransactionStatsView(
+                new ClassificationCounts(normal, suspicious, highRisk),
+                new StatusCounts(approved, flagged, blocked),
+                totalApprovedAmount);
+    }
+
+    public record ClassificationCounts(long normal, long suspicious, long highRisk) {
+    }
+
+    public record StatusCounts(long approved, long flagged, long blocked) {
+    }
+
+    public record CustomerTransactionStatsView(
+            ClassificationCounts byClassification,
+            StatusCounts byStatus,
+            BigDecimal totalApprovedAmount) {
     }
 }
