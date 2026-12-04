@@ -155,10 +155,12 @@ deliverables:
 ```task
 id: T0-004
 title: Docker Compose - PostgreSQL with three databases
-owner: YW
-support: SK
+owner: YV
+support: SK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Verified postgres:17.12 healthy on 127.0.0.1:5432, 3 DBs/roles created (frauddb/fraud_app, frauddb_test/fraud_test, sonarqube/sonar) with cross-DB CONNECT denied, and data persisted across docker compose down/up.
+completed: 2026-12-04
 depends: T0-001, T0-003
 requires: DR-INF-01, FR-DB-01
 est: 90
@@ -174,10 +176,11 @@ deliverables:
 ```task
 id: T0-005
 title: Docker Compose - SonarQube
-owner: YW
-support: SK
+owner: YV
+support: SK, YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-004
 requires: DR-INF-01, DR-SNR-01
 est: 90
@@ -193,10 +196,11 @@ deliverables:
 ```task
 id: T0-006
 title: Docker Compose - Artifactory OSS and Maven repository
-owner: YW
-support: SK
+owner: YV
+support: SK, YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001, T0-003
 requires: DR-INF-01, DR-ART-01
 est: 120
@@ -212,10 +216,11 @@ deliverables:
 ```task
 id: T0-007
 title: Docker Compose - Jenkins image and service
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001, T0-003
 requires: DR-INF-01, DR-JEN-01
 est: 150
@@ -231,10 +236,11 @@ deliverables:
 ```task
 id: T0-008
 title: Environment and secrets policy
-owner: SK
-support: YW
+owner: YV
+support: YW, SK
 priority: P0
 status: NOT_STARTED
+note: reassigned SK->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001
 requires: NFR-SEC-01, DR-JEN-02
 est: 60
@@ -250,10 +256,11 @@ deliverables:
 ```task
 id: T0-009
 title: Host setup guide for Windows with Docker Desktop and WSL2
-owner: YW
-support: VK, SK
+owner: YV
+support: VK, SK, YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001
 requires: DR-INF-02
 est: 60
@@ -269,10 +276,11 @@ deliverables:
 ```task
 id: T0-010
 title: Measure infrastructure footprint and document minimum requirements
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-004, T0-005, T0-006, T0-007
 requires: DR-INF-02
 est: 90
@@ -288,10 +296,11 @@ deliverables:
 ```task
 id: T0-011
 title: GitHub repository and Git workflow setup
-owner: VK
-support: YV, SK
+owner: YV
+support: SK, VK
 priority: P0
 status: NOT_STARTED
+note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001
 requires: DR-GIT-01
 est: 75
@@ -307,10 +316,11 @@ deliverables:
 ```task
 id: T0-013
 title: Phase 0 gate
-owner: YW
-support: YV, SK, VK
+owner: YV
+support: SK, VK, YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-002, T0-004, T0-005, T0-006, T0-007, T0-008, T0-009, T0-010, T0-011
 requires: DR-INF-01, DR-INF-02
 est: 45
@@ -328,10 +338,11 @@ deliverables:
 ```task
 id: T0-012
 title: Install and pin Postman and JMeter
-owner: VK
-support: YW
+owner: YV
+support: YW, VK
 priority: P1
 status: NOT_STARTED
+note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001
 requires: NFR-TST-03, NFR-PERF-01
 est: 45

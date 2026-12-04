@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+  CREATE ROLE fraud_app LOGIN PASSWORD '${FRAUD_DB_PASSWORD}';
+  CREATE ROLE fraud_test LOGIN PASSWORD '${FRAUD_TEST_DB_PASSWORD}';
+  CREATE ROLE sonar LOGIN PASSWORD '${SONAR_DB_PASSWORD}';
+
+  CREATE DATABASE frauddb OWNER fraud_app;
+  CREATE DATABASE frauddb_test OWNER fraud_test;
+  CREATE DATABASE sonarqube OWNER sonar;
+
+  REVOKE ALL ON DATABASE frauddb FROM PUBLIC;
+  REVOKE ALL ON DATABASE frauddb_test FROM PUBLIC;
+  REVOKE ALL ON DATABASE sonarqube FROM PUBLIC;
+
+  GRANT ALL PRIVILEGES ON DATABASE frauddb TO fraud_app;
+  GRANT ALL PRIVILEGES ON DATABASE frauddb_test TO fraud_test;
+  GRANT ALL PRIVILEGES ON DATABASE sonarqube TO sonar;
+EOSQL
