@@ -1903,7 +1903,9 @@ title: API client, types and formatters
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Implemented Axios apiClient with sessionStorage Bearer interceptor and 401 session-clear + /login redirect, RFC 7807 ApiError/parseApiError/toFieldErrorMap, queryKeys factory, per-module API clients covering all DESIGN s10 endpoints (A1-A4, C1-C16, D1-D19), complete strict TypeScript DTO types (zero any), tokenStorage, and INR/date/case-number formatters in utils/format.ts. Verified npm run format:check, npm run lint (no-explicit-any error rule), and npm run build (tsc -b && vite build) all passed.
+completed: 2026-12-04
 depends: T5-001, T1-013
 requires: FR-UI-01, NFR-SEC-02
 est: 120
