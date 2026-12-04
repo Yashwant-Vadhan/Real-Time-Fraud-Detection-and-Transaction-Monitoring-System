@@ -1036,7 +1036,9 @@ title: Phase 2 gate
 owner: YV
 support: SK, VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Phase 2 gate passed: ./mvnw -B -ntp clean verify green (60 unit tests + 79 ITs, 0 failures; JaCoCo LINE 1281/1383 92.6%, INSTRUCTION 5928/6377 93.0%); E2E against frauddb verified manual txn (201) + auto-sim (202 -> COMPLETED generated=2 -> totalElements=3); NoOpRiskEvaluator is sole RiskEvaluator (TEMPORARY/T3-012); 0 boundary/secret violations.
+completed: 2026-12-04
 depends: T2-001, T2-002, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010, T2-011, T2-012
 requires: FR-TXN-02, FR-SIM-03
 est: 45
