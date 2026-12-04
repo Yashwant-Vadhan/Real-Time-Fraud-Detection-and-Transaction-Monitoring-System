@@ -37,6 +37,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiError> handleApiException(ApiException ex, HttpServletRequest request) {
+        if (!ex.getErrors().isEmpty() && ex.getErrorCode() == ErrorCode.VALIDATION_ERROR) {
+            ApiError body = ApiError.validation(
+                    ex.getMessage(),
+                    request.getRequestURI(),
+                    resolveRequestId(),
+                    ex.getErrors());
+            return ResponseEntity.status(ErrorCode.VALIDATION_ERROR.status())
+                    .contentType(MediaType.APPLICATION_PROBLEM_JSON)
+                    .body(body);
+        }
         return problem(ex.getErrorCode(), ex.getMessage(), request);
     }
 

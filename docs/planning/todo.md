@@ -1307,7 +1307,9 @@ title: Rule configuration validator
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RuleConfigValidator (all DESIGN s6.8 parameter ranges, unknown-key rejection, cross-field baselineMaxSamples>=minHistoryCount, threshold validation) with field-level VALIDATION_ERROR support in ApiException/GlobalExceptionHandler, and RuleConfigValidatorTest; ./mvnw -B -ntp clean verify green (81 ITs passed)
+completed: 2026-12-04
 depends: T3-003
 requires: FR-RSK-04
 est: 120
