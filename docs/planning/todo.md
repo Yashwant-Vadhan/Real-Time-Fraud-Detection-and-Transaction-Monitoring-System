@@ -1836,7 +1836,7 @@ title: Frontend scaffold
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T1-020
 requires: FR-UI-01, NFR-USA-01
 est: 90
