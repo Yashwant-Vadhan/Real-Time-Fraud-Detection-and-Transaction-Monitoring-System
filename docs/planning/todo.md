@@ -1250,7 +1250,9 @@ title: Explanation builder, rule names and customer summaries
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RuleMetadata (rule names and customer summaries), ExplanationBuilder (deterministic DESIGN s6.7 template, capped note, rule-based indicator sentence), and ExplanationBuilderTest; ./mvnw -B -ntp clean verify green (80 ITs passed)
+completed: 2026-12-04
 depends: T3-001, T3-010
 requires: FR-RSK-03, FR-RSK-05
 est: 75
