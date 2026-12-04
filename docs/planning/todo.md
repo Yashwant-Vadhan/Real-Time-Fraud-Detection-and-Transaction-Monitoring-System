@@ -809,7 +809,9 @@ title: Risk assessment entity with typed JSON columns
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RiskClassification, RuleEvidenceSnapshot, TriggeredRuleSnapshot, AssessmentConfigSnapshot (typed jsonb records, no raw Map in public types), immutable RiskAssessment entity, append-only RiskAssessmentRepository, and RiskAssessmentRepositoryIT (round-trip jsonb + no delete/update methods); ./mvnw -B -ntp clean verify green (52 ITs passed)
+completed: 2026-12-04
 depends: T1-020
 requires: FR-RSK-03
 est: 90
