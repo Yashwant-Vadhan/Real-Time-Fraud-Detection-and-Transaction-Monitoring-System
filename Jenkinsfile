@@ -19,7 +19,15 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        checkout scm
+        sh '''
+          if [ ! -d .git ]; then
+            rm -rf ./* ./.[!.]* 2>/dev/null || true
+            GIT_DEFAULT_HASH=sha256 git clone --branch main --single-branch https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System.git .
+          else
+            git fetch origin main
+            git reset --hard origin/main
+          fi
+        '''
       }
     }
 
