@@ -2056,7 +2056,9 @@ title: My transactions page
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Built TransactionsPage (filterable by status, riskClassification, transactionType, from/to dates, sort; paginated table with RiskBadge, StatusBadge, and RiskScoreLabel carrying 'Risk score (rule-based indicator)' and 'Not a probability of fraud' tooltip; customer-only detail Drawer displaying customerSummary list, RiskScoreLabel, assessed timestamp, and alert link without any admin-only fields) and wired /customer/transactions in App.tsx. Verified Prettier clean on all T5-009 files, npm run lint (0 errors/warnings), and tsc -b && vite build (green in 1.07s).
+completed: 2026-12-04
 depends: T5-005, T3-013
 requires: FR-CDB-02
 est: 150

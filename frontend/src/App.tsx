@@ -5,7 +5,7 @@ import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import { AuditLogsPage, RulesPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
-import { ProfilePage, SimulatorPage } from './pages/customer';
+import { ProfilePage, SimulatorPage, TransactionsPage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -48,15 +48,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="transactions"
-            element={
-              <PlaceholderPage
-                title="My Transactions"
-                description="Transaction history with risk explanations."
-              />
-            }
-          />
+          <Route path="transactions" element={<TransactionsPage />} />
           <Route
             path="alerts"
             element={
