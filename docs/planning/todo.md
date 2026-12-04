@@ -724,7 +724,9 @@ title: Phase 1 gate
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Phase 1 gate passed: ./mvnw -B -ntp clean verify green (50 ITs + unit tests, 0 failures); packaged JAR booted against frauddb applying Flyway V1..V5 and returning /actuator/health UP; TECH_RULES s3.2 boundary check & secret scan 0 violations; JaCoCo baseline: LINE 560/631 (88.7%), INSTRUCTION 2420/2691 (89.9%), BRANCH 99/150 (66.0%), CLASS 51/51 (100.0%).
+completed: 2026-12-04
 depends: T1-001, T1-002, T1-003, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-019
 requires: FR-DB-01, NFR-MNT-01
 est: 45
