@@ -1,8 +1,11 @@
 package com.frauddetection.investigation.controller;
 
 import com.frauddetection.investigation.dto.AddNoteRequest;
+import com.frauddetection.investigation.dto.AdminAlertDetailResponse;
+import com.frauddetection.investigation.dto.ChangeAlertStatusRequest;
 import com.frauddetection.investigation.dto.InvestigationNoteView;
 import com.frauddetection.investigation.service.InvestigationNoteService;
+import com.frauddetection.investigation.service.InvestigationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,9 +24,13 @@ import java.util.UUID;
 public class AdminInvestigationController {
 
     private final InvestigationNoteService noteService;
+    private final InvestigationService investigationService;
 
-    public AdminInvestigationController(InvestigationNoteService noteService) {
+    public AdminInvestigationController(
+            InvestigationNoteService noteService,
+            InvestigationService investigationService) {
         this.noteService = noteService;
+        this.investigationService = investigationService;
     }
 
     @PostMapping("/{alertId}/notes")
@@ -34,5 +41,15 @@ public class AdminInvestigationController {
             @AuthenticationPrincipal Jwt jwt) {
         UUID adminId = UUID.fromString(jwt.getSubject());
         return noteService.addNote(alertId, adminId, request.note());
+    }
+
+    @PostMapping("/{alertId}/status")
+    public AdminAlertDetailResponse changeStatus(
+            @PathVariable UUID alertId,
+            @Valid @RequestBody ChangeAlertStatusRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        UUID adminId = UUID.fromString(jwt.getSubject());
+        return investigationService.changeStatus(
+                alertId, adminId, request.status(), request.findings(), request.reason());
     }
 }

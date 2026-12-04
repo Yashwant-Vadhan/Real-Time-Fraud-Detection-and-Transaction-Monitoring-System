@@ -1645,7 +1645,9 @@ title: Investigation state machine and status change
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudCase, FraudCaseRepository, InvestigationService.changeStatus, D7/D9 DTOs, AdminInvestigationController POST /status, InvestigationServiceTest (4/4) and InvestigationStatusIT (1/1)
+completed: 2026-12-04
 depends: T4-007, T4-001
 requires: FR-INV-01, FR-INV-03, FR-INV-04, FR-INV-05
 est: 180

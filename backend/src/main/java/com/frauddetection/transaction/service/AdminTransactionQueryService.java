@@ -120,6 +120,14 @@ public class AdminTransactionQueryService {
         return TransactionDetailResponse.forAdmin(tx, customerName, assessmentView, null);
     }
 
+    /**
+     * Returns total persisted transaction count for a customer profile.
+     */
+    @Transactional(readOnly = true)
+    public long countByCustomerId(UUID customerId) {
+        return transactionRepository.countByCustomerId(customerId);
+    }
+
     private static UUID parseUuidOrNull(String value) {
         if (value == null) {
             return null;

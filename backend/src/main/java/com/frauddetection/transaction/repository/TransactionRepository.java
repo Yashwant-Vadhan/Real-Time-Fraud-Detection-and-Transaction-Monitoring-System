@@ -23,6 +23,8 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID>,
 
     Optional<Transaction> findByIdAndCustomerId(UUID id, UUID customerId);
 
+    long countByCustomerId(UUID customerId);
+
     long countByCustomerIdAndSourceNot(UUID customerId, TransactionSource excludedSource);
 
     long countByCustomerIdAndTransactionTimestampGreaterThanEqual(UUID customerId, Instant windowStart);
