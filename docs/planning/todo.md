@@ -2583,7 +2583,9 @@ title: Fix SonarQube findings
 owner: YV
 support: SK, VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/sonarqube-findings-resolution.md (Quality Gate Fraud Detection Gate PASSED/OK, 0 open issues, 0 bugs, 0 vulnerabilities, 89.4% coverage, 282 tests)
+completed: 2026-12-04
 depends: T6-005
 requires: DR-SNR-01, DR-SNR-02
 est: 180

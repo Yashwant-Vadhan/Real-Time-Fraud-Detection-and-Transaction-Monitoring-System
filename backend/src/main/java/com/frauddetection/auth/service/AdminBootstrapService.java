@@ -19,14 +19,12 @@ import java.time.Instant;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Pattern;
 
 @Service
 @EnableConfigurationProperties(BootstrapAdminProperties.class)
 public class AdminBootstrapService {
 
     private static final Logger log = LoggerFactory.getLogger(AdminBootstrapService.class);
-    private static final Pattern BASIC_EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final PasswordPolicyValidator PASSWORD_POLICY = new PasswordPolicyValidator();
 
     private final UserRepository userRepository;
@@ -97,6 +95,20 @@ public class AdminBootstrapService {
             return false;
         }
         String trimmed = email.trim();
-        return !trimmed.isEmpty() && trimmed.length() <= 254 && BASIC_EMAIL.matcher(trimmed).matches();
+        if (trimmed.isEmpty() || trimmed.length() > 254) {
+            return false;
+        }
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (Character.isWhitespace(trimmed.charAt(i))) {
+                return false;
+            }
+        }
+        int at = trimmed.indexOf('@');
+        if (at <= 0 || at != trimmed.lastIndexOf('@') || at == trimmed.length() - 1) {
+            return false;
+        }
+        String domain = trimmed.substring(at + 1);
+        int dot = domain.indexOf('.');
+        return dot > 0 && dot < domain.length() - 1 && !domain.contains("..");
     }
 }

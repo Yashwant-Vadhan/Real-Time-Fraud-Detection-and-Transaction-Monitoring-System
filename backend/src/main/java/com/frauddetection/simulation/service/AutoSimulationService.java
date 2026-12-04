@@ -176,7 +176,7 @@ public class AutoSimulationService {
     @PreDestroy
     public void shutdown() {
         runs.values().forEach(run -> {
-            synchronized (run) {
+            synchronized (run.lock) {
                 if (run.state == AutoSimulationState.RUNNING) {
                     finishRun(run, AutoSimulationState.STOPPED, "Application shutdown.");
                 }
@@ -186,7 +186,7 @@ public class AutoSimulationService {
     }
 
     void executeTick(UUID customerId, RunState run) {
-        synchronized (run) {
+        synchronized (run.lock) {
             if (run.state != AutoSimulationState.RUNNING) {
                 return;
             }
@@ -262,6 +262,7 @@ public class AutoSimulationService {
     }
 
     static final class RunState {
+        final Object lock = new Object();
         final UUID userId;
         final String userEmail;
         final String registeredLocation;
@@ -289,15 +290,17 @@ public class AutoSimulationService {
             this.startedAt = startedAt;
         }
 
-        synchronized AutoSimulationStatusResponse toResponse() {
-            return new AutoSimulationStatusResponse(
-                    state,
-                    requested,
-                    generated,
-                    intervalSeconds,
-                    startedAt,
-                    finishedAt,
-                    lastError);
+        AutoSimulationStatusResponse toResponse() {
+            synchronized (lock) {
+                return new AutoSimulationStatusResponse(
+                        state,
+                        requested,
+                        generated,
+                        intervalSeconds,
+                        startedAt,
+                        finishedAt,
+                        lastError);
+            }
         }
     }
 }
