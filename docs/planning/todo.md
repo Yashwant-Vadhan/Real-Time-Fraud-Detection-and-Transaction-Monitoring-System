@@ -91,10 +91,12 @@ Effort is balanced by complexity and responsibility, not task count (run `worklo
 ```task
 id: T0-001
 title: Create repository skeleton and ignore rules
-owner: YW
-support: YV, VK
+owner: YV
+support: VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created repo skeleton (.gitkeep in 8 dirs), .gitignore, .editorconfig, and .env.example with CHANGE_ME placeholders
+completed: 2026-12-04
 depends: -
 requires: DR-GIT-01, NFR-SEC-01
 est: 60
@@ -110,10 +112,11 @@ deliverables:
 ```task
 id: T0-003
 title: Verify tool versions and availability, pin versions
-owner: YW
-support: YV
+owner: YV
+support: YW
 priority: P0
 status: NOT_STARTED
+note: reassigned YW->YV: YV taking over Phase 0 version pinning to unblock T0-002
 depends: -
 requires: DR-MVN-01, DR-ART-01, DR-SNR-01, DR-JEN-01, DR-INF-01
 est: 120
