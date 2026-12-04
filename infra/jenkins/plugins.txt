@@ -1,0 +1,8 @@
+workflow-aggregator
+git
+credentials
+credentials-binding
+sonar
+junit
+jacoco
+timestamper

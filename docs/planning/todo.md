@@ -220,8 +220,9 @@ title: Docker Compose - Jenkins image and service
 owner: YV
 support: VK, YW
 priority: P0
-status: NOT_STARTED
-note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
+status: COMPLETED
+evidence: Built fraud-jenkins:2.580.3-lts-jdk21 with plugins.txt and init admin Groovy script; verified healthy on 127.0.0.1:8090, admin auth OK, Temurin 21.0.13.1+2-LTS, postgres:5432 and sonarqube:9000 reachable by service name, and no docker.sock mount.
+completed: 2026-12-04
 depends: T0-001, T0-003
 requires: DR-INF-01, DR-JEN-01
 est: 150

@@ -54,11 +54,37 @@ services:
     networks:
       - frauddetection-net
 
+  jenkins:
+    build:
+      context: ./jenkins
+      dockerfile: Dockerfile
+    image: fraud-jenkins:2.580.3-lts-jdk21
+    container_name: fraud-jenkins
+    profiles: ["jenkins"]
+    restart: unless-stopped
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+      JENKINS_ADMIN_USER: ${JENKINS_ADMIN_USER:-admin}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?JENKINS_ADMIN_PASSWORD is required}
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8080/login"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    networks:
+      - frauddetection-net
+
 volumes:
   pgdata:
   sonar_data:
   sonar_extensions:
   sonar_logs:
+  jenkins_home:
 
 networks:
   frauddetection-net:
