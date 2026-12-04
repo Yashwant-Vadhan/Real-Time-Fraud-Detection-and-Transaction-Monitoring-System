@@ -705,7 +705,8 @@ title: Reject disabled accounts on every request
 owner: YV
 support: SK
 priority: P1
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T1-013, T1-016
 requires: FR-AUTH-06
 est: 60
@@ -723,7 +724,8 @@ title: Login throttling
 owner: SK
 support: YV
 priority: P1
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T1-013, T1-015
 requires: FR-AUTH-07
 est: 90
@@ -1761,7 +1763,8 @@ title: Enable and disable customer accounts
 owner: YV
 support: SK
 priority: P1
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T4-011, T1-017
 requires: FR-CUS-03
 est: 75
@@ -2249,7 +2252,8 @@ title: Customer enable and disable control
 owner: YV
 support: VK
 priority: P1
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T5-020, T4-012
 requires: FR-CUS-03
 est: 60
@@ -2613,7 +2617,8 @@ title: Expanded frontend component tests
 owner: YV
 support: VK
 priority: P2
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T6-018
 requires: OPT-TST-01, NFR-TST-04
 est: 180
@@ -2990,7 +2995,8 @@ title: Finalize README with real status
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T8-001, T8-002, T8-003, T8-004, T8-010
 requires: DOC-02
 est: 120
@@ -3008,7 +3014,8 @@ title: Project report - introduction, methodology, architecture, design
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T6-020
 requires: DOC-03
 est: 240
@@ -3042,7 +3049,8 @@ title: Project report - fraud engine, limitations and future work
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T6-020
 requires: DOC-03
 est: 150
@@ -3059,7 +3067,8 @@ title: Bring planning documents to final state
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T6-020, T7-015
 requires: DOC-01, NFR-MNT-02
 est: 90
@@ -3076,7 +3085,8 @@ title: Final acceptance walkthrough against PRD section 9
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T8-005, T8-006, T8-007, T8-008, T8-010, T8-011
 requires: DOC-01, DOC-04
 est: 120
@@ -3093,7 +3103,8 @@ title: Final repository hygiene and release tag
 owner: SK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T8-012
 requires: DR-GIT-01, NFR-SEC-01, NFR-MNT-02
 est: 60
@@ -3110,7 +3121,8 @@ title: Phase 8 gate
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T8-001, T8-002, T8-003, T8-004, T8-005, T8-006, T8-007, T8-008, T8-010, T8-011, T8-012, T8-013
 requires: DOC-01, DOC-02, DOC-03, DOC-04
 est: 30
@@ -3129,7 +3141,8 @@ title: Demonstration script and rehearsal
 owner: YV
 support: SK, VK, YW
 priority: P1
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T8-012
 requires: DOC-03
 est: 90
@@ -3146,7 +3159,8 @@ title: Document email notifications as a future enhancement
 owner: SK
 support: YV
 priority: P2
-status: NOT_STARTED
+status: BLOCKED
+note: out of scope: not needed for YW/VK tasks
 depends: T8-008
 requires: OPT-EML-01
 est: 30
