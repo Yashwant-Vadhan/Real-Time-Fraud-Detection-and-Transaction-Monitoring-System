@@ -1,16 +1,26 @@
 package com.frauddetection.customer;
 
+import com.frauddetection.audit.domain.AuditAction;
+import com.frauddetection.audit.repository.AuditLogRepository;
+import com.frauddetection.auth.dto.RegisterRequest;
+import com.frauddetection.auth.service.RegistrationService;
+import com.frauddetection.simulation.dto.AutoSimulationState;
+import com.frauddetection.simulation.service.AutoSimulationService;
 import com.frauddetection.support.AbstractIntegrationTest;
 import com.frauddetection.support.TestDataBuilders;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -21,6 +31,15 @@ class AdminCustomerControllerIT extends AbstractIntegrationTest {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private RegistrationService registrationService;
+
+    @Autowired
+    private AuditLogRepository auditLogRepository;
+
+    @Autowired
+    private AutoSimulationService autoSimulationService;
 
     @Test
     void enforcesAdminAuthorizationAndFiltersCustomersWithBatchCounts() throws Exception {
@@ -215,5 +234,71 @@ class AdminCustomerControllerIT extends AbstractIntegrationTest {
                 severity,
                 now,
                 now);
+    }
+
+    @Test
+    void disablesAndReEnablesCustomerStopsRunningSimulationAndAuditsChange() throws Exception {
+        UUID adminId = testData.insertUser(testData.user().admin().build());
+        String adminHeader = jwtHelper.bearerHeader(jwtHelper.tokenForAdmin(adminId));
+
+        var registered = registrationService.register(
+                new RegisterRequest("Neha S", "neha.status@example.test", "Secret123", "Bengaluru"));
+        UUID userId = registered.id();
+        UUID customerId = jdbcTemplate.queryForObject(
+                "SELECT id FROM customer_profiles WHERE user_id = ?", UUID.class, userId);
+        String customerHeader = jwtHelper.bearerHeader(jwtHelper.tokenForCustomer(userId));
+
+        // Customer token cannot call admin status endpoint (403)
+        mockMvc.perform(patch("/api/v1/admin/customers/{customerId}/status", customerId)
+                        .header("Authorization", customerHeader)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"enabled\":false}"))
+                .andExpect(status().isForbidden());
+
+        // Start automatic simulation before disabling
+        autoSimulationService.start(customerId, 5, 10);
+        assertThat(autoSimulationService.status(customerId).state()).isEqualTo(AutoSimulationState.RUNNING);
+
+        // Admin disables customer
+        mockMvc.perform(patch("/api/v1/admin/customers/{customerId}/status", customerId)
+                        .header("Authorization", adminHeader)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"enabled\":false}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(customerId.toString()))
+                .andExpect(jsonPath("$.enabled").value(false));
+
+        // Running simulation is stopped
+        assertThat(autoSimulationService.status(customerId).state()).isEqualTo(AutoSimulationState.STOPPED);
+
+        // Disabled customer's existing token fails immediately and login fails with 401
+        mockMvc.perform(get("/api/v1/auth/me").header("Authorization", customerHeader))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"neha.status@example.test\",\"password\":\"Secret123\"}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
+
+        // Admin re-enables customer -> login succeeds again
+        mockMvc.perform(patch("/api/v1/admin/customers/{customerId}/status", customerId)
+                        .header("Authorization", adminHeader)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"enabled\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true));
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"neha.status@example.test\",\"password\":\"Secret123\"}"))
+                .andExpect(status().isOk());
+
+        // Audit rows record before/after
+        var statusAudits = auditLogRepository.findAll().stream()
+                .filter(a -> a.getAction() == AuditAction.CUSTOMER_STATUS_CHANGED
+                        && customerId.toString().equals(a.getEntityId()))
+                .toList();
+        assertThat(statusAudits).hasSize(2);
+        assertThat(statusAudits.get(0).getDetails().toString()).contains("before").contains("after");
     }
 }

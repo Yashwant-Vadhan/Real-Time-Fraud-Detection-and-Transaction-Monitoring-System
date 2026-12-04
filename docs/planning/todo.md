@@ -1917,8 +1917,9 @@ title: Enable and disable customer accounts
 owner: YV
 support: SK
 priority: P1
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Implemented D15 PATCH /api/v1/admin/customers/{customerId}/status (UpdateCustomerStatusRequest, UserAccountStatusService, AdminCustomerStatusService, CustomerSimulationControlPort + AutoSimulationService.stopIfRunning, CUSTOMER_STATUS_CHANGED audit with before/after). Verified with AdminCustomerStatusServiceTest (2/2) and AdminCustomerControllerIT (3/3) + JaCoCo checks.
+completed: 2026-12-05
 depends: T4-011, T1-017
 requires: FR-CUS-03
 est: 75

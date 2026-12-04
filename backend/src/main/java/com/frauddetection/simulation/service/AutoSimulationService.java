@@ -6,6 +6,7 @@ import com.frauddetection.auth.service.UserQueryService;
 import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
 import com.frauddetection.customer.service.CustomerQueryService;
+import com.frauddetection.customer.service.CustomerSimulationControlPort;
 import com.frauddetection.simulation.dto.AutoSimulationState;
 import com.frauddetection.simulation.dto.AutoSimulationStatusResponse;
 import com.frauddetection.transaction.dto.ProcessTransactionCommand;
@@ -30,7 +31,7 @@ import java.util.concurrent.ScheduledFuture;
  * Manages bounded in-memory automatic transaction simulation runs per customer (DESIGN §7.4).
  */
 @Service
-public class AutoSimulationService {
+public class AutoSimulationService implements CustomerSimulationControlPort {
 
     private static final Logger log = LoggerFactory.getLogger(AutoSimulationService.class);
 
@@ -159,6 +160,23 @@ public class AutoSimulationService {
                 auditStop(customerId, run, "MANUAL_STOP");
             }
             return run.toResponse();
+        }
+    }
+
+    /**
+     * Stops an active automatic simulation run for {@code customerId} when the account is disabled.
+     */
+    @Override
+    public void stopIfRunning(UUID customerId) {
+        RunState run = runs.get(customerId);
+        if (run == null) {
+            return;
+        }
+        synchronized (run.lock) {
+            if (run.state == AutoSimulationState.RUNNING) {
+                finishRun(run, AutoSimulationState.STOPPED, "Customer account disabled.");
+                auditStop(customerId, run, "ACCOUNT_DISABLED");
+            }
         }
     }
 
