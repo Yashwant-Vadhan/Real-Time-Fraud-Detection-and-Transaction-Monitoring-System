@@ -2963,7 +2963,7 @@ title: Pipeline stages 9 and 10 - package and publish
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T7-004, T0-006
 requires: DR-ART-01, DR-JEN-02
 est: 150
