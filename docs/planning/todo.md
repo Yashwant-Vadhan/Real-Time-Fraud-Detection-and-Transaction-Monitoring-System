@@ -1860,7 +1860,9 @@ title: Design tokens and Tailwind configuration
 owner: VK
 support: YW
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Implemented frontend/src/styles/tokens.css and Tailwind v4 @theme in frontend/src/styles/index.css matching DESIGN s11.3 (colors, Inter font stack, 12/14/16/20/24/30px type scale, 4px spacing, 8px/12px radii, card shadow, 360/768/1024/1280 breakpoints, reduced-motion handling). Verified all 12 WCAG 2.1 contrast pairs >= 4.5:1 (min 4.51:1 for #b45309 on #fef3c7, max 17.85:1 for #0f172a on #ffffff); npm run format:check, npm run lint, and npm run build all passed.
+completed: 2026-12-04
 depends: T5-001
 requires: NFR-USA-01
 est: 60

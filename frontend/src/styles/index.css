@@ -1,16 +1,66 @@
 @import 'tailwindcss';
+@import './tokens.css';
 
-:root {
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
+@theme {
+  /* Colors (DESIGN.md §11.3) */
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-soft: #dbeafe;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+
+  --color-normal: #15803d;
+  --color-normal-soft: #dcfce7;
+  --color-suspicious: #b45309;
+  --color-suspicious-soft: #fef3c7;
+  --color-high-risk: #b91c1c;
+  --color-high-risk-soft: #fee2e2;
+  --color-info: #0369a1;
+  --color-info-soft: #e0f2fe;
+
+  /* Typography */
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  /* Radii & shadow */
+  --radius-base: 0.5rem;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 1px 3px 0 rgb(15 23 42 / 0.04);
+
+  /* Breakpoints: 360 / 768 / 1024 / 1280 */
+  --breakpoint-xs: 22.5rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
 }
 
-body {
-  margin: 0;
-  background-color: #f8fafc;
-  color: #0f172a;
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--color-text);
+    background-color: var(--color-background);
+  }
+
+  body {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
