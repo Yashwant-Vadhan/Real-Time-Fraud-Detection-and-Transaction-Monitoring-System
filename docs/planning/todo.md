@@ -1933,7 +1933,9 @@ title: Authentication context, layouts and routing
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Implemented AuthContext/AuthProvider (sessionStorage JWT hydration, 401 listener, login/logout), useAuth hook, RequireRole guard (unauthenticated -> /login, role mismatch -> /403), AuthLayout, responsive SidebarShell (persistent >= 1024px, focus-trapped Esc-closable slide-over drawer below 1024px), CustomerLayout, AdminLayout, ForbiddenPage (/403), NotFoundPage (*), and full DESIGN s11.2 route table in App.tsx. Verified npm run format:check, npm run lint (0 warnings/errors), and npm run build (tsc -b && vite build) all passed.
+completed: 2026-12-04
 depends: T5-003, T5-004
 requires: FR-UI-01, FR-AUTH-05
 est: 150
