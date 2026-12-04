@@ -3211,7 +3211,9 @@ title: Test evidence collection
 owner: VK
 support: YW
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Collected release test & coverage evidence on commit aae6113 (./mvnw -B -ntp clean verify on PostgreSQL 17.12 frauddb_test): Surefire 51 suites / 140 unit tests (0 failures), Failsafe 58 suites / 142 ITs (0 failures), Frontend Vitest 4 files / 17 tests (0 failures) = 299 automated tests passing. JaCoCo (221 classes): overall line 94.32% (3355/3557, target >=70%), instruction 94.08%, branch 72.60%, method 93.16%, fraud package 92.90% (497/535, target >=90%), risk package 96.50% (276/286, target >=90%); all 3 enforced JaCoCo checks passed. Archived docs/evidence/release-test-evidence.md and docs/evidence/jacoco-coverage.csv cross-referencing all completed P1 Postman, JMeter, SonarQube, EXPLAIN ANALYZE, and E2E evidence.
+completed: 2026-12-04
 depends: T6-020
 requires: DOC-04, DR-TST-01
 est: 60
