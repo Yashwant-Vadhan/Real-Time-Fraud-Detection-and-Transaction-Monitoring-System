@@ -108,6 +108,7 @@ pipeline {
         expression { return env.BRANCH_NAME == null || env.BRANCH_NAME == 'main' }
       }
       steps {
+        sleep time: 10, unit: 'SECONDS'
         timeout(time: 10, unit: 'MINUTES') {
           waitForQualityGate abortPipeline: true, credentialsId: 'sonar-token'
         }
