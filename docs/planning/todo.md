@@ -892,7 +892,7 @@ title: Customer transaction list and detail
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T2-004
 requires: FR-TXN-03, NFR-PERF-02
 est: 120
