@@ -1062,7 +1062,9 @@ title: Fraud rule SPI and domain types
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RuleCode, FraudRule, RuleContext, RuleResult, CandidateTransaction, CustomerSnapshot, HistoryEntry, ConfigSnapshot, TransactionHistoryPort in com.frauddetection.fraud.domain with zero imports from transaction; added FraudDomainTypesTest (3/3); ./mvnw -B -ntp clean verify green (79 ITs passed)
+completed: 2026-12-04
 depends: T2-013
 requires: FR-FD-06
 est: 75
