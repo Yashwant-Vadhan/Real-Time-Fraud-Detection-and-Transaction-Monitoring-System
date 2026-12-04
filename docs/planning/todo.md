@@ -1739,7 +1739,9 @@ title: Admin analytics endpoints
 owner: YW
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented read-only AnalyticsQueryRepository, AnalyticsProperties, AnalyticsService, and AdminAnalyticsController (D1 summary, D2 risk-distribution, D3 daily trend in Asia/Kolkata with zero-filled days), plus unit & integration tests; mvnw verify green (108 ITs passed, JaCoCo 166 classes)
+completed: 2026-12-04
 depends: T3-023, T4-001
 requires: FR-ANA-01
 est: 180
