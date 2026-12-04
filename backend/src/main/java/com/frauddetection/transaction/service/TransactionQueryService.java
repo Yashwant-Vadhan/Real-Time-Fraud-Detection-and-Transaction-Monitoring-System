@@ -7,6 +7,7 @@ import com.frauddetection.risk.dto.RiskAssessmentView;
 import com.frauddetection.risk.service.RiskAssessmentQueryService;
 import com.frauddetection.transaction.domain.RiskClassification;
 import com.frauddetection.transaction.domain.Transaction;
+import com.frauddetection.transaction.domain.TransactionSource;
 import com.frauddetection.transaction.domain.TransactionStatus;
 import com.frauddetection.transaction.domain.TransactionType;
 import com.frauddetection.transaction.dto.TransactionDetailResponse;
@@ -76,5 +77,13 @@ public class TransactionQueryService {
                 .findCustomerViewByTransactionId(tx.getId())
                 .orElse(null);
         return TransactionDetailResponse.forCustomer(tx, assessmentView, null);
+    }
+
+    /**
+     * Counts non-{@code MANUAL} (simulated) transactions created for {@code customerId}.
+     */
+    @Transactional(readOnly = true)
+    public long countSimulatedByCustomerId(UUID customerId) {
+        return transactionRepository.countByCustomerIdAndSourceNot(customerId, TransactionSource.MANUAL);
     }
 }

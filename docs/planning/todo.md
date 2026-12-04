@@ -955,7 +955,9 @@ title: Simulation limits, per-customer cap and limits endpoint
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented SimulationProperties (app.simulation.* bounds), TransactionQueryService.countSimulatedByCustomerId, SimulationCapService, and GET /api/v1/customer/simulator/limits; SimulationPropertiesTest and CustomerSimulatorLimitsIT passed against frauddb_test.
+completed: 2026-12-04
 depends: T2-008, T2-001
 requires: FR-SIM-03
 est: 75
