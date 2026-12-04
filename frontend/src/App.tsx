@@ -3,6 +3,7 @@ import { RequireRole } from './auth';
 import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
+import { LoginPage, RegisterPage } from './pages/auth';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -29,21 +30,8 @@ export function App() {
 
       {/* Public auth routes (DESIGN §11.2) */}
       <Route element={<AuthLayout />}>
-        <Route
-          path="/login"
-          element={
-            <PlaceholderPage title="Sign in" description="Login screen (implemented in T5-006)." />
-          }
-        />
-        <Route
-          path="/register"
-          element={
-            <PlaceholderPage
-              title="Create account"
-              description="Customer registration screen (implemented in T5-006)."
-            />
-          }
-        />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Route>
 
       {/* Customer routes (ROLE_CUSTOMER) */}

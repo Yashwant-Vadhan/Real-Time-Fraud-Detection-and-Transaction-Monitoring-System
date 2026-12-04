@@ -1957,7 +1957,9 @@ title: Login and register pages
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented LoginPage and RegisterPage (reference locations Select, password policy hint, inline RFC 7807 field errors including EMAIL_ALREADY_REGISTERED, no role/admin option) and wired routes in App.tsx; npm run lint, format:check, and tsc -b && vite build all passed.
+completed: 2026-12-04
 depends: T5-005, T1-012
 requires: FR-UI-01, FR-AUTH-01, FR-AUTH-02
 est: 90
