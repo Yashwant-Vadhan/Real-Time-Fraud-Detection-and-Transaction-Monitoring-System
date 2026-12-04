@@ -277,7 +277,7 @@ Backend `8080` and Vite dev server `5173` run on the developer machine, not in C
 
 ### 13.2 Rules
 1. Every service has a health check, a named volume, `restart: unless-stopped`, and secrets from `.env` (git-ignored). `.env.example` (committed) lists **every** variable with a placeholder `CHANGE_ME`.
-2. **Staged startup:** `docker compose --profile db up -d` first; add `sonar`, `artifactory`, `jenkins` as needed to save RAM. Minimum RAM/CPU and measured footprint are documented from `T0-010` (planning hypotheses only until measured: SonarQube ≈ 2–3 GB, Artifactory ≈ 2–3 GB, Jenkins ≈ 1 GB, PostgreSQL < 0.5 GB).
+2. **Staged startup:** `docker compose --profile db up -d` first; add `sonar`, `artifactory`, `jenkins` as needed to save RAM. Measured footprint from `T0-010` (`docker stats --no-stream` on 8C/16T, 15.29 GiB host / 7.401 GiB WSL2 limit): PostgreSQL `122.2 MiB` (peak `123.5 MiB`), Jenkins `411.1 MiB` (peak `526.9 MiB`), SonarQube `1.536 GiB` (peak `2.04 GiB`), Artifactory OSS `4.163 GiB` (`~6.23 GiB` combined idle). Minimum host: 16 GB RAM, 4 cores, 20 GB disk (details in `docs/infra/INFRASTRUCTURE_FOOTPRINT.md`).
 3. **WSL2:** SonarQube's Elasticsearch needs `vm.max_map_count ≥ 262144` (set via `.wslconfig`/kernel command line, documented in `T0-009`); cap WSL memory in `.wslconfig` so the host stays usable.
 4. PostgreSQL init creates databases and **separate roles**: `frauddb`/`fraud_app`, `frauddb_test`/`fraud_test`, `sonarqube`/`sonar` (D-12). Artifactory OSS uses its default embedded database unless T0-003 decides otherwise.
 5. Images are pinned to explicit tags — never `latest`.

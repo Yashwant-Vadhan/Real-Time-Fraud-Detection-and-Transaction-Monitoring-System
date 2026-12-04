@@ -283,8 +283,9 @@ title: Measure infrastructure footprint and document minimum requirements
 owner: YV
 support: VK, YW
 priority: P0
-status: NOT_STARTED
-note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
+status: COMPLETED
+evidence: Measured all 4 containers with docker stats --no-stream (postgres 122.2 MiB, jenkins 411.1 MiB, sonarqube 1.536 GiB, artifactory 4.163 GiB; ~6.23 GiB total); documented minimum host requirements and staged startup in docs/infra/INFRASTRUCTURE_FOOTPRINT.md and updated TECH_RULES s13.2.
+completed: 2026-12-04
 depends: T0-004, T0-005, T0-006, T0-007
 requires: DR-INF-02
 est: 90
@@ -300,11 +301,11 @@ deliverables:
 ```task
 id: T0-011
 title: GitHub repository and Git workflow setup
-owner: YV
-support: SK, VK
+owner: SK
+support: VK, YV
 priority: P0
 status: NOT_STARTED
-note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup
+note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup; reassigned YV->SK: Splitting remaining Phase 0 tasks 50/50 with SK for parallel work
 depends: T0-001
 requires: DR-GIT-01
 est: 75
@@ -342,11 +343,11 @@ deliverables:
 ```task
 id: T0-012
 title: Install and pin Postman and JMeter
-owner: YV
-support: YW, VK
+owner: SK
+support: YW, VK, YV
 priority: P1
 status: NOT_STARTED
-note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup
+note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup; reassigned YV->SK: Splitting remaining Phase 0 tasks 50/50 with SK for parallel work
 depends: T0-001
 requires: NFR-TST-03, NFR-PERF-01
 est: 45
