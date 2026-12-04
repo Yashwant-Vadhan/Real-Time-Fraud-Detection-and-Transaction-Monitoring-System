@@ -2197,7 +2197,9 @@ title: Simulator - fraud scenario panel
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudScenarioPanel (all 8 scenario catalogue cards with Run button, expectedRules vs triggeredRules comparison, generated transactions table, SCENARIO_NOT_READY wait-time message and SIMULATION_CAP_REACHED error banner) wired into SimulatorPage; npm run lint, prettier check on changed files, and tsc -b && vite build passed.
+completed: 2026-12-04
 depends: T5-012, T3-018
 requires: FR-SIM-02, FR-CDB-04
 est: 100

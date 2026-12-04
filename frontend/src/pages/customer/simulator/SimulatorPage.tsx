@@ -1,7 +1,7 @@
-import { FlaskConical, Info, PlayCircle, Send, Zap } from 'lucide-react';
+import { Info, PlayCircle, Send, Zap } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { Card } from '../../../components/ui';
 import { AutoSimulationPanel } from './AutoSimulationPanel';
+import { FraudScenarioPanel } from './FraudScenarioPanel';
 import { ManualTransactionPanel } from './ManualTransactionPanel';
 
 export type SimulatorTab = 'manual' | 'auto' | 'scenarios';
@@ -84,17 +84,7 @@ export function SimulatorPage() {
 
         {activeTab === 'auto' && <AutoSimulationPanel />}
 
-        {activeTab === 'scenarios' && (
-          <Card
-            title="Fraud Scenarios"
-            description="Run deterministic pre-built fraud scenarios to compare expected vs. triggered rules."
-          >
-            <div className="flex items-center gap-3 rounded-base border border-dashed border-border bg-background p-6 text-sm text-text-muted">
-              <FlaskConical className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              <span>Fraud scenario presets will appear here once enabled.</span>
-            </div>
-          </Card>
-        )}
+        {activeTab === 'scenarios' && <FraudScenarioPanel />}
       </div>
     </div>
   );
