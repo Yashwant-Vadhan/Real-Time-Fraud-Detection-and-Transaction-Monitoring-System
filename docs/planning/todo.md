@@ -1380,7 +1380,9 @@ title: Boundary and edge-case test suite for rules
 owner: VK
 support: SK
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Added RuleBoundaryScoringAndConfigTest (6 unit tests) and RuleBoundaryPostgresIT (6 real PostgreSQL ITs via JpaTransactionHistoryAdapter) covering every bullet of TECH_RULES 10.3 rules & config groups (strict limits, exact ms windows vs +1ms, tolerance 0% vs 5%, normalization, fallback vs minHistoryCount median & even HALF_UP rounding, approved-only baselines vs all-status repeat/frequency, registered location, disabled rule, >100 score cap, 29/30/59/60 thresholds, RuleConfigValidator min/max/outside/unknown key, optimistic-lock stale version conflict, and next-eval snapshot immutability). Verified ./mvnw -B -ntp clean verify on frauddb_test: 87 unit + 87 ITs green, 0 failures, JaCoCo OK.
+completed: 2026-12-04
 depends: T3-009, T3-004, T3-005, T3-006, T3-007, T3-008
 requires: NFR-TST-01, NFR-TST-02, FR-FD-01, FR-FD-02, FR-FD-03, FR-FD-04, FR-FD-05
 est: 180
