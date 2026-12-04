@@ -77,9 +77,29 @@ pipeline {
         }
       }
     }
+
+    stage('Coverage & test reports') {
+      steps {
+        sh '''
+          test -f backend/target/site/jacoco/jacoco.xml
+          ls backend/target/surefire-reports/*.xml >/dev/null
+          ls backend/target/failsafe-reports/*.xml >/dev/null
+        '''
+      }
+    }
   }
 
   post {
+    always {
+      junit allowEmptyResults: true, testResults: 'backend/target/surefire-reports/*.xml,backend/target/failsafe-reports/*.xml'
+      jacoco(
+        execPattern: 'backend/target/jacoco.exec',
+        classPattern: 'backend/target/classes',
+        sourcePattern: 'backend/src/main/java',
+        exclusionPattern: '**/FraudDetectionApplication.class,**/dto/**,**/package-info.class'
+      )
+      archiveArtifacts artifacts: 'backend/target/site/jacoco/**,backend/target/surefire-reports/*.xml,backend/target/failsafe-reports/*.xml', allowEmptyArchive: true
+    }
     failure {
       echo 'Pipeline failed. Inspect stage logs above for compilation, test, or coverage errors.'
     }
