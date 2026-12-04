@@ -2771,7 +2771,9 @@ title: Database performance checks
 owner: YW
 support: SK
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: Seeded 100,000 synthetic transactions across 100 customers (+10,000 risk_assessments and fraud_alerts) in PostgreSQL frauddb_test, ran EXPLAIN (ANALYZE, BUFFERS) across all 7 history-adapter queries, 3 list queries, and 3 analytics queries, verified all history/list queries use V2/V4 composite indexes (<7ms), recorded plans and slow-query timings in docs/evidence/db-explain-analyze.md, and restored clean V3 seed state.
+completed: 2026-12-04
 depends: T4-020
 requires: NFR-PERF-02, NFR-TST-03
 est: 150
