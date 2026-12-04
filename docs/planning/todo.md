@@ -2435,7 +2435,9 @@ title: Phase 5 gate
 owner: YV
 support: VK, YW, SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/phase-5-gate.md (npm ci, format:check, lint, build, 0 banned wording, 0 secrets)
+completed: 2026-12-04
 depends: T5-026
 requires: FR-UI-01, NFR-USA-01
 est: 45
