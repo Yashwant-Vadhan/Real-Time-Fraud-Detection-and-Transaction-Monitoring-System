@@ -3267,8 +3267,9 @@ title: Project report - introduction, methodology, architecture, design
 owner: YV
 support: SK
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: docs/report/01-introduction-methodology-architecture-design.md (problem, objectives, methodology, architecture/module design, V1-V5 DB design, security design, and processing pipeline)
+completed: 2026-12-04
 depends: T6-020
 requires: DOC-03
 est: 240
