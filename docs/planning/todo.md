@@ -2835,7 +2835,7 @@ title: Vitest and React Testing Library setup with core tests
 owner: VK
 support: YW
 priority: P2
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-027
 requires: NFR-TST-04, OPT-TST-01
 est: 180
