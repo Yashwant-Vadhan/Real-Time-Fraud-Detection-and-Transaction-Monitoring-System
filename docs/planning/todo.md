@@ -2739,7 +2739,9 @@ title: Concurrent simulation validation
 owner: YV
 support: VK
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented ConcurrentSimulationValidationIT and verified 20 concurrent auto-simulation runs completing cleanly, 21st concurrent run rejected with 409 SIMULATION_CAPACITY_REACHED, 6 parallel fraud scenarios producing deterministic expectedRulesTriggered=true results, bounded auto-sim-* thread count (<=20), and 0 live auto-sim-* threads + 0 active/awaiting Hikari connections after shutdown; documented in docs/evidence/concurrent-simulation-validation.md.
+completed: 2026-12-04
 depends: T4-020
 requires: NFR-TST-03, NFR-REL-01, NFR-REL-02
 est: 90
