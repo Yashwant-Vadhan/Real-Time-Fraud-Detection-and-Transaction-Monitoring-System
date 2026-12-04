@@ -69,3 +69,23 @@ docker compose -f infra/docker-compose.yml --env-file .env ps
 
 ### Issue 4: Artifactory slow startup / `linux/arm64` platform mismatch warning
 - **Fix:** Ensure `infra/docker-compose.yml` uses the `linux/amd64` image digest (`sha256:37206853...`) rather than the `arm64` child manifest.
+
+### Issue 5: PostgreSQL init script fails on Windows with `env: 'bash\r': No such file or directory`
+- **Symptom:** On first boot of `fraud-postgres`, `01-init-databases.sh` exits with code `127` (`env: 'bash\r': No such file or directory`), leaving only the default `postgres` database/role without `frauddb`, `frauddb_test`, `sonarqube`, or `artifactory` (which subsequently causes SonarQube to fail database startup).
+- **Cause:** Git on Windows (`core.autocrlf=true`) checked out `infra/postgres/init/01-init-databases.sh` with `CRLF` line endings before `.gitattributes` enforced `eol=lf`.
+- **Fix:**
+  1. Ensure `.gitattributes` is present (`*.sh text eol=lf`) and convert or re-checkout `infra/postgres/init/01-init-databases.sh` with LF line endings.
+  2. Reset the empty `pgdata` volume so PostgreSQL re-runs the init script:
+     ```powershell
+     docker compose -f infra/docker-compose.yml --env-file .env --profile db --profile sonar down -v
+     docker compose -f infra/docker-compose.yml --env-file .env --profile db up -d --wait
+     ```
+  3. Confirm all four databases (`frauddb`, `frauddb_test`, `sonarqube`, `artifactory`) and four roles (`fraud_app`, `fraud_test`, `sonar`, `artifactory`) exist via `docker exec fraud-postgres psql -U postgres -c "\l" -c "\du"`.
+
+## 6. Verification Log
+- **VK (Vishal Khanna) — 2026-12-04 (Windows 11, Docker Desktop 29.2.1, WSL2, 16 GB RAM, 12 logical CPUs):**
+  - Confirmed `vm.max_map_count = 262144` via `docker run --rm alpine sysctl vm.max_map_count`.
+  - Hit and resolved Issue 5 (Windows CRLF in `01-init-databases.sh`).
+  - Verified `db` profile healthy (`fraud-postgres`, `127.0.0.1:5432`) with all 4 databases (`frauddb`, `frauddb_test`, `sonarqube`, `artifactory`) and 4 isolated roles (`fraud_app`, `fraud_test`, `sonar`, `artifactory`).
+  - Verified `sonar` profile healthy (`fraud-sonarqube`, `127.0.0.1:9000`) returning `{"id":"AA2DD71C-AaJArG9jR-XhtfKSGuAg","version":"26.11.0.134175","status":"UP"}` from `http://localhost:9000/api/system/status`.
+  - Pending: SK confirmation on his machine to complete `T0-009`.

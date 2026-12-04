@@ -264,7 +264,7 @@ owner: YV
 support: VK, SK, YW
 priority: P0
 status: IN_PROGRESS
-note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
+note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup; VK verified on Windows/Docker Desktop/WSL2 (2026-12-04): vm.max_map_count=262144, fraud-postgres healthy on 127.0.0.1:5432 with frauddb/fraud_app, frauddb_test/fraud_test, sonarqube/sonar, artifactory/artifactory, fraud-sonarqube healthy on 127.0.0.1:9000 with status UP (v26.11.0.134175), documented Windows CRLF troubleshooting in HOST_SETUP.md; waiting on SK db confirmation.
 depends: T0-001
 requires: DR-INF-02
 est: 60
