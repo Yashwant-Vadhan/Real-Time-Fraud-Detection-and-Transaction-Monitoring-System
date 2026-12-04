@@ -301,11 +301,11 @@ deliverables:
 ```task
 id: T0-011
 title: GitHub repository and Git workflow setup
-owner: SK
-support: VK, YV
+owner: YV
+support: VK, SK
 priority: P0
-status: NOT_STARTED
-note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup; reassigned YV->SK: Splitting remaining Phase 0 tasks 50/50 with SK for parallel work
+status: IN_PROGRESS
+note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup; reassigned YV->SK: Splitting remaining Phase 0 tasks 50/50 with SK for parallel work; reassigned SK->YV: YV completing T0-011 GitHub workflow and PR template
 depends: T0-001
 requires: DR-GIT-01
 est: 75
@@ -3336,3 +3336,4 @@ Proposed corrections found while reviewing PRD.md and DESIGN.md against the fina
 | CD-011 | DESIGN D-12 | The shared PostgreSQL does not cover Artifactory's database. | Artifactory OSS uses its default embedded database unless T0-003 decides otherwise. | APPROVED |
 | CD-012 | Phase gates | Strict phase gates would idle DevOps and frontend members. | Allow the parallel tracks stated in section 1 (frontend foundation after T1-020; pipeline build-out after T1-020; Phase 6 backend quality after T4-020). | APPROVED |
 | CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Verified at T0-003: Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API). Accept JUnit `6.0.3` from the Boot BOM without overriding BOM versions. | APPROVED |
+| CD-014 | TECH_RULES 11.4, T0-011 | GitHub Free personal repository does not block direct pushes to `main` by default until rulesets/collaborator PRs are active. | Enforce PR + supporting-member review by team rule during Phase 0 bootstrap and enable GitHub branch protection ruleset on `main` once all 4 members have repo access. | APPROVED |
