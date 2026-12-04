@@ -46,8 +46,8 @@ Versions below are the **planning baseline**. Task `T0-003` verifies availabilit
 | Frontend | React 19, TypeScript (strict), Vite | current | `react 19.3.1`, `typescript 7.0.2`, `vite 8.4.1` | D-02 |
 | Frontend libs | React Router, TanStack Query, Axios, Tailwind CSS, Recharts, lucide-react | current | `react-router-dom 7.18.7`, `@tanstack/react-query 5.108.4`, `axios 1.22.0`, `tailwindcss 4.3.5`, `recharts 3.11.3`, `lucide-react 1.87.0` | No other UI library without approval |
 | Frontend tests (P2) | Vitest + React Testing Library | current | `vitest 5.1.2`, `@testing-library/react 16.3.3` | |
-| API testing (P1) | Postman | current | verified at `T0-012` | Collection stored in repo |
-| Performance (P1) | Apache JMeter | 5.6.x | `5.6.3` | Plans stored in repo |
+| API testing (P1) | Postman | current | `11.70.6` (verified at `T0-012`) | Collection stored in repo |
+| Performance (P1) | Apache JMeter | 5.6.x | `5.6.3` (non-GUI verified at `T0-012`) | Plans stored in repo |
 
 **Backend dependencies allowed (Maven):** `spring-boot-starter-web`, `-validation`, `-data-jpa`, `-security`, `-oauth2-resource-server`, `-actuator`, `-test`, `spring-security-test`, `postgresql`, `flyway-core`, `flyway-database-postgresql`. **Not allowed without a decision:** Lombok, MapStruct, ArchUnit, Testcontainers, H2, springdoc/Swagger, Kafka/RabbitMQ, Redis, any ML library, any email library.
 

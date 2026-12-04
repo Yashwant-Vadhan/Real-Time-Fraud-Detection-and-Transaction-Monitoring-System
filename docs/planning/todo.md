@@ -347,8 +347,9 @@ title: Install and pin Postman and JMeter
 owner: SK
 support: YW, VK, YV
 priority: P1
-status: NOT_STARTED
-note: reassigned VK->YV: YV completing Phase 0 infrastructure and setup; reassigned YV->SK: Splitting remaining Phase 0 tasks 50/50 with SK for parallel work
+status: COMPLETED
+evidence: Verified Postman 11.70.6, installed Microsoft OpenJDK 21.0.13.1+2-LTS and Apache JMeter 5.6.3, ran trivial JMeter plan in non-GUI mode (1 sample, 0% error, JTL written), and pinned versions in TECH_RULES section 2
+completed: 2026-12-04
 depends: T0-001
 requires: NFR-TST-03, NFR-PERF-01
 est: 45
