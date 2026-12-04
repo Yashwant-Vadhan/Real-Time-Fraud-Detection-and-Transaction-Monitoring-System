@@ -1457,7 +1457,7 @@ title: Concurrency integration test
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T3-012
 requires: NFR-REL-01, NFR-TST-01
 est: 120
