@@ -2312,7 +2312,9 @@ title: Admin customers pages
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented admin CustomersPage (search q, enabled filter, batch transactionCount/alertCount table, pagination) and CustomerDetailPage (profile metadata, stat cards, byClassification and byStatus breakdowns, filterable D14 transaction history table) wired into App.tsx; npm run lint, prettier check on changed files, and tsc -b && vite build passed.
+completed: 2026-12-04
 depends: T5-005, T4-011
 requires: FR-ADM-04, FR-CUS-02
 est: 150

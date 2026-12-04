@@ -7,6 +7,8 @@ import {
   AlertDetailPage,
   AlertsPage as AdminAlertsPage,
   AuditLogsPage,
+  CustomerDetailPage,
+  CustomersPage,
   OverviewPage as AdminOverviewPage,
   RulesPage,
   TransactionsPage as AdminTransactionsPage,
@@ -67,21 +69,8 @@ export function App() {
           <Route path="transactions" element={<AdminTransactionsPage />} />
           <Route path="alerts" element={<AdminAlertsPage />} />
           <Route path="alerts/:alertId" element={<AlertDetailPage />} />
-          <Route
-            path="customers"
-            element={
-              <PlaceholderPage title="Customers" description="Customer directory and statistics." />
-            }
-          />
-          <Route
-            path="customers/:customerId"
-            element={
-              <PlaceholderPage
-                title="Customer Detail"
-                description="Customer statistics and transaction history."
-              />
-            }
-          />
+          <Route path="customers" element={<CustomersPage />} />
+          <Route path="customers/:customerId" element={<CustomerDetailPage />} />
           <Route path="rules" element={<RulesPage />} />
           <Route
             path="cases"
