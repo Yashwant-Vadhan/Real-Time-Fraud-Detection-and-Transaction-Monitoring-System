@@ -577,7 +577,9 @@ title: Security framework - filter chain, JWT, RBAC, CORS
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented SecurityConfig (DESIGN s4.2 routes, stateless JWT HS256, JSON 401/403 Problem handlers, exact-origin CORS, nosniff/DENY/no-store headers, BCryptEncoder), JwtProperties (>= 32-byte startup check), JwtTokenService, and JwtRoleAuthenticationConverter; ./mvnw -B -ntp test passed (23 tests, 0 failures).
+completed: 2026-12-04
 depends: T1-010
 requires: FR-AUTH-05, NFR-SEC-03, NFR-SEC-01
 est: 180
