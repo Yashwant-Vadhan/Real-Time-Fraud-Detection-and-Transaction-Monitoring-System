@@ -1376,7 +1376,7 @@ title: Boundary and edge-case test suite for rules
 owner: VK
 support: SK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T3-009, T3-004, T3-005, T3-006, T3-007, T3-008
 requires: NFR-TST-01, NFR-TST-02, FR-FD-01, FR-FD-02, FR-FD-03, FR-FD-04, FR-FD-05
 est: 180
