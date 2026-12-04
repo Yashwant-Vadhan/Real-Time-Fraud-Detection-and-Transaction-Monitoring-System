@@ -600,7 +600,9 @@ title: Audit write module
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented AuditAction (14 DESIGN s9 actions), append-only AuditLog entity, AuditLogRepository (no update/delete), AuditDetailsSanitizer, AuditCommand, AuditService (record + REQUIRES_NEW recordInNewTransaction), AuditDetailsSanitizerTest, AuditServiceTest, AuditServiceIT; ./mvnw -B -ntp clean verify green (20 ITs passed)
+completed: 2026-12-04
 depends: T1-007
 requires: FR-AUD-01
 est: 90
