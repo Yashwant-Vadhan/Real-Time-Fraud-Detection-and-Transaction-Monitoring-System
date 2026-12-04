@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.Map;
@@ -26,12 +27,14 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Authenticates users, issues JWT access tokens, and resolves {@code /auth/me}.
+ * Authenticates users, issues JWT access tokens, enforces login throttling, and resolves {@code /auth/me}.
  */
 @Service
 public class LoginService {
 
     private static final String INVALID_CREDENTIALS_MESSAGE = "Invalid email or password.";
+    private static final int MAX_FAILED_ATTEMPTS = 5;
+    private static final Duration LOCK_DURATION = Duration.ofMinutes(15);
 
     private final UserRepository userRepository;
     private final CustomerQueryService customerQueryService;
@@ -61,9 +64,9 @@ public class LoginService {
     }
 
     /**
-     * Authenticates a user by email and password, updating {@code lastLoginAt} and auditing the outcome.
+     * Authenticates a user by email and password, enforcing 5-failure lockout and auditing the outcome.
      */
-    @Transactional
+    @Transactional(noRollbackFor = ApiException.class)
     public LoginResponse login(LoginRequest request) {
         String normalizedEmail = request.email().trim().toLowerCase(Locale.ROOT);
         Optional<User> maybeUser = userRepository.findByEmailIgnoreCase(normalizedEmail);
@@ -76,13 +79,27 @@ public class LoginService {
         }
 
         User user = maybeUser.get();
+        Instant now = clock.instant();
+        if (user.getLockedUntil() != null && user.getLockedUntil().isAfter(now)) {
+            recordFailure(user.getId(), user.getEmail(), user.getRole().name());
+            throw new ApiException(
+                    ErrorCode.ACCOUNT_LOCKED,
+                    "Account is temporarily locked due to repeated failed login attempts.");
+        }
+
         boolean passwordMatches = passwordEncoder.matches(request.password(), user.getPasswordHash());
-        if (!user.isEnabled() || !passwordMatches) {
+        if (!user.isEnabled()) {
+            recordFailure(user.getId(), user.getEmail(), user.getRole().name());
+            throw new ApiException(ErrorCode.INVALID_CREDENTIALS, INVALID_CREDENTIALS_MESSAGE);
+        }
+        if (!passwordMatches) {
+            recordFailedAttempt(user, now);
             recordFailure(user.getId(), user.getEmail(), user.getRole().name());
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS, INVALID_CREDENTIALS_MESSAGE);
         }
 
-        Instant now = clock.instant();
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
         user.setLastLoginAt(now);
         user.setUpdatedAt(now);
         userRepository.save(user);
@@ -126,6 +143,29 @@ public class LoginService {
                 user.getEmail(),
                 user.getRole().name(),
                 customerId);
+    }
+
+    private void recordFailedAttempt(User user, Instant now) {
+        int baseAttempts = (user.getLockedUntil() != null && !user.getLockedUntil().isAfter(now))
+                ? 0
+                : user.getFailedLoginAttempts();
+        int nextAttempts = baseAttempts + 1;
+        user.setFailedLoginAttempts(nextAttempts);
+        user.setUpdatedAt(now);
+
+        if (nextAttempts >= MAX_FAILED_ATTEMPTS) {
+            Instant lockedUntil = now.plus(LOCK_DURATION);
+            user.setLockedUntil(lockedUntil);
+            userRepository.save(user);
+            auditService.record(AuditCommand.system(
+                    AuditAction.ACCOUNT_LOCKED,
+                    "USER",
+                    user.getId().toString(),
+                    Map.of("email", user.getEmail(), "lockedUntil", lockedUntil.toString())));
+        } else {
+            user.setLockedUntil(null);
+            userRepository.save(user);
+        }
     }
 
     private void recordFailure(UUID userId, String email, String role) {

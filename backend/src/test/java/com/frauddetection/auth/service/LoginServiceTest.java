@@ -178,4 +178,32 @@ class LoginServiceTest {
         assertThat(adminMe.customerId()).isNull();
         assertThat(adminMe.role()).isEqualTo("ADMIN");
     }
+
+    @Test
+    void fifthFailureLocksAccountAndSixthAttemptThrows429EvenWithRightPassword() {
+        UUID userId = UUID.randomUUID();
+        User user = new User(
+                userId,
+                "Asha",
+                "asha@example.com",
+                passwordEncoder.encode("Secret123"),
+                UserRole.CUSTOMER,
+                true,
+                NOW);
+        user.setFailedLoginAttempts(4);
+        when(userRepository.findByEmailIgnoreCase("asha@example.com")).thenReturn(Optional.of(user));
+
+        assertThatThrownBy(() -> loginService.login(new LoginRequest("asha@example.com", "Wrong123")))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).getErrorCode())
+                .isEqualTo(ErrorCode.INVALID_CREDENTIALS);
+
+        assertThat(user.getFailedLoginAttempts()).isEqualTo(5);
+        assertThat(user.getLockedUntil()).isEqualTo(NOW.plusSeconds(900));
+
+        assertThatThrownBy(() -> loginService.login(new LoginRequest("asha@example.com", "Secret123")))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).getErrorCode())
+                .isEqualTo(ErrorCode.ACCOUNT_LOCKED);
+    }
 }

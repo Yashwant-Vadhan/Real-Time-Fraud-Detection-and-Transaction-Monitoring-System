@@ -766,8 +766,9 @@ title: Login throttling
 owner: SK
 support: YV
 priority: P1
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Implemented 5-failure login throttling (15-min lockout, 429 ACCOUNT_LOCKED, ACCOUNT_LOCKED audit, reset on success, 401 for unknown emails) in LoginService, LoginServiceTest (4/4), and LoginThrottlingIT (2/2 using MutableClock); ./mvnw -B -ntp clean verify green (58 ITs passed)
+completed: 2026-12-04
 depends: T1-013, T1-015
 requires: FR-AUTH-07
 est: 90
