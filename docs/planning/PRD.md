@@ -267,7 +267,7 @@ All comparisons use `BigDecimal`; timestamps are the server-assigned transaction
 
 **Scoring:** `rawScore = Σ weight` of triggered **enabled** rules; `riskScore = min(100, rawScore)`. **Classification:** `riskScore < suspiciousMin → NORMAL`; `suspiciousMin ≤ riskScore < highRiskMin → SUSPICIOUS`; `riskScore ≥ highRiskMin → HIGH_RISK`. **Status:** NORMAL→APPROVED, SUSPICIOUS→FLAGGED, HIGH_RISK→BLOCKED.
 
-**Consequences of the initial values (worked examples):**
+**Consequences of the initial values (worked examples — scoring-unit arithmetic per CD-007; end-to-end `HIGH_VALUE` alone requires a high-spend history, whereas a new customer also triggers `UNUSUAL_SPENDING` → 50):**
 * Location alone = 15 → Normal/Approved (location alone never proves fraud, FR-FD-04).
 * High value alone = 30 → Suspicious/Flagged. High value + unusual location = 45 → Suspicious.
 * High value + repeated + unusual spending = 75 → High-risk/Blocked. All five = 100 (raw 100, no capping needed at defaults).
@@ -373,10 +373,10 @@ Email/SMS/push notifications · explicit, authorized and audited **release of bl
 
 | Member | Code | Core ownership | Additional ownership |
 |---|---|---|---|
-| Yashwant Vadhan | YV | **Core:** fraud rule engine, scoring, processing pipeline, simulation core, detection-rules UI | Phase validation gates for fraud, docs on methodology |
-| Sushil Kumar | SK | **Core:** security/auth, database schema/migrations, alerts, investigation, cases, audit | Artifactory, Jenkins–Sonar integration, alert UI |
-| Yaashwanth | YW | — | DevOps infrastructure (Compose, Jenkins, SonarQube), admin analytics, admin UI pages, JMeter |
-| Vishal Khanna | VK | — | Frontend foundation and customer experience, transaction APIs, Postman, README/screenshots |
+| Yashwant Vadhan | YV | **Core:** architecture, transaction pipeline, security/auth, simulation, integration | Phase gates, methodology & planning docs |
+| Sushil Kumar | SK | **Core:** fraud rule engine, scoring, database schema/migrations, alerts, investigation, audit | Alert & investigation UI, security/env policy |
+| Yaashwanth | YW | — | DevOps & CI/CD (Docker, Maven, Jenkins, SonarQube, Artifactory), admin analytics & admin UI |
+| Vishal Khanna | VK | — | Quality engineering & delivery (test strategy, Postman, JMeter, React frontend foundation, customer UI, validation, README/screenshots) |
 
 **Handoff to Antigravity.** These five documents are the **source of truth**. Antigravity must not re-interpret ambiguous requirements; it must follow the working protocol in TECH_RULES §17: use `python docs/planning/next_task.py next --member <CODE>` to receive exactly one eligible task (with its dependencies satisfied, owner available, highest priority), implement only that task, verify its acceptance criteria, then run `done`. Ambiguities are recorded in the Change & Decision Log at the end of `todo.md` and raised to the team — never silently resolved.
 

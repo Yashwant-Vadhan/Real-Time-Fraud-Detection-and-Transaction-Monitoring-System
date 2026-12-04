@@ -98,7 +98,7 @@ Single `@Transactional` method (one DB transaction):
 Any exception rolls back everything (no orphan assessment/alert).
 
 ### 3.2 Concurrency
-The row lock in step 1 guarantees that two concurrent requests for the same customer see each other's committed history in order, so frequency/repeat counts are deterministic. Different customers do not block each other. Lock timeout: `javax`/Hibernate lock timeout 10 s → 503 `PROCESSING_BUSY`. Verified by `T3-021`.
+The row lock in step 1 guarantees that two concurrent requests for the same customer see each other's committed history in order, so frequency/repeat counts are deterministic. Different customers do not block each other. Lock timeout: `jakarta` + `SET LOCAL lock_timeout = '10s'` (TECH_RULES §6.8) → 503 `PROCESSING_BUSY`. Verified by `T3-021`.
 
 ### 3.3 Temporary stub (Phase 2 only)
 Before Phase 3, `TransactionProcessingService` calls a `RiskEvaluator` port implemented by `NoOpRiskEvaluator` (score 0, NORMAL, APPROVED). It is explicitly temporary and **must be deleted in `T3-012`**; it is never to be presented as completed detection.
@@ -653,35 +653,35 @@ All environment variables, profiles and ports are defined in [TECH_RULES.md §13
 ---
 
 ## 14. Decision Log
-Status for every entry: **PROPOSED DEFAULT** until confirmed in `T0-002` (then update this table). "Alternative" shows what the team may choose instead; a change requires updating all five documents.
+All entries below were reviewed and **CONFIRMED** in `T0-002` (incorporating `T0-003` verification findings and `CD-001`–`CD-013`).
 
-| ID | Decision | Rationale | Alternative |
-|---|---|---|---|
-| D-01 | Spring Boot **4.1.x** (Java 21); verify at T0-003 which JUnit generation the Boot BOM provides (spec says JUnit 5) and pin JUnit Jupiter 5.x via the Maven property if compatible | 3.5 reached end of OSS support on 2026-06-30; 4.0 OSS support ends 2026-12-31 | Spring Boot 3.5.x (EOL) or accept JUnit 6 (same Jupiter API) with a documented note |
-| D-02 | Frontend in **TypeScript** | Types mirror API DTOs, fewer agent errors | Plain JavaScript |
-| D-03 | JWT via Spring Security OAuth2 Resource Server (Nimbus), HS256, 60 min, no refresh token, token in `sessionStorage` | First-party Spring libraries, fewer dependencies | jjwt; httpOnly cookie + CSRF |
-| D-04 | Registration also collects `registeredLocation` | Required by FR-FD-04; spec lists only name/email/password for registration | Default location "Chennai" editable later (needs profile editing) |
-| D-05 | New alerts start as `UNDER_INVESTIGATION` (no separate NEW state) | Spec defines exactly three statuses | Add `NEW` (needs approval) |
-| D-06 | `fraud_cases` row created at first final decision, mirrored afterwards | Gives a persistent case record without extra statuses | Create case with every alert |
-| D-07 | No release/unblock feature; false positive never changes transaction status | Spec makes release optional and requires explicit audited design | Implement audited release later |
-| D-08 | Baselines and known locations use **approved** transactions only; repeat/frequency use all statuses | Prevents fraud from poisoning "normal"; attempts are the signal for rate rules | Use all statuses everywhere |
-| D-09 | Per-customer `PESSIMISTIC_WRITE` lock on `customer_profiles` row during screening | Deterministic concurrent behaviour, simple | Advisory locks; optimistic retry |
-| D-10 | Integration tests run against PostgreSQL DB `frauddb_test` on the Compose instance | Honors "no in-memory DB"; avoids Docker-in-Docker for Jenkins | Testcontainers |
-| D-11 | Flyway SQL lives in `database/migrations/`, copied into the JAR by Maven resources | Matches mandated repo structure and keeps one source | Duplicate under `backend/src/main/resources` |
-| D-12 | One PostgreSQL container hosts `frauddb`, `frauddb_test`, `sonarqube` (separate DBs/users) | Fewer containers, less RAM | Separate Postgres per tool |
-| D-13 | Artifactory repository `fraud-detection-maven-local`; publish `1.0.0-SNAPSHOT` from `main` | Single Maven repo is sufficient for the lab | Separate release/snapshot repos |
-| D-14 | Jenkins triggered by SCM polling (`H/5 * * * *`) or manually | Local Jenkins cannot receive GitHub webhooks | ngrok/webhook tunnel |
-| D-15 | Auto-simulation runs are in-memory (lost on restart) and bounded | Avoids a new table; satisfies bounded-task requirement | Persist runs |
-| D-16 | "Customer management" = list/search/detail (P0) + enable/disable (P1) | Smallest sensible interpretation | Read-only |
-| D-17 | Weight sum may exceed 100 (cap applies) with a UI/API warning | Spec defines `min(100, Σ)` | Reject sums ≠ 100 |
-| D-18 | Currency INR; analytics timezone `Asia/Kolkata`; timestamps UTC | Team is in India | Configurable per user |
-| D-19 | Login throttling stored in `users` columns (P1) | Survives restarts, no extra library | In-memory/Bucket4j |
-| D-20 | Single-rule scenarios may co-trigger other rules; result reports expected vs actual | Customer-specific rules make perfect isolation impossible for new customers | Hide co-triggered rules |
-| D-21 | Frontend tests and a frontend CI stage are P2 | Spec priority | — |
-| D-22 | Artifactory **OSS** image availability must be verified at T0-003 (JFrog moved self-managed releases behind authentication; OSS image tag/registry may differ); fallback: another pinned OSS version or JFrog-hosted free instance | Reliability of the mandatory pipeline | — |
-| D-23 | Admin provisioning only via startup bootstrap environment variables | "Secure initialization mechanism" | Controlled admin-creates-admin endpoint |
-| D-24 | Customers requesting others' resources get 404, not 403 | No existence leak | 403 |
-| D-25 | Customer-facing risk explanations use fixed plain-language summaries without thresholds | Avoids disclosing detection limits | Show full reasons |
+| ID | Decision | Rationale | Alternative | Status |
+|---|---|---|---|---|
+| D-01 | Spring Boot **4.1.3** (Java 21); Boot BOM provides JUnit Jupiter `6.0.3` (same Jupiter API as JUnit 5) — accepted without overriding the BOM (CD-013) | 3.5 reached end of OSS support on 2026-06-30; 4.0 OSS support ends 2026-12-31; keeps `spring-boot-starter-test` aligned | Spring Boot 3.5.x (EOL) | CONFIRMED |
+| D-02 | Frontend in **TypeScript** | Types mirror API DTOs, fewer agent errors | Plain JavaScript | CONFIRMED |
+| D-03 | JWT via Spring Security OAuth2 Resource Server (Nimbus), HS256, 60 min, no refresh token, token in `sessionStorage` | First-party Spring libraries, fewer dependencies | jjwt; httpOnly cookie + CSRF | CONFIRMED |
+| D-04 | Registration also collects `registeredLocation` | Required by FR-FD-04; spec lists only name/email/password for registration | Default location "Chennai" editable later (needs profile editing) | CONFIRMED |
+| D-05 | New alerts start as `UNDER_INVESTIGATION` (no separate NEW state); UI labels unreviewed alerts `"Open (under investigation)"` (CD-009) | Spec defines exactly three statuses | Add `NEW` (needs approval) | CONFIRMED |
+| D-06 | `fraud_cases` row created at first final decision, mirrored afterwards | Gives a persistent case record without extra statuses | Create case with every alert | CONFIRMED |
+| D-07 | No release/unblock feature; false positive never changes transaction status | Spec makes release optional and requires explicit audited design | Implement audited release later | CONFIRMED |
+| D-08 | Baselines and known locations use **approved** transactions only; repeat/frequency use all statuses | Prevents fraud from poisoning "normal"; attempts are the signal for rate rules | Use all statuses everywhere | CONFIRMED |
+| D-09 | Per-customer `PESSIMISTIC_WRITE` lock on `customer_profiles` row during screening | Deterministic concurrent behaviour, simple | Advisory locks; optimistic retry | CONFIRMED |
+| D-10 | Integration tests run against PostgreSQL DB `frauddb_test` on the Compose instance | Honors "no in-memory DB"; avoids Docker-in-Docker for Jenkins | Testcontainers | CONFIRMED |
+| D-11 | Flyway SQL lives in `database/migrations/`, copied into the JAR by Maven resources | Matches mandated repo structure and keeps one source | Duplicate under `backend/src/main/resources` | CONFIRMED |
+| D-12 | One PostgreSQL container hosts `frauddb`, `frauddb_test`, `sonarqube` (separate DBs/users); Artifactory OSS uses its default embedded DB (CD-011) | Fewer containers, less RAM | Separate Postgres per tool | CONFIRMED |
+| D-13 | Artifactory repository `fraud-detection-maven-local`; publish `1.0.0-SNAPSHOT` from `main` | Single Maven repo is sufficient for the lab | Separate release/snapshot repos | CONFIRMED |
+| D-14 | Jenkins triggered by SCM polling (`H/5 * * * *`) or manually; SonarQube Community Build analysis & Quality Gate run on `main` only (CD-008) | Local Jenkins cannot receive GitHub webhooks; Community Build supports single-branch analysis only | ngrok/webhook tunnel | CONFIRMED |
+| D-15 | Auto-simulation runs are in-memory (lost on restart) and bounded | Avoids a new table; satisfies bounded-task requirement | Persist runs | CONFIRMED |
+| D-16 | "Customer management" = list/search/detail (P0) + enable/disable (P1) | Smallest sensible interpretation | Read-only | CONFIRMED |
+| D-17 | Weight sum may exceed 100 (cap applies) with a UI/API warning | Spec defines `min(100, Σ)` | Reject sums ≠ 100 | CONFIRMED |
+| D-18 | Currency INR; analytics timezone `Asia/Kolkata`; timestamps UTC | Team is in India | Configurable per user | CONFIRMED |
+| D-19 | Login throttling stored in `users` columns (P1) | Survives restarts, no extra library | In-memory/Bucket4j | CONFIRMED |
+| D-20 | Single-rule scenarios may co-trigger other rules; result reports expected vs actual | Customer-specific rules make perfect isolation impossible for new customers | Hide co-triggered rules | CONFIRMED |
+| D-21 | Frontend tests and a frontend CI stage are P2 | Spec priority | — | CONFIRMED |
+| D-22 | Artifactory **OSS** (`releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:7c5db680...`) verified at `T0-003`; no fallback needed | Reliability of the mandatory pipeline | Another pinned OSS version or JFrog-hosted free instance | CONFIRMED |
+| D-23 | Admin provisioning only via startup bootstrap environment variables | "Secure initialization mechanism" | Controlled admin-creates-admin endpoint | CONFIRMED |
+| D-24 | Customers requesting others' resources get 404, not 403 | No existence leak | 403 | CONFIRMED |
+| D-25 | Customer-facing risk explanations use fixed plain-language summaries without thresholds | Avoids disclosing detection limits | Show full reasons | CONFIRMED |
 
 ---
 

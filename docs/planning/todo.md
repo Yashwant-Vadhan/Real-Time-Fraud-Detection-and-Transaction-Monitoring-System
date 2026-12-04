@@ -137,7 +137,9 @@ title: Confirm decision log and proposed corrections
 owner: YV
 support: SK, YW, VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Confirmed D-01..D-25 in DESIGN s14, approved CD-001..CD-013 in todo.md, updated PRD s6/s11 and DESIGN s3.2/s14, and verified validate passes.
+completed: 2026-12-04
 depends: T0-003
 requires: NFR-MNT-02, DOC-01
 est: 60
@@ -3287,20 +3289,20 @@ deliverables:
 
 ## Change and Decision Log
 
-Proposed corrections found while reviewing PRD.md and DESIGN.md against the final team requirements. **Status is PROPOSED until the team resolves each in T0-002.** Nothing in PRD or DESIGN has been edited.
+Proposed corrections found while reviewing PRD.md and DESIGN.md against the final team requirements. **All entries resolved (`APPROVED`) in `T0-002` and applied to the affected documents.**
 
 | ID | Affects | Finding | Proposed resolution | Status |
 |---|---|---|---|---|
-| CD-001 | PRD section 11 | PRD ownership table conflicts with the final allocation (PRD gives the rule engine to YV, auth/DB/alerts to SK, Artifactory and Jenkins-Sonar to SK, JMeter to YW). | Replace with the allocation in section 2 of this file (SK owns the fraud engine, YW owns Jenkins/Sonar/Artifactory, VK owns testing, Postman, JMeter and frontend foundation). | PROPOSED |
-| CD-002 | PRD section 11, README | PRD refers to docs/planning/next_task.py with next, done, workload, validate and availability/take-over. | Confirmed: the utility lives at docs/planning/next_task.py with exactly those commands plus show, list, start, block, unblock, reopen, reassign, requirements, selftest. | PROPOSED |
-| CD-003 | PRD DR-JEN-01 | "10 required stages" are never listed; the project brief names eight activities. | Adopt the ten stages in TECH_RULES 15.3 (checkout, verify tooling, build, unit tests, integration tests and coverage check, reports, Sonar, Quality Gate, package, publish). | PROPOSED |
-| CD-004 | DESIGN 3.2 | Wording "javax/Hibernate lock timeout"; Hibernate's PostgreSQL dialect does not apply a non-zero lock timeout to FOR UPDATE. | Use jakarta namespace and implement the 10 s limit with SET LOCAL lock_timeout (TECH_RULES 6.8). | PROPOSED |
-| CD-005 | DESIGN 2.4 | Admin transaction search by customer name/email, alert lists with customer names and customer lists with counts would need cross-module joins. | Batch service methods per TECH_RULES 3.2 rule 8; no joins outside analytics. | PROPOSED |
-| CD-006 | DESIGN 10.1 | Login of a disabled account is unspecified. | Return the generic 401 INVALID_CREDENTIALS (TECH_RULES 8.3). | PROPOSED |
-| CD-007 | PRD section 6 | Worked examples (for example "high value alone = 30") are weight arithmetic; end to end HIGH_VALUE alone needs a high-spend history, a new customer also triggers UNUSUAL_SPENDING (50). | Test the examples at scoring-unit level; DESIGN 7.5 scenario table already shows the end to end outcomes. | PROPOSED |
-| CD-008 | DESIGN D-13, D-14 | SonarQube Community Build may not support branch analysis or branch quality gates. | Confirmed at T0-003: SonarQube Community Build natively supports single-branch (`main`) analysis only. Sonar and Quality Gate stages run on `main` only; publishing is `main`-only anyway. | PROPOSED |
-| CD-009 | DESIGN D-05 | A fresh alert nobody has looked at is labelled "Under Investigation". | Keep the data model; label the UI "Open (under investigation)" for unreviewed alerts. | PROPOSED |
-| CD-010 | PRD section 7 | p95 500 ms at 25 users is a hypothesis. | Replace with measured values in T6-013; until then quote no figure. | PROPOSED |
-| CD-011 | DESIGN D-12 | The shared PostgreSQL does not cover Artifactory's database. | Artifactory OSS uses its default embedded database unless T0-003 decides otherwise. | PROPOSED |
-| CD-012 | Phase gates | Strict phase gates would idle DevOps and frontend members. | Allow the parallel tracks stated in section 1 (frontend foundation after T1-020; pipeline build-out after T1-020; Phase 6 backend quality after T4-020). | PROPOSED |
-| CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Verified at T0-003: Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API). Accept JUnit `6.0.3` from the Boot BOM without overriding BOM versions. | PROPOSED |
+| CD-001 | PRD section 11 | PRD ownership table conflicts with the final allocation (PRD gives the rule engine to YV, auth/DB/alerts to SK, Artifactory and Jenkins-Sonar to SK, JMeter to YW). | Replace with the allocation in section 2 of this file (SK owns the fraud engine, YW owns Jenkins/Sonar/Artifactory, VK owns testing, Postman, JMeter and frontend foundation). | APPROVED |
+| CD-002 | PRD section 11, README | PRD refers to docs/planning/next_task.py with next, done, workload, validate and availability/take-over. | Confirmed: next_task.py supports next, show, list, start, done, block, unblock, reopen, availability, reassign, workload, requirements, validate, selftest. | APPROVED |
+| CD-003 | PRD DR-JEN-01 | "10 required stages" are never listed; the project brief names eight activities. | Adopt the ten stages in TECH_RULES 15.3 (checkout, verify tooling, build, unit tests, integration tests and coverage check, reports, Sonar, Quality Gate, package, publish). | APPROVED |
+| CD-004 | DESIGN 3.2 | Wording "javax/Hibernate lock timeout"; Hibernate's PostgreSQL dialect does not apply a non-zero lock timeout to FOR UPDATE. | Use jakarta namespace and implement the 10 s limit with SET LOCAL lock_timeout (TECH_RULES 6.8). | APPROVED |
+| CD-005 | DESIGN 2.4 | Admin transaction search by customer name/email, alert lists with customer names and customer lists with counts would need cross-module joins. | Batch service methods per TECH_RULES 3.2 rule 8; no joins outside analytics. | APPROVED |
+| CD-006 | DESIGN 10.1 | Login of a disabled account is unspecified. | Return the generic 401 INVALID_CREDENTIALS (TECH_RULES 8.3). | APPROVED |
+| CD-007 | PRD section 6 | Worked examples (for example "high value alone = 30") are weight arithmetic; end to end HIGH_VALUE alone needs a high-spend history, a new customer also triggers UNUSUAL_SPENDING (50). | Test the examples at scoring-unit level; DESIGN 7.5 scenario table already shows the end to end outcomes. | APPROVED |
+| CD-008 | DESIGN D-13, D-14 | SonarQube Community Build may not support branch analysis or branch quality gates. | Confirmed at T0-003: SonarQube Community Build natively supports single-branch (`main`) analysis only. Sonar and Quality Gate stages run on `main` only; publishing is `main`-only anyway. | APPROVED |
+| CD-009 | DESIGN D-05 | A fresh alert nobody has looked at is labelled "Under Investigation". | Keep the data model; label the UI "Open (under investigation)" for unreviewed alerts. | APPROVED |
+| CD-010 | PRD section 7 | p95 500 ms at 25 users is a hypothesis. | Replace with measured values in T6-013; until then quote no figure. | APPROVED |
+| CD-011 | DESIGN D-12 | The shared PostgreSQL does not cover Artifactory's database. | Artifactory OSS uses its default embedded database unless T0-003 decides otherwise. | APPROVED |
+| CD-012 | Phase gates | Strict phase gates would idle DevOps and frontend members. | Allow the parallel tracks stated in section 1 (frontend foundation after T1-020; pipeline build-out after T1-020; Phase 6 backend quality after T4-020). | APPROVED |
+| CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Verified at T0-003: Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API). Accept JUnit `6.0.3` from the Boot BOM without overriding BOM versions. | APPROVED |
