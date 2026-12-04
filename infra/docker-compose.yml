@@ -13,6 +13,7 @@ services:
       FRAUD_DB_PASSWORD: ${FRAUD_DB_PASSWORD:?FRAUD_DB_PASSWORD is required}
       FRAUD_TEST_DB_PASSWORD: ${FRAUD_TEST_DB_PASSWORD:?FRAUD_TEST_DB_PASSWORD is required}
       SONAR_DB_PASSWORD: ${SONAR_DB_PASSWORD:?SONAR_DB_PASSWORD is required}
+      ARTIFACTORY_DB_PASSWORD: ${ARTIFACTORY_DB_PASSWORD:?ARTIFACTORY_DB_PASSWORD is required}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
@@ -79,11 +80,40 @@ services:
     networks:
       - frauddetection-net
 
+  artifactory:
+    image: releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:37206853fd53d65afe3b1761ae1d1b23bb90e4ac93bd817d95f6b40eded3f173
+    container_name: fraud-artifactory
+    profiles: ["artifactory"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      JF_SHARED_SECURITY_MASTERKEY: ${ARTIFACTORY_MASTER_KEY:?ARTIFACTORY_MASTER_KEY is required}
+      JF_SHARED_DATABASE_TYPE: postgresql
+      JF_SHARED_DATABASE_DRIVER: org.postgresql.Driver
+      JF_SHARED_DATABASE_URL: jdbc:postgresql://postgres:5432/artifactory
+      JF_SHARED_DATABASE_USERNAME: artifactory
+      JF_SHARED_DATABASE_PASSWORD: ${ARTIFACTORY_DB_PASSWORD:?ARTIFACTORY_DB_PASSWORD is required}
+    ports:
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - artifactory_data:/var/opt/jfrog/artifactory
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8082/router/api/v1/system/health | grep -q 'HEALTHY' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 120s
+    networks:
+      - frauddetection-net
+
 volumes:
   pgdata:
   sonar_data:
   sonar_extensions:
   sonar_logs:
+  artifactory_data:
   jenkins_home:
 
 networks:

@@ -200,8 +200,9 @@ title: Docker Compose - Artifactory OSS and Maven repository
 owner: YV
 support: SK, YW
 priority: P0
-status: NOT_STARTED
-note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
+status: COMPLETED
+evidence: Added Artifactory OSS 7.161.26 (amd64 digest + PostgreSQL backend) to infra/docker-compose.yml and init script; verified healthy on 127.0.0.1:8082, created fraud-detection-maven-local and non-admin deployer user, verified PUT 201 and GET 200 as deployer and 401 unauthenticated.
+completed: 2026-12-04
 depends: T0-001, T0-003
 requires: DR-INF-01, DR-ART-01
 est: 120

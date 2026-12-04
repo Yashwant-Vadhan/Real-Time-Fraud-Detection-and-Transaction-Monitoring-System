@@ -39,7 +39,7 @@ Versions below are the **planning baseline**. Task `T0-003` verifies availabilit
 | Mocking | Mockito | BOM | `5.23.0` (BOM) | |
 | Coverage | JaCoCo | ≥ 0.8.12 | `0.8.16` | |
 | Static analysis | SonarQube (Community Build) + SonarScanner for Maven | latest LTA/stable | `sonarqube:26.11.0.134175-community` / `sonar-maven-plugin:5.9.0.7382` | Single-branch (`main`) analysis only in Community Build (CD-008 confirmed) |
-| Artifact repo | JFrog Artifactory **OSS** | verify (D-22) | `releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:7c5db680e7361a9f1f7e0fe7ced10cb1928900b9c8c1a70e114a4cb244ce7dee` | Registry manifest verified anonymously (`v2/tags/list` requires auth, manifest inspect/pull works); no D-22 fallback needed |
+| Artifact repo | JFrog Artifactory **OSS** | verify (D-22) | `releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:37206853fd53d65afe3b1761ae1d1b23bb90e4ac93bd817d95f6b40eded3f173` | Registry manifest verified anonymously (`v2/tags/list` requires auth, manifest inspect/pull works); no D-22 fallback needed |
 | CI | Jenkins LTS (JDK 21 image) | latest LTS | `jenkins/jenkins:2.580.3-lts-jdk21` | Declarative pipeline |
 | Containers | Docker Desktop + WSL2, Docker Compose v2 | current | Docker Engine `29.10.1` (CLI `29.9.2`) | Local only |
 | Frontend runtime | Node.js | current Active LTS | `24.12.0` (`npm 11.6.2`) | |
@@ -270,7 +270,7 @@ Surefire/Failsafe XML, JaCoCo HTML/XML, Sonar dashboard screenshot, Jenkins stag
 |---|---|---|---|---|---|
 | `postgres` | `db` | `postgres:17.12` | 5432 | `pgdata` | `pg_isready` |
 | `sonarqube` | `sonar` | `sonarqube:26.11.0.134175-community` | 9000 | `sonar_data`, `sonar_extensions`, `sonar_logs` | `/api/system/status` = UP |
-| `artifactory` | `artifactory` | `releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:7c5db680e7361a9f1f7e0fe7ced10cb1928900b9c8c1a70e114a4cb244ce7dee` (D-22) | 8082 (UI/router) | `artifactory_data` | router health endpoint |
+| `artifactory` | `artifactory` | `releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:37206853fd53d65afe3b1761ae1d1b23bb90e4ac93bd817d95f6b40eded3f173` (D-22) | 8082 (UI/router) | `artifactory_data` | router health endpoint |
 | `jenkins` | `jenkins` | Custom image on `jenkins/jenkins:2.580.3-lts-jdk21` + pinned plugins (`infra/jenkins/`) | 8090 → container 8080 | `jenkins_home` | `/login` returns 200 |
 
 Backend `8080` and Vite dev server `5173` run on the developer machine, not in Compose. All services share the Compose network `frauddetection-net`; Jenkins reaches PostgreSQL, SonarQube and Artifactory by service name. **The Docker socket is never mounted into any container.** Jenkins runs Maven inside its own container with JDK 21.
