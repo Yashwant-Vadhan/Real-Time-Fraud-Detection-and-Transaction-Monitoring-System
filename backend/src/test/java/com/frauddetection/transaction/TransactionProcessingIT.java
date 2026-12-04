@@ -65,7 +65,15 @@ class TransactionProcessingIT extends AbstractIntegrationTest {
                 TransactionSource.MANUAL));
 
         assertThat(transactionRepository.findById(res.id())).isPresent();
-        assertThat(riskAssessmentRepository.findByTransactionId(res.id())).isPresent();
+        var assessmentOpt = riskAssessmentRepository.findByTransactionId(res.id());
+        assertThat(assessmentOpt).isPresent();
+        var assessment = assessmentOpt.orElseThrow();
+        assertThat(assessment.getRiskScore()).isEqualTo((short) 0);
+        assertThat(assessment.getRawScore()).isZero();
+        assertThat(assessment.getExplanation()).contains("No rules triggered.");
+        assertThat(assessment.getConfigSnapshot().rules()).isNotNull();
+        assertThat(assessment.getConfigSnapshot().thresholds().suspiciousMin()).isEqualTo(30);
+        assertThat(assessment.getConfigSnapshot().thresholds().highRiskMin()).isEqualTo(60);
     }
 
     @Test

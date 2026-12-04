@@ -27,7 +27,7 @@ public class RiskAssessmentService {
     }
 
     /**
-     * Persists a baseline Phase 2 risk assessment inside the caller's transaction.
+     * Persists an immutable risk assessment inside the caller's transaction.
      */
     @Transactional(propagation = Propagation.MANDATORY)
     public RiskAssessmentView recordAssessment(

@@ -1282,7 +1282,9 @@ title: Wire the engine into the pipeline and delete the stub
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added RiskScreeningService orchestrating ConfigSnapshot/RuleContext/FraudRuleEngine/RiskScoringEngine/RiskClassifier/TransactionStatusMapper/ExplanationBuilder/RiskAssessmentService, wired TransactionProcessingService (via CustomerSummaryView), deleted RiskEvaluator/NoOpRiskEvaluator/NoOpRiskEvaluatorTest (0 remaining references), verified ./mvnw verify (84 unit + 81 IT green).
+completed: 2026-12-04
 depends: T3-009, T3-010, T3-011, T2-004, T2-002
 requires: FR-RSK-03, FR-STS-02, FR-TXN-02
 est: 150

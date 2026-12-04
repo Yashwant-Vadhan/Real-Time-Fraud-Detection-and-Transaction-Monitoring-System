@@ -29,9 +29,13 @@ public class CustomerService {
      * Acquires a {@code PESSIMISTIC_WRITE} lock on {@code customer_profiles} with a 10 s local lock timeout.
      */
     @Transactional(propagation = Propagation.MANDATORY)
-    public CustomerProfile lockForUpdate(UUID customerId) {
+    public CustomerQueryService.CustomerSummaryView lockForUpdate(UUID customerId) {
         entityManager.createNativeQuery("SET LOCAL lock_timeout = '10s'").executeUpdate();
-        return customerProfileRepository.findByIdForUpdate(customerId)
+        CustomerProfile profile = customerProfileRepository.findByIdForUpdate(customerId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Customer profile not found."));
+        return new CustomerQueryService.CustomerSummaryView(
+                profile.getId(),
+                profile.getUserId(),
+                profile.getRegisteredLocation());
     }
 }

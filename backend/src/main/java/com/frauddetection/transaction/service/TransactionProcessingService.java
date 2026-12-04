@@ -1,19 +1,23 @@
 package com.frauddetection.transaction.service;
 
 import com.frauddetection.common.util.TextNormalizer;
+import com.frauddetection.customer.service.CustomerQueryService;
 import com.frauddetection.customer.service.CustomerService;
 import com.frauddetection.risk.dto.RiskAssessmentView;
-import com.frauddetection.risk.service.RiskAssessmentService;
+import com.frauddetection.risk.service.RiskScreeningService;
+import com.frauddetection.transaction.domain.RiskClassification;
 import com.frauddetection.transaction.domain.Transaction;
+import com.frauddetection.transaction.domain.TransactionStatus;
 import com.frauddetection.transaction.dto.ProcessTransactionCommand;
 import com.frauddetection.transaction.dto.TransactionDetailResponse;
 import com.frauddetection.transaction.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Instant;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -22,76 +26,72 @@ import java.util.UUID;
 @Service
 public class TransactionProcessingService {
 
-    private static final String BASELINE_ASSESSMENT_NOTE =
-            "Baseline record (no fraud rules evaluated yet; Phase 2 stub).";
-
     private final CustomerService customerService;
     private final TransactionRepository transactionRepository;
-    private final RiskEvaluator riskEvaluator;
-    private final RiskAssessmentService riskAssessmentService;
+    private final RiskScreeningService riskScreeningService;
     private final Clock clock;
 
     public TransactionProcessingService(
             CustomerService customerService,
             TransactionRepository transactionRepository,
-            RiskEvaluator riskEvaluator,
-            RiskAssessmentService riskAssessmentService,
+            RiskScreeningService riskScreeningService,
             Clock clock) {
         this.customerService = customerService;
         this.transactionRepository = transactionRepository;
-        this.riskEvaluator = riskEvaluator;
-        this.riskAssessmentService = riskAssessmentService;
+        this.riskScreeningService = riskScreeningService;
         this.clock = clock;
     }
 
     /**
-     * Locks the customer profile, evaluates the candidate transaction, and persists transaction + assessment atomically.
+     * Locks the customer profile, screens the candidate transaction through the fraud rule engine,
+     * and persists both the transaction and its immutable risk assessment atomically.
      */
     @Transactional
     public TransactionDetailResponse process(ProcessTransactionCommand command) {
-        customerService.lockForUpdate(command.customerId());
+        CustomerQueryService.CustomerSummaryView customer = customerService.lockForUpdate(command.customerId());
 
         Instant now = clock.instant();
         UUID transactionId = UUID.randomUUID();
-        String merchantNormalized = TextNormalizer.normalize(command.merchantName());
-        String locationNormalized = TextNormalizer.normalize(command.location());
+        BigDecimal normalizedAmount = command.amount().setScale(2, RoundingMode.HALF_UP);
+        String merchantTrimmed = command.merchantName().trim();
+        String merchantNormalized = TextNormalizer.normalize(merchantTrimmed);
+        String locationTrimmed = command.location().trim();
+        String locationNormalized = TextNormalizer.normalize(locationTrimmed);
+        String registeredLocation = customer.registeredLocation().trim();
+        String registeredLocationNormalized = TextNormalizer.normalize(registeredLocation);
 
-        RiskEvaluator.EvaluationOutcome outcome = riskEvaluator.evaluate(new RiskEvaluator.EvaluationCommand(
-                transactionId,
-                command.customerId(),
-                command.amount(),
-                command.merchantName().trim(),
-                merchantNormalized,
-                command.transactionType(),
-                command.location().trim(),
-                locationNormalized,
-                command.source(),
-                now));
+        RiskScreeningService.ScreeningOutcome outcome = riskScreeningService.screen(
+                new RiskScreeningService.ScreeningRequest(
+                        command.customerId(),
+                        registeredLocation,
+                        registeredLocationNormalized,
+                        normalizedAmount,
+                        merchantTrimmed,
+                        merchantNormalized,
+                        command.transactionType().name(),
+                        locationTrimmed,
+                        locationNormalized,
+                        now));
+
+        TransactionStatus txStatus = TransactionStatus.valueOf(outcome.status().name());
+        RiskClassification txClassification = RiskClassification.valueOf(outcome.classification().name());
 
         Transaction transaction = transactionRepository.save(new Transaction(
                 transactionId,
                 command.customerId(),
-                command.amount(),
-                command.merchantName(),
+                normalizedAmount,
+                merchantTrimmed,
                 command.transactionType(),
-                command.location(),
+                locationTrimmed,
                 now,
-                outcome.status(),
+                txStatus,
                 outcome.riskScore(),
-                outcome.classification(),
+                txClassification,
                 command.source(),
                 now));
 
-        RiskAssessmentView assessmentView = riskAssessmentService.recordAssessment(
-                transaction.getId(),
-                outcome.riskScore(),
-                outcome.riskScore(),
-                outcome.classification().name(),
-                List.of(),
-                BASELINE_ASSESSMENT_NOTE,
-                null,
-                now);
+        RiskAssessmentView assessmentView = riskScreeningService.persistAssessment(transaction.getId(), outcome);
 
-        return TransactionDetailResponse.forCustomer(transaction, assessmentView, outcome.alertId());
+        return TransactionDetailResponse.forCustomer(transaction, assessmentView, null);
     }
 }

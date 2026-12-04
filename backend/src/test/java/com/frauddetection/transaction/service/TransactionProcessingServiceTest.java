@@ -1,9 +1,11 @@
 package com.frauddetection.transaction.service;
 
-import com.frauddetection.customer.domain.CustomerProfile;
+import com.frauddetection.customer.service.CustomerQueryService;
 import com.frauddetection.customer.service.CustomerService;
+import com.frauddetection.risk.domain.AssessmentConfigSnapshot;
+import com.frauddetection.risk.domain.ScreeningTransactionStatus;
 import com.frauddetection.risk.dto.RiskAssessmentView;
-import com.frauddetection.risk.service.RiskAssessmentService;
+import com.frauddetection.risk.service.RiskScreeningService;
 import com.frauddetection.transaction.domain.RiskClassification;
 import com.frauddetection.transaction.domain.Transaction;
 import com.frauddetection.transaction.domain.TransactionSource;
@@ -15,6 +17,7 @@ import com.frauddetection.transaction.repository.TransactionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -44,10 +47,7 @@ class TransactionProcessingServiceTest {
     private TransactionRepository transactionRepository;
 
     @Mock
-    private RiskEvaluator riskEvaluator;
-
-    @Mock
-    private RiskAssessmentService riskAssessmentService;
+    private RiskScreeningService riskScreeningService;
 
     private TransactionProcessingService processingService;
 
@@ -56,21 +56,31 @@ class TransactionProcessingServiceTest {
         processingService = new TransactionProcessingService(
                 customerService,
                 transactionRepository,
-                riskEvaluator,
-                riskAssessmentService,
+                riskScreeningService,
                 Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     @Test
-    void locksCustomerFirstNormalizesEvaluatesAndPersistsAtomically() {
+    void locksCustomerFirstNormalizesScreensAndPersistsAtomically() {
         UUID customerId = UUID.randomUUID();
-        CustomerProfile profile = new CustomerProfile(customerId, UUID.randomUUID(), "Chennai", NOW);
-        when(customerService.lockForUpdate(customerId)).thenReturn(profile);
-        when(riskEvaluator.evaluate(any())).thenReturn(
-                new RiskEvaluator.EvaluationOutcome(0, RiskClassification.NORMAL, TransactionStatus.APPROVED, null));
+        var summary = new CustomerQueryService.CustomerSummaryView(customerId, UUID.randomUUID(), "  Chennai ");
+        AssessmentConfigSnapshot snapshot = new AssessmentConfigSnapshot(
+                null,
+                new AssessmentConfigSnapshot.ThresholdsSnapshot(30, 60));
+        var outcome = new RiskScreeningService.ScreeningOutcome(
+                0,
+                0,
+                com.frauddetection.risk.domain.RiskClassification.NORMAL,
+                ScreeningTransactionStatus.APPROVED,
+                List.of(),
+                "Risk score 0/100 (NORMAL); status APPROVED. No rules triggered.",
+                snapshot,
+                NOW);
+
+        when(customerService.lockForUpdate(customerId)).thenReturn(summary);
+        when(riskScreeningService.screen(any())).thenReturn(outcome);
         when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(riskAssessmentService.recordAssessment(
-                any(), eq(0), eq(0), eq("NORMAL"), eq(List.of()), any(), any(), eq(NOW)))
+        when(riskScreeningService.persistAssessment(any(), eq(outcome)))
                 .thenReturn(new RiskAssessmentView(0, null, "NORMAL", null, List.of(), NOW, null));
 
         TransactionDetailResponse response = processingService.process(new ProcessTransactionCommand(
@@ -81,12 +91,22 @@ class TransactionProcessingServiceTest {
                 "  Chennai  ",
                 TransactionSource.MANUAL));
 
-        InOrder order = inOrder(customerService, riskEvaluator, transactionRepository, riskAssessmentService);
+        ArgumentCaptor<RiskScreeningService.ScreeningRequest> reqCaptor =
+                ArgumentCaptor.forClass(RiskScreeningService.ScreeningRequest.class);
+        InOrder order = inOrder(customerService, riskScreeningService, transactionRepository);
         order.verify(customerService).lockForUpdate(customerId);
-        order.verify(riskEvaluator).evaluate(any());
+        order.verify(riskScreeningService).screen(reqCaptor.capture());
         order.verify(transactionRepository).save(any(Transaction.class));
-        order.verify(riskAssessmentService).recordAssessment(
-                any(), eq(0), eq(0), eq("NORMAL"), eq(List.of()), any(), any(), eq(NOW));
+        order.verify(riskScreeningService).persistAssessment(any(), eq(outcome));
+
+        RiskScreeningService.ScreeningRequest req = reqCaptor.getValue();
+        assertThat(req.amount()).isEqualTo(new BigDecimal("2500.50"));
+        assertThat(req.merchantName()).isEqualTo("Fresh   Mart");
+        assertThat(req.merchantNormalized()).isEqualTo("fresh mart");
+        assertThat(req.location()).isEqualTo("Chennai");
+        assertThat(req.locationNormalized()).isEqualTo("chennai");
+        assertThat(req.customerRegisteredLocation()).isEqualTo("Chennai");
+        assertThat(req.customerRegisteredLocationNormalized()).isEqualTo("chennai");
 
         assertThat(response.customerId()).isEqualTo(customerId);
         assertThat(response.amount()).isEqualByComparingTo("2500.50");
@@ -97,5 +117,41 @@ class TransactionProcessingServiceTest {
         assertThat(response.riskClassification()).isEqualTo(RiskClassification.NORMAL);
         assertThat(response.transactionTimestamp()).isEqualTo(NOW);
         assertThat(response.alertId()).isNull();
+    }
+
+    @Test
+    void mapsHighRiskBlockedOutcomeOntoPersistedTransaction() {
+        UUID customerId = UUID.randomUUID();
+        var summary = new CustomerQueryService.CustomerSummaryView(customerId, UUID.randomUUID(), "Chennai");
+        AssessmentConfigSnapshot snapshot = new AssessmentConfigSnapshot(
+                null,
+                new AssessmentConfigSnapshot.ThresholdsSnapshot(30, 60));
+        var outcome = new RiskScreeningService.ScreeningOutcome(
+                65,
+                65,
+                com.frauddetection.risk.domain.RiskClassification.HIGH_RISK,
+                ScreeningTransactionStatus.BLOCKED,
+                List.of(),
+                "Risk score 65/100 (HIGH_RISK); status BLOCKED.",
+                snapshot,
+                NOW);
+
+        when(customerService.lockForUpdate(customerId)).thenReturn(summary);
+        when(riskScreeningService.screen(any())).thenReturn(outcome);
+        when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(riskScreeningService.persistAssessment(any(), eq(outcome)))
+                .thenReturn(new RiskAssessmentView(65, null, "HIGH_RISK", null, List.of(), NOW, null));
+
+        TransactionDetailResponse response = processingService.process(new ProcessTransactionCommand(
+                customerId,
+                new BigDecimal("120000.00"),
+                "Luxury Store",
+                TransactionType.CARD,
+                "Dubai",
+                TransactionSource.MANUAL));
+
+        assertThat(response.status()).isEqualTo(TransactionStatus.BLOCKED);
+        assertThat(response.riskScore()).isEqualTo(65);
+        assertThat(response.riskClassification()).isEqualTo(RiskClassification.HIGH_RISK);
     }
 }
