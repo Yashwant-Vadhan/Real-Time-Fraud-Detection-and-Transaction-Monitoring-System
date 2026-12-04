@@ -1016,7 +1016,7 @@ title: Transaction and simulator API integration tests
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T2-005, T2-007, T2-010
 requires: NFR-TST-01, FR-TXN-02, FR-TXN-03, FR-TXN-04, FR-SIM-01
 est: 150
