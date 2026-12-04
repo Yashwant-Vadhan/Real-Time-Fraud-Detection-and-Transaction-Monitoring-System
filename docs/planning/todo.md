@@ -2587,7 +2587,9 @@ title: Security review checklist
 owner: SK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Audited codebase, SecurityConfig, .env.example, infra/docker-compose.yml, and git history against TECH_RULES §8; documented checklist in docs/evidence/security-review-checklist.md
+completed: 2026-12-04
 depends: T4-020
 requires: NFR-SEC-01, NFR-SEC-02, NFR-SEC-03, NFR-SEC-04
 est: 120
