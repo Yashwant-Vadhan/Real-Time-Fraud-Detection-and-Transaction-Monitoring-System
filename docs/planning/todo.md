@@ -1860,7 +1860,7 @@ title: Design tokens and Tailwind configuration
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-001
 requires: NFR-USA-01
 est: 60
