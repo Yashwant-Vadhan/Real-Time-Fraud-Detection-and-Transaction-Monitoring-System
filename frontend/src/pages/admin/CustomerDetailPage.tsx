@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
   Ban,
@@ -17,6 +17,7 @@ import {
   Card,
   EmptyState,
   ErrorState,
+  Modal,
   Pagination,
   RiskBadge,
   RiskScoreLabel,
@@ -25,6 +26,7 @@ import {
   StatCard,
   StatusBadge,
 } from '../../components/ui';
+import { useToast } from '../../hooks/useToast';
 import type {
   CustomerTransactionFilters,
   RiskClassification,
@@ -77,14 +79,33 @@ function toTxFilters(draft: TxFilterDraft, page: number): CustomerTransactionFil
 
 export function CustomerDetailPage() {
   const { customerId = '' } = useParams<{ customerId: string }>();
+  const queryClient = useQueryClient();
+  const { pushToast } = useToast();
   const [draft, setDraft] = useState<TxFilterDraft>(EMPTY_DRAFT);
   const [applied, setApplied] = useState<TxFilterDraft>(EMPTY_DRAFT);
   const [page, setPage] = useState(0);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const detailQuery = useQuery({
     queryKey: queryKeys.admin.customerDetail(customerId),
     queryFn: () => adminCustomersApi.getById(customerId),
     enabled: Boolean(customerId),
+  });
+
+  const statusMutation = useMutation({
+    mutationFn: (enabled: boolean) => adminCustomersApi.updateStatus(customerId, { enabled }),
+    onSuccess: (updated) => {
+      setConfirmOpen(false);
+      pushToast(
+        'success',
+        updated.enabled ? 'Customer account enabled.' : 'Customer account disabled.',
+      );
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'customers'] });
+    },
+    onError: (error) => {
+      setConfirmOpen(false);
+      pushToast('error', parseApiError(error).problem.detail);
+    },
   });
 
   const txFilters = toTxFilters(applied, page);
@@ -178,6 +199,13 @@ export function CustomerDetailPage() {
               {customer.lastLoginAt ? formatDateTime(customer.lastLoginAt) : 'Never'}
             </p>
           </div>
+          <Button
+            type="button"
+            variant={customer.enabled ? 'danger' : 'primary'}
+            onClick={() => setConfirmOpen(true)}
+          >
+            {customer.enabled ? 'Disable account' : 'Enable account'}
+          </Button>
         </div>
       </div>
 
@@ -386,6 +414,38 @@ export function CustomerDetailPage() {
           </div>
         )}
       </Card>
+
+      <Modal
+        isOpen={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        title={customer.enabled ? 'Disable customer account' : 'Enable customer account'}
+        footer={
+          <>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setConfirmOpen(false)}
+              disabled={statusMutation.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant={customer.enabled ? 'danger' : 'primary'}
+              loading={statusMutation.isPending}
+              onClick={() => statusMutation.mutate(!customer.enabled)}
+            >
+              {customer.enabled ? 'Disable' : 'Enable'}
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-text-muted">
+          {customer.enabled
+            ? `Disable ${customer.name} (${customer.email})? Active tokens will be rejected immediately and any running automatic simulation will stop.`
+            : `Re-enable ${customer.name} (${customer.email})? The customer will be able to sign in and submit transactions again.`}
+        </p>
+      </Modal>
     </div>
   );
 }

@@ -2459,8 +2459,9 @@ title: Customer enable and disable control
 owner: YV
 support: VK
 priority: P1
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Added Enable/Disable account button, confirmation Modal, and toast/error handling to CustomerDetailPage.tsx calling adminCustomersApi.updateStatus (D15); verified with eslint, vitest (19/19 across 5 files including CustomerDetailPage.test.tsx), and tsc -b && vite build.
+completed: 2026-12-05
 depends: T5-020, T4-012
 requires: FR-CUS-03
 est: 60
