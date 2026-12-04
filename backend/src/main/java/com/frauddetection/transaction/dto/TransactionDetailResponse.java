@@ -58,4 +58,30 @@ public record TransactionDetailResponse(
                 riskAssessment,
                 alertId);
     }
+
+    /**
+     * Maps a persisted {@link Transaction} and admin {@link RiskAssessmentView} to an admin detail response.
+     */
+    public static TransactionDetailResponse forAdmin(
+            Transaction tx,
+            String customerName,
+            RiskAssessmentView riskAssessment,
+            UUID alertId) {
+        return new TransactionDetailResponse(
+                tx.getId(),
+                tx.getCustomerId(),
+                customerName,
+                tx.getAmount(),
+                "INR",
+                tx.getMerchantName(),
+                tx.getTransactionType(),
+                tx.getLocation(),
+                tx.getTransactionTimestamp(),
+                tx.getStatus(),
+                tx.getRiskScore(),
+                tx.getRiskClassification(),
+                tx.getSource(),
+                riskAssessment,
+                alertId);
+    }
 }

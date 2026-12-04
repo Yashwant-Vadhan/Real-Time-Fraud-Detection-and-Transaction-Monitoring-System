@@ -7,12 +7,18 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 public interface CustomerProfileRepository extends JpaRepository<CustomerProfile, UUID> {
 
     Optional<CustomerProfile> findByUserId(UUID userId);
+
+    List<CustomerProfile> findByIdIn(Collection<UUID> ids);
+
+    List<CustomerProfile> findByUserIdIn(Collection<UUID> userIds);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select c from CustomerProfile c where c.id = :id")

@@ -914,7 +914,9 @@ title: Admin transaction search and detail
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Implemented D4 GET /api/v1/admin/transactions and D5 GET /api/v1/admin/transactions/{transactionId} (AdminTransactionQueryController, AdminTransactionQueryService, TransactionSpecifications.forAdmin, TransactionDetailResponse.forAdmin) plus cross-module batch lookups (CustomerQueryService.findNamesByIds & findIdsByNameOrEmail capped at 200 via UserQueryService, zero cross-module joins or customer repo/entity imports in transaction). Verified 0 module boundary violations and ./mvnw -B -ntp clean verify green on frauddb_test (55 unit tests and 68 ITs passed, including AdminTransactionQueryServiceTest and AdminTransactionQueryIT proving search by customer name/email/merchant/exact UUID, filters, whitelisted sort, pagination cap 100, full admin detail view, and 403 for customer token).
+completed: 2026-12-04
 depends: T2-006, T1-016
 requires: FR-TXN-04
 est: 150
