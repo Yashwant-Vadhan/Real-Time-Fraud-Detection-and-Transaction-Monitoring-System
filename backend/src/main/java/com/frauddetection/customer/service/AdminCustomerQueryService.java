@@ -1,6 +1,5 @@
 package com.frauddetection.customer.service;
 
-import com.frauddetection.alert.service.AlertQueryService;
 import com.frauddetection.auth.service.UserQueryService;
 import com.frauddetection.common.dto.PageResponse;
 import com.frauddetection.common.exception.ApiException;
@@ -9,11 +8,6 @@ import com.frauddetection.customer.domain.CustomerProfile;
 import com.frauddetection.customer.dto.AdminCustomerDetailResponse;
 import com.frauddetection.customer.dto.AdminCustomerListItem;
 import com.frauddetection.customer.repository.CustomerProfileRepository;
-import com.frauddetection.transaction.domain.RiskClassification;
-import com.frauddetection.transaction.domain.TransactionStatus;
-import com.frauddetection.transaction.domain.TransactionType;
-import com.frauddetection.transaction.dto.TransactionResponse;
-import com.frauddetection.transaction.service.TransactionQueryService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -31,8 +25,7 @@ import java.util.stream.Collectors;
 
 /**
  * Admin customer directory, detail statistics, and per-customer transaction listing (DESIGN §10.5 D12–D14).
- * Uses batch service calls to {@link UserQueryService}, {@link TransactionQueryService}, and
- * {@link AlertQueryService} with zero per-row queries and zero cross-module joins (TECH_RULES §3.2 rule 8).
+ * Uses batch service/port calls with zero per-row queries and zero cross-module joins (TECH_RULES §3.2 rule 8).
  */
 @Service
 public class AdminCustomerQueryService {
@@ -45,18 +38,18 @@ public class AdminCustomerQueryService {
 
     private final CustomerProfileRepository customerProfileRepository;
     private final UserQueryService userQueryService;
-    private final TransactionQueryService transactionQueryService;
-    private final AlertQueryService alertQueryService;
+    private final CustomerTransactionStatsPort transactionStatsPort;
+    private final CustomerAlertCountPort alertCountPort;
 
     public AdminCustomerQueryService(
             CustomerProfileRepository customerProfileRepository,
             UserQueryService userQueryService,
-            TransactionQueryService transactionQueryService,
-            AlertQueryService alertQueryService) {
+            CustomerTransactionStatsPort transactionStatsPort,
+            CustomerAlertCountPort alertCountPort) {
         this.customerProfileRepository = customerProfileRepository;
         this.userQueryService = userQueryService;
-        this.transactionQueryService = transactionQueryService;
-        this.alertQueryService = alertQueryService;
+        this.transactionStatsPort = transactionStatsPort;
+        this.alertCountPort = alertCountPort;
     }
 
     /**
@@ -97,8 +90,8 @@ public class AdminCustomerQueryService {
         Set<UUID> customerIds = profiles.stream().map(CustomerProfile::getId).collect(Collectors.toSet());
 
         Map<UUID, UserQueryService.UserAccountView> usersById = userQueryService.findAccountViewsByIds(userIds);
-        Map<UUID, Long> txCountsByCustomerId = transactionQueryService.countByCustomerIds(customerIds);
-        Map<UUID, Long> alertCountsByCustomerId = alertQueryService.countByCustomerIds(customerIds);
+        Map<UUID, Long> txCountsByCustomerId = transactionStatsPort.countByCustomerIds(customerIds);
+        Map<UUID, Long> alertCountsByCustomerId = alertCountPort.countByCustomerIds(customerIds);
 
         List<AdminCustomerListItem> items = profiles.stream()
                 .map(profile -> {
@@ -141,9 +134,9 @@ public class AdminCustomerQueryService {
             throw new ApiException(ErrorCode.NOT_FOUND, "Customer user account not found.");
         }
 
-        TransactionQueryService.CustomerTransactionStatsView stats =
-                transactionQueryService.getCustomerStatistics(customerId);
-        long alertCount = alertQueryService.countByCustomerIds(Set.of(customerId))
+        CustomerTransactionStatsPort.CustomerTransactionStats stats =
+                transactionStatsPort.getCustomerStatistics(customerId);
+        long alertCount = alertCountPort.countByCustomerIds(Set.of(customerId))
                 .getOrDefault(customerId, 0L);
 
         return new AdminCustomerDetailResponse(
@@ -172,11 +165,11 @@ public class AdminCustomerQueryService {
      * Lists transactions for {@code customerId} with the same filters as C3 (D14).
      */
     @Transactional(readOnly = true)
-    public PageResponse<TransactionResponse> listTransactionsForAdmin(
+    public PageResponse<CustomerTransactionStatsPort.CustomerTransactionItem> listTransactionsForAdmin(
             UUID customerId,
-            TransactionStatus status,
-            RiskClassification riskClassification,
-            TransactionType transactionType,
+            String status,
+            String riskClassification,
+            String transactionType,
             Instant from,
             Instant to,
             int page,
@@ -185,7 +178,7 @@ public class AdminCustomerQueryService {
         if (!customerProfileRepository.existsById(customerId)) {
             throw new ApiException(ErrorCode.NOT_FOUND, "Customer not found.");
         }
-        return transactionQueryService.listForCustomer(
+        return transactionStatsPort.listTransactions(
                 customerId, status, riskClassification, transactionType, from, to, page, size, sort);
     }
 

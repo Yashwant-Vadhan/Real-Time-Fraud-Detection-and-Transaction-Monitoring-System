@@ -12,7 +12,6 @@ import com.frauddetection.common.exception.ErrorCode;
 import com.frauddetection.customer.service.CustomerQueryService;
 import com.frauddetection.risk.dto.RiskAssessmentView;
 import com.frauddetection.risk.service.RiskAssessmentQueryService;
-import com.frauddetection.transaction.service.TransactionQueryService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -37,17 +36,17 @@ public class CustomerAlertQueryService {
 
     private final FraudAlertRepository alertRepository;
     private final CustomerQueryService customerQueryService;
-    private final TransactionQueryService transactionQueryService;
+    private final CustomerAlertTransactionPort transactionPort;
     private final RiskAssessmentQueryService riskAssessmentQueryService;
 
     public CustomerAlertQueryService(
             FraudAlertRepository alertRepository,
             CustomerQueryService customerQueryService,
-            TransactionQueryService transactionQueryService,
+            CustomerAlertTransactionPort transactionPort,
             RiskAssessmentQueryService riskAssessmentQueryService) {
         this.alertRepository = alertRepository;
         this.customerQueryService = customerQueryService;
-        this.transactionQueryService = transactionQueryService;
+        this.transactionPort = transactionPort;
         this.riskAssessmentQueryService = riskAssessmentQueryService;
     }
 
@@ -75,8 +74,8 @@ public class CustomerAlertQueryService {
         Set<UUID> txIds = alertPage.getContent().stream()
                 .map(FraudAlert::getTransactionId)
                 .collect(Collectors.toSet());
-        Map<UUID, TransactionQueryService.CustomerTransactionSummaryView> txMap =
-                transactionQueryService.findCustomerSummariesByIds(customerId, txIds);
+        Map<UUID, CustomerAlertTransactionSummary> txMap =
+                transactionPort.findCustomerSummariesByIds(customerId, txIds);
 
         List<CustomerAlertListItem> items = alertPage.getContent().stream()
                 .map(alert -> new CustomerAlertListItem(
@@ -87,7 +86,7 @@ public class CustomerAlertQueryService {
                         alert.getSeverity(),
                         alert.getInvestigationStatus(),
                         alert.getCreatedAt(),
-                        toTxSummary(txMap.get(alert.getTransactionId()))))
+                        txMap.get(alert.getTransactionId())))
                 .toList();
 
         return new PageResponse<>(
@@ -103,7 +102,7 @@ public class CustomerAlertQueryService {
         FraudAlert alert = alertRepository.findByIdAndCustomerId(alertId, customerId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Alert not found."));
 
-        TransactionQueryService.CustomerTransactionSummaryView txSummary = transactionQueryService
+        CustomerAlertTransactionSummary txSummary = transactionPort
                 .findCustomerSummariesByIds(customerId, List.of(alert.getTransactionId()))
                 .get(alert.getTransactionId());
         RiskAssessmentView assessmentView = riskAssessmentQueryService
@@ -118,24 +117,12 @@ public class CustomerAlertQueryService {
                 alert.getSeverity(),
                 alert.getInvestigationStatus(),
                 alert.getCreatedAt(),
-                toTxSummary(txSummary),
+                txSummary,
                 assessmentView);
     }
 
     private UUID resolveCustomerId(UUID userId) {
         return customerQueryService.findCustomerIdByUserId(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Customer profile not found."));
-    }
-
-    private static CustomerAlertTransactionSummary toTxSummary(
-            TransactionQueryService.CustomerTransactionSummaryView tx) {
-        if (tx == null) {
-            return null;
-        }
-        return new CustomerAlertTransactionSummary(
-                tx.amount(),
-                tx.merchantName(),
-                tx.transactionTimestamp(),
-                tx.status().name());
     }
 }

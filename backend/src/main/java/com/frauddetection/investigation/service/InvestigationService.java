@@ -1,10 +1,10 @@
 package com.frauddetection.investigation.service;
 
-import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
-import com.frauddetection.alert.domain.InvestigationStatusHistory;
-import com.frauddetection.alert.repository.FraudAlertRepository;
-import com.frauddetection.alert.repository.InvestigationStatusHistoryRepository;
+import com.frauddetection.alert.dto.AlertStatusHistoryView;
+import com.frauddetection.alert.dto.AlertSummaryView;
+import com.frauddetection.alert.service.AlertQueryService;
+import com.frauddetection.alert.service.AlertService;
 import com.frauddetection.audit.domain.AuditAction;
 import com.frauddetection.audit.service.AuditCommand;
 import com.frauddetection.audit.service.AuditService;
@@ -47,8 +47,8 @@ public class InvestigationService {
     private static final int REASON_MIN = 5;
     private static final int REASON_MAX = 500;
 
-    private final FraudAlertRepository alertRepository;
-    private final InvestigationStatusHistoryRepository historyRepository;
+    private final AlertService alertService;
+    private final AlertQueryService alertQueryService;
     private final FraudCaseRepository fraudCaseRepository;
     private final InvestigationNoteService noteService;
     private final AdminTransactionQueryService adminTransactionQueryService;
@@ -58,8 +58,8 @@ public class InvestigationService {
     private final Clock clock;
 
     public InvestigationService(
-            FraudAlertRepository alertRepository,
-            InvestigationStatusHistoryRepository historyRepository,
+            AlertService alertService,
+            AlertQueryService alertQueryService,
             FraudCaseRepository fraudCaseRepository,
             InvestigationNoteService noteService,
             AdminTransactionQueryService adminTransactionQueryService,
@@ -67,8 +67,8 @@ public class InvestigationService {
             UserQueryService userQueryService,
             AuditService auditService,
             Clock clock) {
-        this.alertRepository = alertRepository;
-        this.historyRepository = historyRepository;
+        this.alertService = alertService;
+        this.alertQueryService = alertQueryService;
         this.fraudCaseRepository = fraudCaseRepository;
         this.noteService = noteService;
         this.adminTransactionQueryService = adminTransactionQueryService;
@@ -93,10 +93,10 @@ public class InvestigationService {
         Objects.requireNonNull(adminId, "adminId must not be null");
         Objects.requireNonNull(targetStatus, "targetStatus must not be null");
 
-        FraudAlert alert = alertRepository.findById(alertId)
+        AlertSummaryView alert = alertQueryService.findById(alertId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Fraud alert not found."));
 
-        InvestigationStatus currentStatus = alert.getInvestigationStatus();
+        InvestigationStatus currentStatus = alert.investigationStatus();
         validateTransition(currentStatus, targetStatus);
 
         boolean finalizing = targetStatus == InvestigationStatus.CONFIRMED_FRAUD
@@ -106,19 +106,10 @@ public class InvestigationService {
                 : requireLength(reason, "reason", REASON_MIN, REASON_MAX);
 
         Instant now = clock.instant();
-        alert.updateInvestigationStatus(targetStatus, now);
-        alertRepository.save(alert);
+        AlertSummaryView updatedAlert = alertService.transitionInvestigationStatus(
+                alertId, adminId, targetStatus, comment, now);
 
-        historyRepository.save(new InvestigationStatusHistory(
-                UUID.randomUUID(),
-                alertId,
-                currentStatus,
-                targetStatus,
-                adminId,
-                comment,
-                now));
-
-        FraudCase fraudCase = syncFraudCase(alert, targetStatus, comment, adminId, now, finalizing);
+        FraudCase fraudCase = syncFraudCase(updatedAlert, targetStatus, comment, adminId, now, finalizing);
 
         String actorEmail = userQueryService.findById(adminId)
                 .map(UserQueryService.UserSummaryView::email)
@@ -136,7 +127,7 @@ public class InvestigationService {
                         "toStatus", targetStatus.name(),
                         "caseId", fraudCase.getId().toString())));
 
-        return assembleDetail(alert, fraudCase);
+        return assembleDetail(updatedAlert, fraudCase);
     }
 
     /**
@@ -144,27 +135,27 @@ public class InvestigationService {
      */
     @Transactional(readOnly = true)
     public AdminAlertDetailResponse getAlertDetail(UUID alertId) {
-        FraudAlert alert = alertRepository.findById(alertId)
+        AlertSummaryView alert = alertQueryService.findById(alertId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Fraud alert not found."));
         FraudCase fraudCase = fraudCaseRepository.findByAlertId(alertId).orElse(null);
         return assembleDetail(alert, fraudCase);
     }
 
     private FraudCase syncFraudCase(
-            FraudAlert alert,
+            AlertSummaryView alert,
             InvestigationStatus targetStatus,
             String comment,
             UUID adminId,
             Instant now,
             boolean finalizing) {
-        FraudCase existing = fraudCaseRepository.findByAlertId(alert.getId()).orElse(null);
+        FraudCase existing = fraudCaseRepository.findByAlertId(alert.id()).orElse(null);
         if (finalizing) {
             if (existing == null) {
                 FraudCase created = new FraudCase(
                         UUID.randomUUID(),
-                        alert.getId(),
-                        alert.getTransactionId(),
-                        alert.getCustomerId(),
+                        alert.id(),
+                        alert.transactionId(),
+                        alert.customerId(),
                         targetStatus,
                         comment,
                         adminId,
@@ -186,11 +177,11 @@ public class InvestigationService {
         return fraudCaseRepository.save(existing);
     }
 
-    private AdminAlertDetailResponse assembleDetail(FraudAlert alert, FraudCase fraudCase) {
-        TransactionDetailResponse transaction = adminTransactionQueryService.getDetailForAdmin(alert.getTransactionId());
+    private AdminAlertDetailResponse assembleDetail(AlertSummaryView alert, FraudCase fraudCase) {
+        TransactionDetailResponse transaction = adminTransactionQueryService.getDetailForAdmin(alert.transactionId());
 
         CustomerQueryService.CustomerSummaryView customerSummary = customerQueryService
-                .findSummaryByCustomerId(alert.getCustomerId())
+                .findSummaryByCustomerId(alert.customerId())
                 .orElse(null);
         UserQueryService.UserSummaryView customerUser = customerSummary != null
                 ? userQueryService.findById(customerSummary.userId()).orElse(null)
@@ -198,15 +189,15 @@ public class InvestigationService {
         String customerName = customerUser != null ? customerUser.name() : "Unknown";
         String customerEmail = customerUser != null ? customerUser.email() : "";
         String registeredLocation = customerSummary != null ? customerSummary.registeredLocation() : "";
-        long totalTransactions = adminTransactionQueryService.countByCustomerId(alert.getCustomerId());
+        long totalTransactions = adminTransactionQueryService.countByCustomerId(alert.customerId());
 
-        List<InvestigationNoteView> notes = noteService.findByAlertId(alert.getId());
-        List<InvestigationStatusHistory> historyRows = historyRepository.findByAlertIdOrderByChangedAtAsc(alert.getId());
+        List<InvestigationNoteView> notes = noteService.findByAlertId(alert.id());
+        List<AlertStatusHistoryView> historyRows = alertQueryService.findStatusHistoryViews(alert.id());
 
         Set<UUID> actorIds = new HashSet<>();
-        for (InvestigationStatusHistory row : historyRows) {
-            if (row.getChangedBy() != null) {
-                actorIds.add(row.getChangedBy());
+        for (AlertStatusHistoryView row : historyRows) {
+            if (row.changedBy() != null) {
+                actorIds.add(row.changedBy());
             }
         }
         if (fraudCase != null) {
@@ -216,13 +207,13 @@ public class InvestigationService {
 
         List<InvestigationStatusHistoryView> historyViews = historyRows.stream()
                 .map(row -> new InvestigationStatusHistoryView(
-                        row.getFromStatus(),
-                        row.getToStatus(),
-                        row.getChangedBy() == null
+                        row.fromStatus(),
+                        row.toStatus(),
+                        row.changedBy() == null
                                 ? null
-                                : new ActorSummary(row.getChangedBy(), actorNames.getOrDefault(row.getChangedBy(), "Admin")),
-                        row.getComment(),
-                        row.getChangedAt()))
+                                : new ActorSummary(row.changedBy(), actorNames.getOrDefault(row.changedBy(), "Admin")),
+                        row.comment(),
+                        row.changedAt()))
                 .toList();
 
         FraudCaseSummaryView caseView = fraudCase == null
@@ -238,18 +229,18 @@ public class InvestigationService {
                         fraudCase.getDecidedAt());
 
         AdminAlertListItem alertView = new AdminAlertListItem(
-                alert.getId(),
-                alert.getTransactionId(),
-                alert.getCustomerId(),
+                alert.id(),
+                alert.transactionId(),
+                alert.customerId(),
                 customerName,
-                alert.getRiskScore(),
-                alert.getRiskClassification(),
-                alert.getSeverity(),
-                alert.getInvestigationStatus(),
-                alert.getCreatedAt());
+                alert.riskScore(),
+                alert.riskClassification(),
+                alert.severity(),
+                alert.investigationStatus(),
+                alert.createdAt());
 
         CustomerPanelView customerPanel = new CustomerPanelView(
-                alert.getCustomerId(),
+                alert.customerId(),
                 customerName,
                 customerEmail,
                 registeredLocation,

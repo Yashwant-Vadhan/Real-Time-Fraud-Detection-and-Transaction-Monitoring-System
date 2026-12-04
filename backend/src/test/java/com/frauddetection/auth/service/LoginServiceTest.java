@@ -13,7 +13,6 @@ import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
 import com.frauddetection.common.security.JwtProperties;
 import com.frauddetection.common.security.JwtTokenService;
-import com.frauddetection.customer.service.CustomerQueryService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -45,7 +44,7 @@ class LoginServiceTest {
     private UserRepository userRepository;
 
     @Mock
-    private CustomerQueryService customerQueryService;
+    private CustomerDirectoryPort customerDirectoryPort;
 
     @Mock
     private JwtTokenService jwtTokenService;
@@ -65,7 +64,7 @@ class LoginServiceTest {
         jwtProperties.setExpiryMinutes(60);
         loginService = new LoginService(
                 userRepository,
-                customerQueryService,
+                customerDirectoryPort,
                 passwordEncoder,
                 jwtTokenService,
                 jwtProperties,
@@ -164,7 +163,7 @@ class LoginServiceTest {
         UUID customerId = UUID.randomUUID();
         User customer = new User(custUserId, "Asha", "asha@example.com", "hash", UserRole.CUSTOMER, true, NOW);
         when(userRepository.findById(custUserId)).thenReturn(Optional.of(customer));
-        when(customerQueryService.findCustomerIdByUserId(custUserId)).thenReturn(Optional.of(customerId));
+        when(customerDirectoryPort.findCustomerIdByUserId(custUserId)).thenReturn(Optional.of(customerId));
 
         CurrentUserResponse custMe = loginService.currentUser(custUserId);
         assertThat(custMe.customerId()).isEqualTo(customerId);

@@ -1,11 +1,10 @@
 package com.frauddetection.investigation.service;
 
 import com.frauddetection.alert.domain.AlertSeverity;
-import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
-import com.frauddetection.alert.domain.InvestigationStatusHistory;
-import com.frauddetection.alert.repository.FraudAlertRepository;
-import com.frauddetection.alert.repository.InvestigationStatusHistoryRepository;
+import com.frauddetection.alert.dto.AlertSummaryView;
+import com.frauddetection.alert.service.AlertQueryService;
+import com.frauddetection.alert.service.AlertService;
 import com.frauddetection.audit.domain.AuditAction;
 import com.frauddetection.audit.service.AuditCommand;
 import com.frauddetection.audit.service.AuditService;
@@ -41,6 +40,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -51,9 +51,9 @@ class InvestigationServiceTest {
     private static final Instant NOW = Instant.parse("2026-12-04T12:00:00Z");
 
     @Mock
-    private FraudAlertRepository alertRepository;
+    private AlertService alertService;
     @Mock
-    private InvestigationStatusHistoryRepository historyRepository;
+    private AlertQueryService alertQueryService;
     @Mock
     private FraudCaseRepository fraudCaseRepository;
     @Mock
@@ -76,8 +76,8 @@ class InvestigationServiceTest {
     @BeforeEach
     void setUp() {
         service = new InvestigationService(
-                alertRepository,
-                historyRepository,
+                alertService,
+                alertQueryService,
                 fraudCaseRepository,
                 noteService,
                 adminTransactionQueryService,
@@ -91,12 +91,10 @@ class InvestigationServiceTest {
         customerId = UUID.randomUUID();
         adminId = UUID.randomUUID();
 
-        lenient().when(alertRepository.save(any(FraudAlert.class))).thenAnswer(inv -> inv.getArgument(0));
-        lenient().when(historyRepository.save(any(InvestigationStatusHistory.class))).thenAnswer(inv -> inv.getArgument(0));
         lenient().when(fraudCaseRepository.saveAndFlush(any(FraudCase.class))).thenAnswer(inv -> inv.getArgument(0));
         lenient().when(fraudCaseRepository.save(any(FraudCase.class))).thenAnswer(inv -> inv.getArgument(0));
         lenient().when(noteService.findByAlertId(alertId)).thenReturn(List.of());
-        lenient().when(historyRepository.findByAlertIdOrderByChangedAtAsc(alertId)).thenReturn(List.of());
+        lenient().when(alertQueryService.findStatusHistoryViews(alertId)).thenReturn(List.of());
         lenient().when(adminTransactionQueryService.getDetailForAdmin(txId)).thenReturn(new TransactionDetailResponse(
                 txId, customerId, "Asha", new BigDecimal("75000.00"), "INR", "Jewel Palace",
                 TransactionType.CARD, "Dubai", NOW, TransactionStatus.BLOCKED, 65,
@@ -112,8 +110,10 @@ class InvestigationServiceTest {
 
     @Test
     void confirmsFraudCreatesCaseRecordsHistoryAndAudits() {
-        FraudAlert alert = newAlert(InvestigationStatus.UNDER_INVESTIGATION);
-        when(alertRepository.findById(alertId)).thenReturn(Optional.of(alert));
+        when(alertQueryService.findById(alertId)).thenReturn(Optional.of(newAlert(InvestigationStatus.UNDER_INVESTIGATION)));
+        when(alertService.transitionInvestigationStatus(
+                eq(alertId), eq(adminId), eq(InvestigationStatus.CONFIRMED_FRAUD), any(), eq(NOW)))
+                .thenReturn(newAlert(InvestigationStatus.CONFIRMED_FRAUD));
         when(fraudCaseRepository.findByAlertId(alertId)).thenReturn(Optional.empty());
 
         AdminAlertDetailResponse res = service.changeStatus(
@@ -133,11 +133,13 @@ class InvestigationServiceTest {
 
     @Test
     void reopenRetainsPreviousFindingsAndSetsStatusToUnderInvestigation() {
-        FraudAlert alert = newAlert(InvestigationStatus.FALSE_POSITIVE);
         FraudCase existingCase = new FraudCase(
                 UUID.randomUUID(), alertId, txId, customerId, InvestigationStatus.FALSE_POSITIVE,
                 "Initial findings text", adminId, NOW.minusSeconds(300), NOW.minusSeconds(300), NOW.minusSeconds(300));
-        when(alertRepository.findById(alertId)).thenReturn(Optional.of(alert));
+        when(alertQueryService.findById(alertId)).thenReturn(Optional.of(newAlert(InvestigationStatus.FALSE_POSITIVE)));
+        when(alertService.transitionInvestigationStatus(
+                eq(alertId), eq(adminId), eq(InvestigationStatus.UNDER_INVESTIGATION), any(), eq(NOW)))
+                .thenReturn(newAlert(InvestigationStatus.UNDER_INVESTIGATION));
         when(fraudCaseRepository.findByAlertId(alertId)).thenReturn(Optional.of(existingCase));
 
         AdminAlertDetailResponse res = service.changeStatus(
@@ -160,8 +162,7 @@ class InvestigationServiceTest {
 
     @Test
     void invalidFindingsOrReasonLengthThrowsValidationError() {
-        FraudAlert openAlert = newAlert(InvestigationStatus.UNDER_INVESTIGATION);
-        when(alertRepository.findById(alertId)).thenReturn(Optional.of(openAlert));
+        when(alertQueryService.findById(alertId)).thenReturn(Optional.of(newAlert(InvestigationStatus.UNDER_INVESTIGATION)));
 
         assertThatThrownBy(() -> service.changeStatus(
                 alertId, adminId, InvestigationStatus.CONFIRMED_FRAUD, "short", null))
@@ -169,8 +170,7 @@ class InvestigationServiceTest {
                 .extracting(ex -> ((ApiException) ex).getErrorCode())
                 .isEqualTo(ErrorCode.VALIDATION_ERROR);
 
-        FraudAlert closedAlert = newAlert(InvestigationStatus.CONFIRMED_FRAUD);
-        when(alertRepository.findById(alertId)).thenReturn(Optional.of(closedAlert));
+        when(alertQueryService.findById(alertId)).thenReturn(Optional.of(newAlert(InvestigationStatus.CONFIRMED_FRAUD)));
 
         assertThatThrownBy(() -> service.changeStatus(
                 alertId, adminId, InvestigationStatus.UNDER_INVESTIGATION, null, "no"))
@@ -180,7 +180,7 @@ class InvestigationServiceTest {
     }
 
     private void assertIllegal(InvestigationStatus from, InvestigationStatus to) {
-        when(alertRepository.findById(alertId)).thenReturn(Optional.of(newAlert(from)));
+        when(alertQueryService.findById(alertId)).thenReturn(Optional.of(newAlert(from)));
         assertThatThrownBy(() -> service.changeStatus(
                 alertId, adminId, to, "Valid findings text 123", "Valid reason text"))
                 .isInstanceOf(ApiException.class)
@@ -188,8 +188,8 @@ class InvestigationServiceTest {
                 .isEqualTo(ErrorCode.INVALID_STATUS_TRANSITION);
     }
 
-    private FraudAlert newAlert(InvestigationStatus status) {
-        return new FraudAlert(
+    private AlertSummaryView newAlert(InvestigationStatus status) {
+        return new AlertSummaryView(
                 alertId, txId, customerId, UUID.randomUUID(),
                 (short) 65, RiskClassification.HIGH_RISK, AlertSeverity.URGENT,
                 status, NOW.minusSeconds(600), NOW.minusSeconds(600));

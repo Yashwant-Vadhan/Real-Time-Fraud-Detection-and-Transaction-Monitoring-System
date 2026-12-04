@@ -13,7 +13,6 @@ import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
 import com.frauddetection.common.security.JwtProperties;
 import com.frauddetection.common.security.JwtTokenService;
-import com.frauddetection.customer.service.CustomerQueryService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,7 +36,7 @@ public class LoginService {
     private static final Duration LOCK_DURATION = Duration.ofMinutes(15);
 
     private final UserRepository userRepository;
-    private final CustomerQueryService customerQueryService;
+    private final CustomerDirectoryPort customerDirectoryPort;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenService jwtTokenService;
     private final JwtProperties jwtProperties;
@@ -47,14 +46,14 @@ public class LoginService {
 
     public LoginService(
             UserRepository userRepository,
-            CustomerQueryService customerQueryService,
+            CustomerDirectoryPort customerDirectoryPort,
             PasswordEncoder passwordEncoder,
             JwtTokenService jwtTokenService,
             JwtProperties jwtProperties,
             AuditService auditService,
             Clock clock) {
         this.userRepository = userRepository;
-        this.customerQueryService = customerQueryService;
+        this.customerDirectoryPort = customerDirectoryPort;
         this.passwordEncoder = passwordEncoder;
         this.jwtTokenService = jwtTokenService;
         this.jwtProperties = jwtProperties;
@@ -134,7 +133,7 @@ public class LoginService {
                 .orElseThrow(() -> new ApiException(ErrorCode.UNAUTHENTICATED, "Authentication is required."));
 
         UUID customerId = user.getRole() == UserRole.CUSTOMER
-                ? customerQueryService.findCustomerIdByUserId(user.getId()).orElse(null)
+                ? customerDirectoryPort.findCustomerIdByUserId(user.getId()).orElse(null)
                 : null;
 
         return new CurrentUserResponse(

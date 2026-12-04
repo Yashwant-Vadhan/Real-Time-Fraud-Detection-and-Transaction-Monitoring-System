@@ -1,9 +1,8 @@
 package com.frauddetection.investigation.service;
 
-import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
-import com.frauddetection.alert.repository.FraudAlertRepository;
-import com.frauddetection.alert.repository.FraudAlertSpecifications;
+import com.frauddetection.alert.dto.AlertSummaryView;
+import com.frauddetection.alert.service.AlertQueryService;
 import com.frauddetection.common.dto.PageResponse;
 import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
@@ -36,13 +35,13 @@ public class AdminAlertQueryService {
     private static final String DEFAULT_SORT_FIELD = "createdAt";
     private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("createdAt", "riskScore");
 
-    private final FraudAlertRepository alertRepository;
+    private final AlertQueryService alertQueryService;
     private final CustomerQueryService customerQueryService;
 
     public AdminAlertQueryService(
-            FraudAlertRepository alertRepository,
+            AlertQueryService alertQueryService,
             CustomerQueryService customerQueryService) {
-        this.alertRepository = alertRepository;
+        this.alertQueryService = alertQueryService;
         this.customerQueryService = customerQueryService;
     }
 
@@ -60,26 +59,25 @@ public class AdminAlertQueryService {
         }
         Pageable pageable = toPageable(page, size, sortParam);
 
-        Page<FraudAlert> alertPage = alertRepository.findAll(
-                FraudAlertSpecifications.filter(investigationStatus, riskClassification, customerId, from, to),
-                pageable);
+        Page<AlertSummaryView> alertPage = alertQueryService.findAlerts(
+                investigationStatus, riskClassification, customerId, from, to, pageable);
 
         Set<UUID> customerIds = alertPage.getContent().stream()
-                .map(FraudAlert::getCustomerId)
+                .map(AlertSummaryView::customerId)
                 .collect(Collectors.toSet());
         Map<UUID, String> customerNames = customerQueryService.findNamesByIds(customerIds);
 
         List<AdminAlertListItem> items = alertPage.getContent().stream()
                 .map(a -> new AdminAlertListItem(
-                        a.getId(),
-                        a.getTransactionId(),
-                        a.getCustomerId(),
-                        customerNames.getOrDefault(a.getCustomerId(), "Unknown"),
-                        a.getRiskScore(),
-                        a.getRiskClassification(),
-                        a.getSeverity(),
-                        a.getInvestigationStatus(),
-                        a.getCreatedAt()))
+                        a.id(),
+                        a.transactionId(),
+                        a.customerId(),
+                        customerNames.getOrDefault(a.customerId(), "Unknown"),
+                        a.riskScore(),
+                        a.riskClassification(),
+                        a.severity(),
+                        a.investigationStatus(),
+                        a.createdAt()))
                 .toList();
 
         return new PageResponse<>(
@@ -119,13 +117,15 @@ public class AdminAlertQueryService {
         Sort.Direction direction = Sort.Direction.DESC;
         if (parts.length == 2 && !parts[1].isBlank()) {
             String dirToken = parts[1].trim().toLowerCase(Locale.ROOT);
-            direction = switch (dirToken) {
-                case "asc" -> Sort.Direction.ASC;
-                case "desc" -> Sort.Direction.DESC;
-                default -> throw new ApiException(
+            if ("asc".equals(dirToken)) {
+                direction = Sort.Direction.ASC;
+            } else if ("desc".equals(dirToken)) {
+                direction = Sort.Direction.DESC;
+            } else {
+                throw new ApiException(
                         ErrorCode.VALIDATION_ERROR,
                         "Unsupported sort direction '" + parts[1].trim() + "'. Allowed: asc, desc.");
-            };
+            }
         }
         return Sort.by(direction, field);
     }

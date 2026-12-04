@@ -2,11 +2,18 @@ package com.frauddetection.alert.service;
 
 import com.frauddetection.alert.domain.InvestigationStatus;
 import com.frauddetection.alert.domain.InvestigationStatusHistory;
+import com.frauddetection.alert.dto.AlertStatusHistoryView;
 import com.frauddetection.alert.dto.AlertSummaryView;
 import com.frauddetection.alert.repository.FraudAlertRepository;
+import com.frauddetection.alert.repository.FraudAlertSpecifications;
 import com.frauddetection.alert.repository.InvestigationStatusHistoryRepository;
+import com.frauddetection.risk.domain.RiskClassification;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
 
 import java.util.Collection;
 import java.util.List;
@@ -68,6 +75,31 @@ public class AlertQueryService {
 
     public List<InvestigationStatusHistory> findStatusHistory(UUID alertId) {
         return historyRepository.findByAlertIdOrderByChangedAtAsc(alertId);
+    }
+
+    /**
+     * Returns status history entries as DTO views for cross-module callers.
+     */
+    public List<AlertStatusHistoryView> findStatusHistoryViews(UUID alertId) {
+        return historyRepository.findByAlertIdOrderByChangedAtAsc(alertId).stream()
+                .map(AlertStatusHistoryView::from)
+                .toList();
+    }
+
+    /**
+     * Searches fraud alerts using optional filters and pagination for cross-module admin queries.
+     */
+    public Page<AlertSummaryView> findAlerts(
+            InvestigationStatus investigationStatus,
+            RiskClassification riskClassification,
+            UUID customerId,
+            Instant from,
+            Instant to,
+            Pageable pageable) {
+        return alertRepository.findAll(
+                        FraudAlertSpecifications.filter(investigationStatus, riskClassification, customerId, from, to),
+                        pageable)
+                .map(AlertSummaryView::from);
     }
 
     /**

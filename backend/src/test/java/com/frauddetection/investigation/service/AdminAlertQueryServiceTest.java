@@ -1,9 +1,9 @@
 package com.frauddetection.investigation.service;
 
 import com.frauddetection.alert.domain.AlertSeverity;
-import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
-import com.frauddetection.alert.repository.FraudAlertRepository;
+import com.frauddetection.alert.dto.AlertSummaryView;
+import com.frauddetection.alert.service.AlertQueryService;
 import com.frauddetection.common.dto.PageResponse;
 import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
@@ -17,7 +17,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 
 import java.time.Instant;
 import java.util.List;
@@ -36,7 +35,7 @@ class AdminAlertQueryServiceTest {
     private static final Instant NOW = Instant.parse("2026-12-04T12:00:00Z");
 
     @Mock
-    private FraudAlertRepository alertRepository;
+    private AlertQueryService alertQueryService;
     @Mock
     private CustomerQueryService customerQueryService;
 
@@ -44,19 +43,18 @@ class AdminAlertQueryServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new AdminAlertQueryService(alertRepository, customerQueryService);
+        service = new AdminAlertQueryService(alertQueryService, customerQueryService);
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     void listAlertsBatchResolvesCustomerNames() {
         UUID customerId = UUID.randomUUID();
-        FraudAlert alert = new FraudAlert(
+        AlertSummaryView alert = new AlertSummaryView(
                 UUID.randomUUID(), UUID.randomUUID(), customerId, UUID.randomUUID(),
                 (short) 55, RiskClassification.SUSPICIOUS, AlertSeverity.STANDARD,
                 InvestigationStatus.UNDER_INVESTIGATION, NOW, NOW);
 
-        when(alertRepository.findAll(any(Specification.class), any(Pageable.class)))
+        when(alertQueryService.findAlerts(any(), any(), any(), any(), any(), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(alert)));
         when(customerQueryService.findNamesByIds(Set.of(customerId)))
                 .thenReturn(Map.of(customerId, "Kavya P"));

@@ -1,6 +1,6 @@
 package com.frauddetection.transaction.service;
 
-import com.frauddetection.alert.domain.FraudAlert;
+import com.frauddetection.alert.dto.AlertSummaryView;
 import com.frauddetection.alert.service.AlertService;
 import com.frauddetection.audit.domain.AuditAction;
 import com.frauddetection.audit.service.AuditCommand;
@@ -118,7 +118,7 @@ public class TransactionProcessingService {
             UUID assessmentId = riskAssessmentQueryService
                     .findAssessmentIdByTransactionId(transaction.getId())
                     .orElseThrow();
-            FraudAlert alert = alertService.createFor(
+            AlertSummaryView alert = alertService.createAlertSummaryFor(
                     transaction.getId(),
                     command.customerId(),
                     assessmentId,
@@ -126,7 +126,7 @@ public class TransactionProcessingService {
                     outcome.classification());
             notificationService.createFor(
                     command.customerId(),
-                    alert.getId(),
+                    alert.id(),
                     transaction.getId(),
                     outcome.classification(),
                     normalizedAmount,
@@ -134,12 +134,12 @@ public class TransactionProcessingService {
             auditService.record(AuditCommand.system(
                     AuditAction.ALERT_CREATED,
                     "ALERT",
-                    alert.getId().toString(),
+                    alert.id().toString(),
                     Map.of(
                             "transactionId", transaction.getId().toString(),
                             "classification", outcome.classification().name(),
-                            "severity", alert.getSeverity().name())));
-            alertId = alert.getId();
+                            "severity", alert.severity().name())));
+            alertId = alert.id();
         }
 
         return TransactionDetailResponse.forCustomer(transaction, assessmentView, alertId);

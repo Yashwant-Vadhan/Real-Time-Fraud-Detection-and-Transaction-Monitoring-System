@@ -10,7 +10,6 @@ import com.frauddetection.auth.repository.UserRepository;
 import com.frauddetection.common.config.LocationsProperties;
 import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
-import com.frauddetection.customer.service.CustomerProvisioningService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +24,7 @@ import java.util.UUID;
 public class RegistrationService {
 
     private final UserRepository userRepository;
-    private final CustomerProvisioningService customerProvisioningService;
+    private final CustomerDirectoryPort customerDirectoryPort;
     private final PasswordEncoder passwordEncoder;
     private final AuditService auditService;
     private final LocationsProperties locationsProperties;
@@ -33,13 +32,13 @@ public class RegistrationService {
 
     public RegistrationService(
             UserRepository userRepository,
-            CustomerProvisioningService customerProvisioningService,
+            CustomerDirectoryPort customerDirectoryPort,
             PasswordEncoder passwordEncoder,
             AuditService auditService,
             LocationsProperties locationsProperties,
             Clock clock) {
         this.userRepository = userRepository;
-        this.customerProvisioningService = customerProvisioningService;
+        this.customerDirectoryPort = customerDirectoryPort;
         this.passwordEncoder = passwordEncoder;
         this.auditService = auditService;
         this.locationsProperties = locationsProperties;
@@ -73,7 +72,7 @@ public class RegistrationService {
                 now);
         userRepository.save(user);
 
-        customerProvisioningService.createProfile(user.getId(), canonicalLocation, now);
+        customerDirectoryPort.createProfile(user.getId(), canonicalLocation, now);
         auditService.record(
                 AuditAction.USER_REGISTERED,
                 user.getId(),

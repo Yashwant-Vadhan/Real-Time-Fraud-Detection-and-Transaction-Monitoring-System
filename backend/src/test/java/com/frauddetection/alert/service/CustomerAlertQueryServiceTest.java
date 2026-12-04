@@ -5,6 +5,7 @@ import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
 import com.frauddetection.alert.dto.CustomerAlertDetailResponse;
 import com.frauddetection.alert.dto.CustomerAlertListItem;
+import com.frauddetection.alert.dto.CustomerAlertTransactionSummary;
 import com.frauddetection.alert.repository.FraudAlertRepository;
 import com.frauddetection.common.dto.PageResponse;
 import com.frauddetection.common.exception.ApiException;
@@ -13,8 +14,6 @@ import com.frauddetection.customer.service.CustomerQueryService;
 import com.frauddetection.risk.domain.RiskClassification;
 import com.frauddetection.risk.dto.RiskAssessmentView;
 import com.frauddetection.risk.service.RiskAssessmentQueryService;
-import com.frauddetection.transaction.domain.TransactionStatus;
-import com.frauddetection.transaction.service.TransactionQueryService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -47,7 +46,7 @@ class CustomerAlertQueryServiceTest {
     @Mock
     private CustomerQueryService customerQueryService;
     @Mock
-    private TransactionQueryService transactionQueryService;
+    private CustomerAlertTransactionPort transactionPort;
     @Mock
     private RiskAssessmentQueryService riskAssessmentQueryService;
 
@@ -56,7 +55,7 @@ class CustomerAlertQueryServiceTest {
     @BeforeEach
     void setUp() {
         service = new CustomerAlertQueryService(
-                alertRepository, customerQueryService, transactionQueryService, riskAssessmentQueryService);
+                alertRepository, customerQueryService, transactionPort, riskAssessmentQueryService);
     }
 
     @Test
@@ -73,9 +72,9 @@ class CustomerAlertQueryServiceTest {
         when(alertRepository.findByCustomerIdAndInvestigationStatus(
                 eq(customerId), eq(InvestigationStatus.UNDER_INVESTIGATION), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(alert)));
-        when(transactionQueryService.findCustomerSummariesByIds(customerId, Set.of(txId)))
-                .thenReturn(Map.of(txId, new TransactionQueryService.CustomerTransactionSummaryView(
-                        txId, new BigDecimal("35000.00"), "Metro Mart", NOW, TransactionStatus.FLAGGED)));
+        when(transactionPort.findCustomerSummariesByIds(customerId, Set.of(txId)))
+                .thenReturn(Map.of(txId, new CustomerAlertTransactionSummary(
+                        new BigDecimal("35000.00"), "Metro Mart", NOW, "FLAGGED")));
 
         PageResponse<CustomerAlertListItem> page = service.listForCustomer(
                 userId, InvestigationStatus.UNDER_INVESTIGATION, 0, 20);
@@ -105,9 +104,9 @@ class CustomerAlertQueryServiceTest {
                 (short) 70, RiskClassification.HIGH_RISK, AlertSeverity.URGENT,
                 InvestigationStatus.UNDER_INVESTIGATION, NOW, NOW);
         when(alertRepository.findByIdAndCustomerId(alertId, customerId)).thenReturn(Optional.of(alert));
-        when(transactionQueryService.findCustomerSummariesByIds(customerId, List.of(txId)))
-                .thenReturn(Map.of(txId, new TransactionQueryService.CustomerTransactionSummaryView(
-                        txId, new BigDecimal("75000.00"), "Jewel Palace", NOW, TransactionStatus.BLOCKED)));
+        when(transactionPort.findCustomerSummariesByIds(customerId, List.of(txId)))
+                .thenReturn(Map.of(txId, new CustomerAlertTransactionSummary(
+                        new BigDecimal("75000.00"), "Jewel Palace", NOW, "BLOCKED")));
         when(riskAssessmentQueryService.findCustomerViewByTransactionId(txId))
                 .thenReturn(Optional.of(new RiskAssessmentView(
                         (short) 70, null, "HIGH_RISK", "Blocked", List.of(), NOW, null)));

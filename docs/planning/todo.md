@@ -2611,7 +2611,9 @@ title: Module boundary review
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Completed module boundary audit against TECH_RULES §3.2: eliminated cross-module entity/repository imports (TransactionProcessingService -> AlertSummaryView; AdminAlertQueryService & InvestigationService -> AlertQueryService & AlertService) and eliminated all module dependency cycles via published ports (CustomerDirectoryPort, CustomerAlertTransactionPort, CustomerTransactionStatsPort, CustomerAlertCountPort). Static audit confirmed 0 violations, 0 cycles, 0 controller repo calls, 0 fraud->transaction imports; documented in docs/evidence/module-boundary-review.md; full ./mvnw -B -ntp verify passed (140 unit + 141 IT green).
+completed: 2026-12-04
 depends: T4-020
 requires: NFR-MNT-01
 est: 90

@@ -4,10 +4,14 @@ import com.frauddetection.alert.domain.AlertSeverity;
 import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
 import com.frauddetection.alert.domain.InvestigationStatusHistory;
+import com.frauddetection.alert.dto.AlertSummaryView;
 import com.frauddetection.alert.repository.FraudAlertRepository;
 import com.frauddetection.alert.repository.InvestigationStatusHistoryRepository;
+import com.frauddetection.common.exception.ApiException;
+import com.frauddetection.common.exception.ErrorCode;
 import com.frauddetection.risk.domain.RiskClassification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
@@ -42,6 +46,57 @@ public class AlertService {
      */
     @Transactional
     public FraudAlert createFor(
+            UUID transactionId,
+            UUID customerId,
+            UUID riskAssessmentId,
+            short riskScore,
+            RiskClassification classification) {
+        return createAlertEntity(transactionId, customerId, riskAssessmentId, riskScore, classification);
+    }
+
+    /**
+     * Creates a {@link FraudAlert} for cross-module callers without exposing the JPA entity.
+     */
+    @Transactional
+    public AlertSummaryView createAlertSummaryFor(
+            UUID transactionId,
+            UUID customerId,
+            UUID riskAssessmentId,
+            short riskScore,
+            RiskClassification classification) {
+        return AlertSummaryView.from(
+                createAlertEntity(transactionId, customerId, riskAssessmentId, riskScore, classification));
+    }
+
+    /**
+     * Updates an alert's investigation status and records a history row inside the caller's transaction.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public AlertSummaryView transitionInvestigationStatus(
+            UUID alertId,
+            UUID adminId,
+            InvestigationStatus targetStatus,
+            String comment,
+            Instant now) {
+        FraudAlert alert = alertRepository.findById(alertId)
+                .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Fraud alert not found."));
+        InvestigationStatus previousStatus = alert.getInvestigationStatus();
+        alert.updateInvestigationStatus(targetStatus, now);
+        FraudAlert saved = alertRepository.save(alert);
+
+        historyRepository.save(new InvestigationStatusHistory(
+                UUID.randomUUID(),
+                alertId,
+                previousStatus,
+                targetStatus,
+                adminId,
+                comment,
+                now));
+
+        return AlertSummaryView.from(saved);
+    }
+
+    private FraudAlert createAlertEntity(
             UUID transactionId,
             UUID customerId,
             UUID riskAssessmentId,

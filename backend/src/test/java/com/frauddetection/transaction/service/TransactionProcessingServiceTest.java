@@ -1,8 +1,8 @@
 package com.frauddetection.transaction.service;
 
 import com.frauddetection.alert.domain.AlertSeverity;
-import com.frauddetection.alert.domain.FraudAlert;
 import com.frauddetection.alert.domain.InvestigationStatus;
+import com.frauddetection.alert.dto.AlertSummaryView;
 import com.frauddetection.alert.service.AlertService;
 import com.frauddetection.audit.service.AuditService;
 import com.frauddetection.customer.service.CustomerQueryService;
@@ -171,9 +171,9 @@ class TransactionProcessingServiceTest {
         UUID alertId = UUID.randomUUID();
         when(riskAssessmentQueryService.findAssessmentIdByTransactionId(any()))
                 .thenReturn(Optional.of(assessmentId));
-        when(alertService.createFor(any(), eq(customerId), eq(assessmentId), anyShort(),
+        when(alertService.createAlertSummaryFor(any(), eq(customerId), eq(assessmentId), anyShort(),
                 eq(com.frauddetection.risk.domain.RiskClassification.HIGH_RISK)))
-                .thenReturn(new FraudAlert(
+                .thenReturn(new AlertSummaryView(
                         alertId, UUID.randomUUID(), customerId, assessmentId,
                         (short) 65, com.frauddetection.risk.domain.RiskClassification.HIGH_RISK,
                         AlertSeverity.URGENT, InvestigationStatus.UNDER_INVESTIGATION, NOW, NOW));

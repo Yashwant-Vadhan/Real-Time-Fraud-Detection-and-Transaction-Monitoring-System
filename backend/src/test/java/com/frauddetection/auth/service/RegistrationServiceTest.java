@@ -10,7 +10,6 @@ import com.frauddetection.auth.repository.UserRepository;
 import com.frauddetection.common.config.LocationsProperties;
 import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
-import com.frauddetection.customer.service.CustomerProvisioningService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,7 +36,7 @@ class RegistrationServiceTest {
     @Mock
     private UserRepository userRepository;
     @Mock
-    private CustomerProvisioningService customerProvisioningService;
+    private CustomerDirectoryPort customerDirectoryPort;
     @Mock
     private PasswordEncoder passwordEncoder;
     @Mock
@@ -53,7 +52,7 @@ class RegistrationServiceTest {
         fixedNow = Instant.parse("2026-12-04T10:00:00Z");
         service = new RegistrationService(
                 userRepository,
-                customerProvisioningService,
+                customerDirectoryPort,
                 passwordEncoder,
                 auditService,
                 locations,
@@ -65,7 +64,7 @@ class RegistrationServiceTest {
         when(userRepository.existsByEmailIgnoreCase("alice@example.com")).thenReturn(false);
         when(passwordEncoder.encode("Secret123")).thenReturn("$2a$04$hashed");
         when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(customerProvisioningService.createProfile(any(UUID.class), eq("Chennai"), eq(fixedNow)))
+        when(customerDirectoryPort.createProfile(any(UUID.class), eq("Chennai"), eq(fixedNow)))
                 .thenReturn(UUID.randomUUID());
 
         RegisterResponse response = service.register(

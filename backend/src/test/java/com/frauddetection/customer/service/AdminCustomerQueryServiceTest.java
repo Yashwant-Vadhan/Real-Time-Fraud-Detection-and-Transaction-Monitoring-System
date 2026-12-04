@@ -1,6 +1,5 @@
 package com.frauddetection.customer.service;
 
-import com.frauddetection.alert.service.AlertQueryService;
 import com.frauddetection.auth.service.UserQueryService;
 import com.frauddetection.common.dto.PageResponse;
 import com.frauddetection.common.exception.ApiException;
@@ -9,9 +8,6 @@ import com.frauddetection.customer.domain.CustomerProfile;
 import com.frauddetection.customer.dto.AdminCustomerDetailResponse;
 import com.frauddetection.customer.dto.AdminCustomerListItem;
 import com.frauddetection.customer.repository.CustomerProfileRepository;
-import com.frauddetection.transaction.domain.TransactionStatus;
-import com.frauddetection.transaction.dto.TransactionResponse;
-import com.frauddetection.transaction.service.TransactionQueryService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -48,10 +44,10 @@ class AdminCustomerQueryServiceTest {
     private UserQueryService userQueryService;
 
     @Mock
-    private TransactionQueryService transactionQueryService;
+    private CustomerTransactionStatsPort transactionStatsPort;
 
     @Mock
-    private AlertQueryService alertQueryService;
+    private CustomerAlertCountPort alertCountPort;
 
     private AdminCustomerQueryService service;
 
@@ -60,8 +56,8 @@ class AdminCustomerQueryServiceTest {
         service = new AdminCustomerQueryService(
                 customerProfileRepository,
                 userQueryService,
-                transactionQueryService,
-                alertQueryService);
+                transactionStatsPort,
+                alertCountPort);
     }
 
     @Test
@@ -79,9 +75,9 @@ class AdminCustomerQueryServiceTest {
         when(userQueryService.findAccountViewsByIds(Set.of(user1, user2))).thenReturn(Map.of(
                 user1, new UserQueryService.UserAccountView(user1, "Asha", "asha@example.test", true, NOW, NOW),
                 user2, new UserQueryService.UserAccountView(user2, "Vikram", "vikram@example.test", false, null, NOW)));
-        when(transactionQueryService.countByCustomerIds(Set.of(cust1, cust2)))
+        when(transactionStatsPort.countByCustomerIds(Set.of(cust1, cust2)))
                 .thenReturn(Map.of(cust1, 12L));
-        when(alertQueryService.countByCustomerIds(Set.of(cust1, cust2)))
+        when(alertCountPort.countByCustomerIds(Set.of(cust1, cust2)))
                 .thenReturn(Map.of(cust1, 3L, cust2, 1L));
 
         PageResponse<AdminCustomerListItem> page = service.listForAdmin(null, null, 0, 20, "createdAt,desc");
@@ -94,8 +90,8 @@ class AdminCustomerQueryServiceTest {
         assertThat(page.content().get(1).enabled()).isFalse();
 
         verify(userQueryService).findAccountViewsByIds(Set.of(user1, user2));
-        verify(transactionQueryService).countByCustomerIds(Set.of(cust1, cust2));
-        verify(alertQueryService).countByCustomerIds(Set.of(cust1, cust2));
+        verify(transactionStatsPort).countByCustomerIds(Set.of(cust1, cust2));
+        verify(alertCountPort).countByCustomerIds(Set.of(cust1, cust2));
     }
 
     @Test
@@ -106,7 +102,7 @@ class AdminCustomerQueryServiceTest {
 
         assertThat(page.content()).isEmpty();
         assertThat(page.totalElements()).isZero();
-        verifyNoInteractions(customerProfileRepository, transactionQueryService, alertQueryService);
+        verifyNoInteractions(customerProfileRepository, transactionStatsPort, alertCountPort);
     }
 
     @Test
@@ -119,10 +115,10 @@ class AdminCustomerQueryServiceTest {
         when(userQueryService.findAccountViewsByIds(Set.of(userId))).thenReturn(Map.of(
                 userId, new UserQueryService.UserAccountView(
                         userId, "Meera", "meera@example.test", true, NOW.minusSeconds(60), NOW)));
-        when(transactionQueryService.getCustomerStatistics(customerId)).thenReturn(
-                new TransactionQueryService.CustomerTransactionStatsView(
+        when(transactionStatsPort.getCustomerStatistics(customerId)).thenReturn(
+                new CustomerTransactionStatsPort.CustomerTransactionStats(
                         7L, 4L, 2L, 1L, 4L, 2L, 1L, new BigDecimal("18500.50")));
-        when(alertQueryService.countByCustomerIds(Set.of(customerId))).thenReturn(Map.of(customerId, 3L));
+        when(alertCountPort.countByCustomerIds(Set.of(customerId))).thenReturn(Map.of(customerId, 3L));
 
         AdminCustomerDetailResponse detail = service.getDetailForAdmin(customerId);
 
@@ -148,17 +144,18 @@ class AdminCustomerQueryServiceTest {
     }
 
     @Test
-    void listTransactionsForAdminValidatesExistenceAndDelegatesToTransactionQueryService() {
+    void listTransactionsForAdminValidatesExistenceAndDelegatesToPort() {
         UUID customerId = UUID.randomUUID();
         when(customerProfileRepository.existsById(customerId)).thenReturn(true);
-        PageResponse<TransactionResponse> expected = new PageResponse<>(List.of(), 0, 20, 0, 0);
-        when(transactionQueryService.listForCustomer(
-                eq(customerId), eq(TransactionStatus.FLAGGED), eq(null), eq(null), eq(null), eq(null),
+        PageResponse<CustomerTransactionStatsPort.CustomerTransactionItem> expected =
+                new PageResponse<>(List.of(), 0, 20, 0, 0);
+        when(transactionStatsPort.listTransactions(
+                eq(customerId), eq("FLAGGED"), eq(null), eq(null), eq(null), eq(null),
                 eq(0), eq(20), eq("transactionTimestamp,desc")))
                 .thenReturn(expected);
 
-        PageResponse<TransactionResponse> actual = service.listTransactionsForAdmin(
-                customerId, TransactionStatus.FLAGGED, null, null, null, null, 0, 20, "transactionTimestamp,desc");
+        PageResponse<CustomerTransactionStatsPort.CustomerTransactionItem> actual = service.listTransactionsForAdmin(
+                customerId, "FLAGGED", null, null, null, null, 0, 20, "transactionTimestamp,desc");
         assertThat(actual).isSameAs(expected);
 
         UUID missingId = UUID.randomUUID();
