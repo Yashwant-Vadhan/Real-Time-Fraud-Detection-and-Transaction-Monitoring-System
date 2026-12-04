@@ -2677,7 +2677,9 @@ title: Postman run and evidence
 owner: VK
 support: SK
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/postman-run-summary.json (commit a5c3d08, 43/43 requests, 83/83 assertions passed, 0 failures)
+completed: 2026-12-04
 depends: T6-008
 requires: NFR-TST-03
 est: 60

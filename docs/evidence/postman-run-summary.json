@@ -1,0 +1,745 @@
+{
+  "commit": "a5c3d08",
+  "environment": "Local Windows 11, Java 21, Spring Boot (dev profile), PostgreSQL 17 (frauddb)",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 43,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 43,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 43,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 43,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 83,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 43,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 65.27906976744185,
+    "responseMin": 6,
+    "responseMax": 491,
+    "responseSd": 101.02597537990044,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796402215299,
+    "completed": 1796402221639
+  },
+  "requests": [
+    {
+      "name": "Get Allowed Locations",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 38,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has non-empty locations array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Register Customer",
+      "method": "POST",
+      "statusCode": 201,
+      "responseTimeMs": 491,
+      "assertions": [
+        {
+          "name": "Status 201",
+          "passed": true
+        },
+        {
+          "name": "Role is CUSTOMER",
+          "passed": true
+        },
+        {
+          "name": "Has id and email",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login Customer",
+      "method": "POST",
+      "statusCode": 200,
+      "responseTimeMs": 412,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Returns Bearer token",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login Admin",
+      "method": "POST",
+      "statusCode": 200,
+      "responseTimeMs": 300,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Role is ADMIN",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Current User (Customer)",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 28,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has customerId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Current User Unauthenticated (401)",
+      "method": "GET",
+      "statusCode": 401,
+      "responseTimeMs": 14,
+      "assertions": [
+        {
+          "name": "Status 401",
+          "passed": true
+        },
+        {
+          "name": "ProblemDetail code UNAUTHENTICATED",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Customer Profile",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has email and registeredLocation",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Customer Overview",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 106,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has totals and riskDistribution",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create Normal Transaction",
+      "method": "POST",
+      "statusCode": 201,
+      "responseTimeMs": 211,
+      "assertions": [
+        {
+          "name": "Status 201",
+          "passed": true
+        },
+        {
+          "name": "Approved NORMAL transaction",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create High-Value Flagged Transaction",
+      "method": "POST",
+      "statusCode": 201,
+      "responseTimeMs": 111,
+      "assertions": [
+        {
+          "name": "Status 201",
+          "passed": true
+        },
+        {
+          "name": "Flagged or Blocked with alertId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create Transaction Validation Error (400)",
+      "method": "POST",
+      "statusCode": 400,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "Status 400",
+          "passed": true
+        },
+        {
+          "name": "ProblemDetail code VALIDATION_ERROR",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Customer Transactions",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 34,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has content array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Customer Transaction Detail",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 39,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Matches transactionId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Customer Alerts",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 32,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has alerts",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Customer Alert Detail",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 29,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "No internal notes exposed to customer",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Customer Notifications",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 27,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has notifications",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Mark Notification As Read",
+      "method": "POST",
+      "statusCode": 204,
+      "responseTimeMs": 27,
+      "assertions": [
+        {
+          "name": "Status 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Mark All Notifications As Read",
+      "method": "POST",
+      "statusCode": 204,
+      "responseTimeMs": 25,
+      "assertions": [
+        {
+          "name": "Status 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Simulator Limits",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has simulatedCap",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Fraud Scenarios",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 10,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "8 scenarios returned",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Run HIGH_VALUE Scenario",
+      "method": "POST",
+      "statusCode": 200,
+      "responseTimeMs": 126,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Scenario code HIGH_VALUE",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Start Auto Simulation",
+      "method": "POST",
+      "statusCode": 202,
+      "responseTimeMs": 40,
+      "assertions": [
+        {
+          "name": "Status 202",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Auto Simulation Status",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 10,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has state field",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Stop Auto Simulation",
+      "method": "POST",
+      "statusCode": 200,
+      "responseTimeMs": 22,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Analytics Summary",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 15,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has totalTransactions",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Risk Distribution",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 11,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Returns array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Analytics Trend",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 22,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Returns 7 points",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Admin Transactions",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 35,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has content",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Admin Transaction Detail",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 28,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Includes admin riskAssessment",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Admin Customers",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 47,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has content",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Admin Customer Detail",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 40,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Matches customerId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Customer Transactions (Admin)",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 21,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has content",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Admin Alerts",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 32,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has content",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Admin Alert Detail",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 56,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has alert and notes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Add Investigation Note",
+      "method": "POST",
+      "statusCode": 201,
+      "responseTimeMs": 34,
+      "assertions": [
+        {
+          "name": "Status 201",
+          "passed": true
+        },
+        {
+          "name": "Has note id",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Change Alert Status to CONFIRMED_FRAUD",
+      "method": "POST",
+      "statusCode": 200,
+      "responseTimeMs": 74,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Case created",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Fraud Cases",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 27,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has cases",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Fraud Case Detail",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 40,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has case and statusHistory",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Rules & Classification Thresholds",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 23,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "5 rules returned",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update Rule Configuration",
+      "method": "PUT",
+      "statusCode": 200,
+      "responseTimeMs": 51,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Rule code UNUSUAL_LOCATION",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update Classification Thresholds",
+      "method": "PUT",
+      "statusCode": 200,
+      "responseTimeMs": 27,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Thresholds 30/60",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List Admin Audit Logs",
+      "method": "GET",
+      "statusCode": 200,
+      "responseTimeMs": 27,
+      "assertions": [
+        {
+          "name": "Status 200",
+          "passed": true
+        },
+        {
+          "name": "Has audit logs",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin Audit Logs Forbidden for Customer (403)",
+      "method": "GET",
+      "statusCode": 403,
+      "responseTimeMs": 6,
+      "assertions": [
+        {
+          "name": "Status 403",
+          "passed": true
+        },
+        {
+          "name": "ProblemDetail code FORBIDDEN",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
