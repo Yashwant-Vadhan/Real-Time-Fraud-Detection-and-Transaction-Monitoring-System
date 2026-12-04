@@ -2541,7 +2541,9 @@ title: SonarQube project and local analysis
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Configured SonarQube Maven properties in backend/pom.xml (sonar.projectKey=fraud-detection-system, JaCoCo XML & Surefire/Failsafe report paths, coverage exclusions matching JaCoCo, and sonar.scm.disabled/exclusions.disabled=true for SHA-256 Git repo per CD-015). Ran .\mvnw.cmd -B -ntp sonar:sonar with SONAR_TOKEN from env; CE task e4821f8b-1567-4418-b47c-980703084a0d succeeded (coverage=89.6%, tests=281, bugs=2, vulnerabilities=4, code_smells=1, duplication=0.8%, hotspots=0). Recorded in docs/evidence/sonarqube-local-analysis.md.
+completed: 2026-12-04
 depends: T6-001, T0-005
 requires: DR-SNR-01
 est: 90

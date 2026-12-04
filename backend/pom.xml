@@ -37,6 +37,17 @@
         <!-- Artifactory distribution properties (credentials via settings.xml server 'artifactory') -->
         <artifactory.url>http://127.0.0.1:8082/artifactory</artifactory.url>
         <artifactory.repo>fraud-detection-maven-local</artifactory.repo>
+
+        <!-- SonarQube analysis properties (TECH_RULES §14; token supplied via SONAR_TOKEN env var) -->
+        <sonar.projectKey>fraud-detection-system</sonar.projectKey>
+        <sonar.projectName>Real-Time Fraud Detection System</sonar.projectName>
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.junit.reportPaths>${project.build.directory}/surefire-reports,${project.build.directory}/failsafe-reports</sonar.junit.reportPaths>
+        <sonar.coverage.exclusions>src/main/java/com/frauddetection/FraudDetectionApplication.java,src/main/java/com/frauddetection/**/dto/**,src/main/java/com/frauddetection/**/package-info.java</sonar.coverage.exclusions>
+        <!-- CD-015: repository uses SHA-256 Git object format, which Sonar's embedded JGit cannot parse -->
+        <sonar.scm.disabled>true</sonar.scm.disabled>
+        <sonar.scm.exclusions.disabled>true</sonar.scm.exclusions.disabled>
     </properties>
 
     <dependencies>
