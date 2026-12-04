@@ -1834,7 +1834,9 @@ title: Authorization matrix test
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created AuthorizationMatrixIT.java covering all 38 registered /api/v1/** endpoints against anonymous, customer A, customer B, and admin with RequestMappingHandlerMapping completeness check; verified via ./mvnw.cmd -B -ntp verify -Dit.test=AuthorizationMatrixIT (1/1)
+completed: 2026-12-04
 depends: T4-004, T4-005, T4-006, T4-009, T4-010, T4-011, T4-013, T4-014, T3-015, T2-012
 requires: FR-AUTH-05, NFR-TST-01
 est: 210
