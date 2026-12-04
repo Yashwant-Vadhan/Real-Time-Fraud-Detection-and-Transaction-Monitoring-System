@@ -2643,7 +2643,9 @@ title: Phase 6 gate
 owner: YV
 support: VK, YW, SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/phase-6-gate.md (282/282 backend tests + JaCoCo green, SonarQube Fraud Detection Gate PASSED/OK, frontend lint/build green, 0 secrets)
+completed: 2026-12-04
 depends: T6-002, T6-003, T6-005, T6-006, T6-007, T6-016, T5-027
 requires: NFR-TST-02, DR-SNR-02
 est: 60
