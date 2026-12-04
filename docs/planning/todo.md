@@ -1016,7 +1016,9 @@ title: Transaction and simulator API integration tests
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Added TransactionApiIT (3 tests covering C5 manual create with spoofed-field/server-timestamp defense and validation/malformed 400s, C3/C4 customer list/detail + 404 ownership, D4/D5 admin search/detail + 404, and 401/403 across all transaction endpoints) and SimulatorApiIT (3 tests covering C11 limits & non-manual cap counting, C12-C14 auto-run start -> live generated>=1 status progress -> clean stop & audit, out-of-range 400s, 409 already-running, 401/403). Verified ./mvnw -B -ntp clean verify green on frauddb_test (all unit tests and 79 ITs passed).
+completed: 2026-12-04
 depends: T2-005, T2-007, T2-010
 requires: NFR-TST-01, FR-TXN-02, FR-TXN-03, FR-TXN-04, FR-SIM-01
 est: 150
