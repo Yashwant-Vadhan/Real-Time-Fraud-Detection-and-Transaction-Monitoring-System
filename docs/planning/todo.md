@@ -2107,7 +2107,7 @@ title: Simulator - manual transaction panel
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-005, T3-013, T2-005
 requires: FR-CDB-04, FR-TXN-02
 est: 100
