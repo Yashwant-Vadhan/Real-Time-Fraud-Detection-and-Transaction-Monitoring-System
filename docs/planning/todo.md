@@ -3160,7 +3160,8 @@ title: Customer interface screenshots
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: BLOCKED
+note: Requires manual UI screenshots of all customer screens (login, register, overview, transactions with drawer, alerts, simulator panels, profile, notification bell) with synthetic data; queued in NEEDS FROM VISHAL.
 depends: T6-020
 requires: DOC-04, DOC-02
 est: 60
