@@ -1850,7 +1850,9 @@ title: Audit coverage integration tests
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created AuditCoverageIT.java covering 13 implemented audit actions, secret sanitization, and D19 audit-log filters; verified via ./mvnw.cmd -B -ntp verify -Dtest=AuditServiceTest -Dit.test=AuditCoverageIT (12/12 ITs, 0 failures)
+completed: 2026-12-04
 depends: T4-003, T4-008, T3-015, T4-010
 requires: FR-AUD-01, FR-AUD-02, NFR-TST-01
 est: 120
