@@ -517,7 +517,9 @@ title: Integration-test infrastructure
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: ./mvnw -B -ntp clean verify green on frauddb_test: 7 unit tests (MutableClockTest, TestJwtHelperTest, TestDataBuildersTest, RequestIdFilterTest, BuildSmokeTest) and 13 ITs (HealthCheckIT + IntegrationTestFoundationIT: 10x repeated isolation, Appendix A config restoration, deterministic MutableClock advance/reset, BCrypt strength 4) passed; JaCoCo report generated.
+completed: 2026-12-04
 depends: T1-002
 requires: NFR-TST-01, FR-DB-01
 est: 150
