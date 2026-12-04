@@ -1961,7 +1961,9 @@ title: Chart components
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RiskDistributionChart, SpendTrendChart, ActivityTrendChart, and ChartFrame in frontend/src/components/charts/ with semantic colors, non-color icons/dashed lines, accessible text summaries + toggleable data tables, and fixed-height loading/empty/error states; npm run lint and npm run build green
+completed: 2026-12-04
 depends: T5-003
 requires: FR-ADM-01, FR-CDB-01, NFR-USA-01
 est: 120
