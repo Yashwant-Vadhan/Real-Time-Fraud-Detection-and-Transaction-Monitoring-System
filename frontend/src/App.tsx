@@ -5,7 +5,7 @@ import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import { AuditLogsPage, RulesPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
-import { ProfilePage } from './pages/customer';
+import { ProfilePage, SimulatorPage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -66,15 +66,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="simulator"
-            element={
-              <PlaceholderPage
-                title="Transaction Simulator"
-                description="Manual, automatic, and fraud-scenario simulation."
-              />
-            }
-          />
+          <Route path="simulator" element={<SimulatorPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>

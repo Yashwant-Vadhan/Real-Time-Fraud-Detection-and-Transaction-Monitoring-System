@@ -2109,7 +2109,9 @@ title: Simulator - manual transaction panel
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Built SimulatorPage (permanent 'Simulated transactions only.' banner visible across all tabs + accessible tab shell for Manual/Auto/Scenarios) and ManualTransactionPanel (validated amount/merchant/type/location form backed by /api/v1/reference/locations and /api/v1/customer/transactions, inline RFC 7807 field & server error display, screening result card handling APPROVED/FLAGGED/BLOCKED outcomes with StatusBadge, RiskBadge, FR-RSK-05 RiskScoreLabel, and customer-safe triggered rule summaries) and wired /customer/simulator in App.tsx. Verified Prettier clean on all T5-012 files, npm run lint (0 errors/warnings), and tsc -b && vite build (green in 1.03s).
+completed: 2026-12-04
 depends: T5-005, T3-013, T2-005
 requires: FR-CDB-04, FR-TXN-02
 est: 100
