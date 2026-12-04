@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/frauddb_test}
+    username: ${SPRING_DATASOURCE_USERNAME:fraud_test}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+    expiry-minutes: ${APP_JWT_EXPIRY_MINUTES:60}
+  security:
+    bcrypt-strength: 4
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  analytics:
+    timezone: ${APP_ANALYTICS_TIMEZONE:Asia/Kolkata}
+  locations:
+    allowed: ${APP_LOCATIONS_ALLOWED:Mumbai,Delhi,Bengaluru,Hyderabad,Chennai,Pune,Kolkata}

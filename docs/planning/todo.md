@@ -393,10 +393,12 @@ deliverables:
 ```task
 id: T1-002
 title: Spring Boot application skeleton and common module
-owner: YV
-support: SK
+owner: SK
+support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created 12-module package skeleton, common module (ClockConfig, RequestIdFilter with MDC, baseline SecurityConfig), application/dev/test/prod YAML profiles, RequestIdFilterTest (2/2) and HealthCheckIT (1/1) against PostgreSQL 17.12 frauddb_test; ./mvnw -B -ntp clean verify green (BUILD SUCCESS)
+completed: 2026-12-04
 depends: T1-001
 requires: NFR-MNT-01, FR-DB-01
 est: 120
