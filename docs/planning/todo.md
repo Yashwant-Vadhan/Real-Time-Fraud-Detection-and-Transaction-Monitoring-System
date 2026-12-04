@@ -703,7 +703,9 @@ title: Authentication and RBAC integration tests
 owner: VK
 support: SK
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: ./mvnw -B -ntp clean verify green on frauddb_test: 43 unit tests and 50 ITs passed, including AuthIT (5 tests proving role-injection on register ignored, case-insensitive unique email/password policy/allowed location validation, identical 401 for unknown/wrong-password/disabled login, idempotent admin bootstrap and login, customer profile) and RbacIT (7 tests proving public routes, 401 on anonymous/expired/tampered/wrong-secret/malformed/wrong-issuer tokens, 403 for customer-on-admin and admin-on-customer routes, security headers and exact-origin CORS).
+completed: 2026-12-04
 depends: T1-013, T1-014, T1-016, T1-009
 requires: NFR-TST-01, FR-AUTH-01, FR-AUTH-02, FR-AUTH-03, FR-AUTH-04, FR-AUTH-05
 est: 150
