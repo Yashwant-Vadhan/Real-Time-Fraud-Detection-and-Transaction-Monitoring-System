@@ -660,7 +660,9 @@ title: Administrator bootstrap runner
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented BootstrapAdminProperties, AdminBootstrapService, AdminBootstrapRunner (ApplicationRunner), UserRepository.existsByRole, AdminBootstrapRunnerTest (3/3 including OutputCapture password-leak check), and AdminBootstrapIT (idempotency + ADMIN_BOOTSTRAPPED audit); ./mvnw -B -ntp clean verify green (35 ITs passed)
+completed: 2026-12-04
 depends: T1-003, T1-011, T1-015
 requires: FR-AUTH-04
 est: 75
