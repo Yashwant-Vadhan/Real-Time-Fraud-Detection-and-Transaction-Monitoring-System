@@ -372,10 +372,12 @@ deliverables:
 ```task
 id: T1-001
 title: Maven project, wrapper and build plugins
-owner: YW
-support: YV
+owner: SK
+support: YV, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created backend/pom.xml (Boot 4.1.3, Java 21, allowed deps, Surefire/Failsafe/JaCoCo 0.8.16/Enforcer 3.5.0/Sonar 5.9.0.7382/Spring Boot repackage, ../database/migrations->db/migration, Artifactory distributionManagement) and Maven Wrapper 3.3.2 (Maven 3.9.16); verified ./mvnw -B -ntp clean verify, -DskipUnitTests=true, -DskipITs=true, executable JAR, and target/site/jacoco/jacoco.xml
+completed: 2026-12-04
 depends: T0-013
 requires: DR-MVN-01, DR-TST-01
 est: 120
