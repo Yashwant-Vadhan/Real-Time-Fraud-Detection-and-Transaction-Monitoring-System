@@ -683,7 +683,9 @@ title: Customer profile endpoint and current-customer resolver
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented UserQueryService, CurrentCustomerProvider (sub->users.id->customer_profiles.id), CustomerProfileResponse, CustomerProfileService, and GET /api/v1/customer/profile; unit tests and CustomerProfileIT passed against frauddb_test.
+completed: 2026-12-04
 depends: T1-013
 requires: FR-CUS-01, FR-AUTH-05
 est: 90
