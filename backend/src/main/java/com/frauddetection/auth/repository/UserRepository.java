@@ -28,4 +28,17 @@ public interface UserRepository extends JpaRepository<User, UUID> {
                or lower(u.email) like lower(concat('%', :query, '%'))
             """)
     List<UUID> findIdsByNameOrEmailContaining(@Param("query") String query, Pageable pageable);
+
+    @Query("""
+            select u.id from User u
+            where u.role = :role
+              and (:enabled is null or u.enabled = :enabled)
+              and (:query is null
+                   or lower(u.name) like lower(concat('%', :query, '%'))
+                   or lower(u.email) like lower(concat('%', :query, '%')))
+            """)
+    List<UUID> findIdsByRoleAndFilter(
+            @Param("role") UserRole role,
+            @Param("enabled") Boolean enabled,
+            @Param("query") String query);
 }

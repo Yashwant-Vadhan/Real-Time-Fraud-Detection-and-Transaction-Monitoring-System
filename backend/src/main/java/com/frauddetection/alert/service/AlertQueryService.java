@@ -69,4 +69,17 @@ public class AlertQueryService {
     public List<InvestigationStatusHistory> findStatusHistory(UUID alertId) {
         return historyRepository.findByAlertIdOrderByChangedAtAsc(alertId);
     }
+
+    /**
+     * Batch-counts total alerts per customer id (TECH_RULES §3.2 rule 8).
+     */
+    public Map<UUID, Long> countByCustomerIds(Collection<UUID> customerIds) {
+        if (customerIds == null || customerIds.isEmpty()) {
+            return Map.of();
+        }
+        return alertRepository.countByCustomerIdInGroupByCustomerId(customerIds).stream()
+                .collect(Collectors.toMap(
+                        FraudAlertRepository.CustomerAlertCountProjection::getCustomerId,
+                        FraudAlertRepository.CustomerAlertCountProjection::getCount));
+    }
 }

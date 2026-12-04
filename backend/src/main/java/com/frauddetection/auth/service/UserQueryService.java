@@ -1,16 +1,20 @@
 package com.frauddetection.auth.service;
 
 import com.frauddetection.auth.domain.User;
+import com.frauddetection.auth.domain.UserRole;
 import com.frauddetection.auth.repository.UserRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -31,6 +35,18 @@ public class UserQueryService {
      * Read-only projection of a user account for cross-module callers.
      */
     public record UserSummaryView(UUID id, String name, String email, String role, boolean enabled) {
+    }
+
+    /**
+     * Read-only account view including {@code lastLoginAt} and {@code createdAt} for admin customer listings.
+     */
+    public record UserAccountView(
+            UUID id,
+            String name,
+            String email,
+            boolean enabled,
+            Instant lastLoginAt,
+            Instant createdAt) {
     }
 
     /**
@@ -65,5 +81,33 @@ public class UserQueryService {
         int effectiveLimit = Math.min(limit, MAX_SEARCH_LIMIT);
         return new LinkedHashSet<>(
                 userRepository.findIdsByNameOrEmailContaining(query.trim(), PageRequest.of(0, effectiveLimit)));
+    }
+
+    /**
+     * Batch-loads full account views keyed by user id (TECH_RULES §3.2 rule 8).
+     */
+    @Transactional(readOnly = true)
+    public Map<UUID, UserAccountView> findAccountViewsByIds(Set<UUID> userIds) {
+        if (userIds == null || userIds.isEmpty()) {
+            return Map.of();
+        }
+        return userRepository.findByIdIn(userIds).stream()
+                .map(u -> new UserAccountView(
+                        u.getId(),
+                        u.getName(),
+                        u.getEmail(),
+                        u.isEnabled(),
+                        u.getLastLoginAt(),
+                        u.getCreatedAt()))
+                .collect(Collectors.toMap(UserAccountView::id, Function.identity()));
+    }
+
+    /**
+     * Finds customer user ids matching optional {@code query} (name/email) and {@code enabled} state.
+     */
+    @Transactional(readOnly = true)
+    public List<UUID> findCustomerIdsByFilter(String query, Boolean enabled) {
+        String normalizedQuery = (query == null || query.isBlank()) ? null : query.trim();
+        return userRepository.findIdsByRoleAndFilter(UserRole.CUSTOMER, enabled, normalizedQuery);
     }
 }

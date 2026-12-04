@@ -130,4 +130,80 @@ public class TransactionQueryService {
                         tx.getStatus()))
                 .collect(Collectors.toMap(CustomerTransactionSummaryView::id, Function.identity()));
     }
+
+    /**
+     * Batch-counts total transactions per customer id (TECH_RULES §3.2 rule 8).
+     */
+    @Transactional(readOnly = true)
+    public Map<UUID, Long> countByCustomerIds(Collection<UUID> customerIds) {
+        if (customerIds == null || customerIds.isEmpty()) {
+            return Map.of();
+        }
+        return transactionRepository.countByCustomerIdInGroupByCustomerId(customerIds).stream()
+                .collect(Collectors.toMap(
+                        TransactionRepository.CustomerCountProjection::getCustomerId,
+                        TransactionRepository.CustomerCountProjection::getCount));
+    }
+
+    /**
+     * Aggregated transaction statistics for a single customer (DESIGN §10.5 D13).
+     */
+    public record CustomerTransactionStatsView(
+            long totalTransactions,
+            long normalCount,
+            long suspiciousCount,
+            long highRiskCount,
+            long approvedCount,
+            long flaggedCount,
+            long blockedCount,
+            BigDecimal totalApprovedAmount) {
+    }
+
+    /**
+     * Computes aggregated transaction statistics by classification, status, and approved total for {@code customerId}.
+     */
+    @Transactional(readOnly = true)
+    public CustomerTransactionStatsView getCustomerStatistics(UUID customerId) {
+        long normal = 0;
+        long suspicious = 0;
+        long highRisk = 0;
+        for (TransactionRepository.ClassificationCountProjection row :
+                transactionRepository.countByRiskClassificationForCustomer(customerId)) {
+            switch (row.getClassification()) {
+                case NORMAL -> normal = row.getCount();
+                case SUSPICIOUS -> suspicious = row.getCount();
+                case HIGH_RISK -> highRisk = row.getCount();
+            }
+        }
+
+        long approved = 0;
+        long flagged = 0;
+        long blocked = 0;
+        for (TransactionRepository.StatusCountProjection row :
+                transactionRepository.countByStatusForCustomer(customerId)) {
+            switch (row.getStatus()) {
+                case APPROVED -> approved = row.getCount();
+                case FLAGGED -> flagged = row.getCount();
+                case BLOCKED -> blocked = row.getCount();
+            }
+        }
+
+        BigDecimal totalApprovedAmount = transactionRepository.sumAmountByCustomerIdAndStatus(
+                customerId, TransactionStatus.APPROVED);
+        if (totalApprovedAmount == null) {
+            totalApprovedAmount = BigDecimal.ZERO;
+        }
+        totalApprovedAmount = totalApprovedAmount.setScale(2, java.math.RoundingMode.HALF_UP);
+
+        long total = approved + flagged + blocked;
+        return new CustomerTransactionStatsView(
+                total,
+                normal,
+                suspicious,
+                highRisk,
+                approved,
+                flagged,
+                blocked,
+                totalApprovedAmount);
+    }
 }

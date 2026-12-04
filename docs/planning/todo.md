@@ -1733,7 +1733,9 @@ title: Admin customer endpoints
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented D12 GET /api/v1/admin/customers (q/enabled/paging/sort with batch calls to UserQueryService, TransactionQueryService, AlertQueryService), D13 detail with classification/status/approved-amount statistics, and D14 customer transactions in AdminCustomerQueryService and AdminCustomerController; verified via AdminCustomerQueryServiceTest (4/4) and AdminCustomerControllerIT (2/2 including 401/403/404 and stats).
+completed: 2026-12-04
 depends: T4-001, T2-007
 requires: FR-CUS-02
 est: 150
