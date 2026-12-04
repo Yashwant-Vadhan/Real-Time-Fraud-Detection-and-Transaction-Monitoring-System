@@ -1,23 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  RefreshCw,
-  Save,
-  ShieldAlert,
-  Sliders,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle2, RefreshCw, Save, ShieldAlert, Sliders } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { adminRulesApi, parseApiError, queryKeys } from '../../api';
-import {
-  Badge,
-  Button,
-  Card,
-  EmptyState,
-  ErrorState,
-  Input,
-  Skeleton,
-} from '../../components/ui';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, Skeleton } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
 import type {
   ClassificationThresholdsView,
@@ -153,8 +138,7 @@ export function RulesPage() {
     () => (edits.syncVersion === dataUpdatedAt ? edits.rules : {}),
     [edits.rules, edits.syncVersion, dataUpdatedAt],
   );
-  const activeThresholdsState =
-    edits.syncVersion === dataUpdatedAt ? edits.thresholds : null;
+  const activeThresholdsState = edits.syncVersion === dataUpdatedAt ? edits.thresholds : null;
 
   const getRuleState = (rule: RuleConfigView): RuleCardState =>
     activeRuleStates[rule.ruleCode] ?? {
@@ -239,10 +223,7 @@ export function RulesPage() {
         const nextRules = prev.rules.map((r) =>
           r.ruleCode === variables.rule.ruleCode ? response.rule : r,
         );
-        const nextWeightSum = nextRules.reduce(
-          (sum, r) => sum + (r.enabled ? r.weight : 0),
-          0,
-        );
+        const nextWeightSum = nextRules.reduce((sum, r) => sum + (r.enabled ? r.weight : 0), 0);
         return {
           ...prev,
           rules: nextRules,
@@ -496,8 +477,7 @@ export function RulesPage() {
             )}
             <div>
               <p className="text-sm font-semibold text-text">
-                Enabled Weight Sum: {liveWeightSum}%
-                {!isWeightSumExact && ' (recommended: 100%)'}
+                Enabled Weight Sum: {liveWeightSum}%{!isWeightSumExact && ' (recommended: 100%)'}
               </p>
               <p className="text-xs text-text-muted">
                 Server persisted sum: {data.weightSum}% across enabled rules.
@@ -530,11 +510,7 @@ export function RulesPage() {
         title="Classification Thresholds"
         description="Controls how weighted risk scores map to NORMAL, SUSPICIOUS, and HIGH_RISK."
         action={
-          <Badge
-            tone="info"
-            icon={<ShieldAlert className="h-3.5 w-3.5" />}
-            label="Score 0 – 100"
-          />
+          <Badge tone="info" icon={<ShieldAlert className="h-3.5 w-3.5" />} label="Score 0 – 100" />
         }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
@@ -608,7 +584,9 @@ export function RulesPage() {
                   High-Risk: {highRiskNum}–100
                 </span>
               ) : (
-                <span>Enter valid ascending thresholds (1 ≤ suspiciousMin &lt; highRiskMin ≤ 100).</span>
+                <span>
+                  Enter valid ascending thresholds (1 ≤ suspiciousMin &lt; highRiskMin ≤ 100).
+                </span>
               )}
             </div>
             <Button
