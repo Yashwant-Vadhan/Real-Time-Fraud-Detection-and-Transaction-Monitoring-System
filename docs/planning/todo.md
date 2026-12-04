@@ -2211,7 +2211,9 @@ title: Admin transactions page
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented admin TransactionsPage (search q, status, riskClassification, transactionType, date range, pagination, customer name, RiskBadge, RiskScoreLabel, StatusBadge) and TransactionDetailDrawer (score, rawScore, explanation, per-rule reasons/evidence, collapsible configSnapshot) and wired /admin/transactions in App.tsx; npm run format, npm run lint, and npm run build green
+completed: 2026-12-04
 depends: T5-005, T2-007, T3-013
 requires: FR-ADM-02
 est: 180

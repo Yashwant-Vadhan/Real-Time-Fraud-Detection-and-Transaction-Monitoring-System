@@ -3,7 +3,7 @@ import { RequireRole } from './auth';
 import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
-import { AuditLogsPage, RulesPage } from './pages/admin';
+import { AuditLogsPage, RulesPage, TransactionsPage as AdminTransactionsPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
 import { ProfilePage, SimulatorPage, TransactionsPage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
@@ -75,15 +75,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="transactions"
-            element={
-              <PlaceholderPage
-                title="Transactions"
-                description="Search and inspect all customer transactions."
-              />
-            }
-          />
+          <Route path="transactions" element={<AdminTransactionsPage />} />
           <Route
             path="alerts"
             element={
