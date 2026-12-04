@@ -1840,7 +1840,9 @@ title: Frontend scaffold
 owner: VK
 support: YW
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Created frontend scaffold (Vite 8.4.1, React 19.3.1, strict TypeScript 6.0.3 for typescript-eslint 8.74.0 peer compatibility, React Router 7.18.7, TanStack Query 5.108.4, Axios 1.22.0, Tailwind 4.3.5, Recharts 3.11.3, lucide-react 1.87.0, ESLint 10.16.0, Prettier 3.10.2, /api proxy to localhost:8080, VITE_API_BASE_URL helper). Verified npm ci (0 vulnerabilities), npm run lint, npm run format:check, npm run build (tsc -b && vite build), and live Vite dev server /api proxy HTTP 200.
+completed: 2026-12-04
 depends: T1-020
 requires: FR-UI-01, NFR-USA-01
 est: 90
