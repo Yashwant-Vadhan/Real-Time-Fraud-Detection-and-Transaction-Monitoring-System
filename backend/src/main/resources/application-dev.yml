@@ -15,4 +15,4 @@ app:
   analytics:
     timezone: ${APP_ANALYTICS_TIMEZONE:Asia/Kolkata}
   locations:
-    allowed: ${APP_LOCATIONS_ALLOWED:Mumbai,Delhi,Bengaluru,Hyderabad,Chennai,Pune,Kolkata}
+    allowed: ${APP_LOCATIONS_ALLOWED:Chennai,Mumbai,Delhi,Bengaluru,Hyderabad,Kolkata,Pune,Ahmedabad,Jaipur,Kochi,Coimbatore,Lucknow,Dubai,Singapore,London,New York}

@@ -620,7 +620,9 @@ title: Customer registration and reference locations
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented POST /api/v1/auth/register, GET /api/v1/reference/locations, PasswordPolicyValidator (8-72 bytes, letter+digit), AllowedLocationValidator, CustomerProvisioningService, RegistrationService (role forced CUSTOMER, case-insensitive 409, USER_REGISTERED audit), plus unit and integration tests (RegistrationAndLocationsIT); ./mvnw -B -ntp clean verify green (34 ITs passed)
+completed: 2026-12-04
 depends: T1-003, T1-011, T1-015
 requires: FR-AUTH-01, FR-AUTH-03
 est: 150
