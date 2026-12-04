@@ -2393,7 +2393,9 @@ title: Risk wording, accessibility and responsive pass
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Audited all DESIGN 11.2 routes and shared UI components, verified banned-word scan (0 probability claims), format:check, lint, and build; documented checklist in docs/evidence/accessibility-and-wording-checklist.md
+completed: 2026-12-04
 depends: T5-006, T5-007, T5-009, T5-010, T5-011, T5-012, T5-013, T5-014, T5-015, T5-016, T5-017, T5-019, T5-020, T5-022, T5-023, T5-024
 requires: NFR-USA-01, FR-RSK-05
 est: 180
