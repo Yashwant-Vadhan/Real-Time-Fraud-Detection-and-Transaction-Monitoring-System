@@ -2700,7 +2700,9 @@ title: Jenkins tools, credentials and SonarQube integration
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Configured JDK 21 tool, SonarQube server (http://sonarqube:9000), webhook (http://jenkins:8080/sonarqube-webhook/), and Jenkins credentials (sonar-token, artifactory-credentials, fraud-test-db); verified with test pipeline (masking **** and Sonar status UP); documented in docs/infra/JENKINS_SETUP.md
+completed: 2026-12-04
 depends: T1-020, T0-005, T0-006, T0-007
 requires: DR-JEN-01, DR-JEN-02, NFR-SEC-01
 est: 120
