@@ -1162,7 +1162,9 @@ title: UNUSUAL_SPENDING rule
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented UnusualSpendingRule (DESIGN s6.4, odd/even median scale 2 HALF_UP, fallback threshold) and UnusualSpendingRuleTest (2/2); ./mvnw -B -ntp test green (78 tests)
+completed: 2026-12-04
 depends: T3-002, T3-003
 requires: FR-FD-03
 est: 100
