@@ -1551,7 +1551,9 @@ title: Notification module - entity and creation service
 owner: SK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented NotificationType, Notification, NotificationRepository, NotificationService, NotificationServiceTest (4/4) and NotificationModuleIT (1/1)
+completed: 2026-12-04
 depends: T3-023, T1-006
 requires: FR-NTF-01
 est: 90
