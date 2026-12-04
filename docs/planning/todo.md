@@ -1303,7 +1303,9 @@ title: Role-specific risk assessment views
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added RiskAssessmentViewMapper and Role-safe RiskAssessmentView factory methods (forCustomer/forAdmin) documenting riskScore as a deterministic rule-based indicator (FR-RSK-05, DESIGN §4.4 & §10.2), wired into RiskAssessmentService and RiskAssessmentQueryService (C4, C5, D5), verified via RiskAssessmentViewMapperTest (2/2), RiskAssessmentViewsIT (1/1 serialized JSON assertions on C5/C4/D5), and TransactionApiIT (3/3).
+completed: 2026-12-04
 depends: T3-012, T2-006, T2-007
 requires: FR-RSK-05, FR-TXN-03, FR-TXN-04
 est: 120

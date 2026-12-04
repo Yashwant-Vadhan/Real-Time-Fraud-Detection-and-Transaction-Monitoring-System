@@ -15,19 +15,23 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Persists immutable risk assessments and maps them to customer or admin views.
+ * Persists immutable risk assessments and maps them to customer-safe views.
  */
 @Service
 public class RiskAssessmentService {
 
     private final RiskAssessmentRepository riskAssessmentRepository;
+    private final RiskAssessmentViewMapper viewMapper;
 
-    public RiskAssessmentService(RiskAssessmentRepository riskAssessmentRepository) {
+    public RiskAssessmentService(
+            RiskAssessmentRepository riskAssessmentRepository,
+            RiskAssessmentViewMapper viewMapper) {
         this.riskAssessmentRepository = riskAssessmentRepository;
+        this.viewMapper = viewMapper;
     }
 
     /**
-     * Persists an immutable risk assessment inside the caller's transaction.
+     * Persists an immutable risk assessment inside the caller's transaction and returns the customer-safe view.
      */
     @Transactional(propagation = Propagation.MANDATORY)
     public RiskAssessmentView recordAssessment(
@@ -55,30 +59,13 @@ public class RiskAssessmentService {
                 effectiveSnapshot,
                 assessedAt));
 
-        return toCustomerView(saved);
+        return viewMapper.toCustomerView(saved);
     }
 
     /**
      * Maps a {@link RiskAssessment} to the customer-safe view (omits weights, reasons, raw score, snapshot).
      */
     public RiskAssessmentView toCustomerView(RiskAssessment assessment) {
-        List<RiskAssessmentView.TriggeredRuleView> rules = assessment.getTriggeredRules().stream()
-                .map(r -> new RiskAssessmentView.TriggeredRuleView(
-                        r.ruleCode(),
-                        r.ruleName(),
-                        null,
-                        null,
-                        null,
-                        r.customerSummary(),
-                        null))
-                .toList();
-        return new RiskAssessmentView(
-                assessment.getRiskScore(),
-                null,
-                assessment.getClassification().name(),
-                null,
-                rules,
-                assessment.getAssessedAt(),
-                null);
+        return viewMapper.toCustomerView(assessment);
     }
 }

@@ -15,6 +15,8 @@ import java.util.UUID;
 /**
  * Detailed transaction response matching DESIGN §10.2 & §10.7.
  * {@code customerName} is omitted on customer views; {@code alertId} is always serialized (nullable).
+ * {@code riskScore} and {@code riskAssessment.riskScore} are deterministic rule-based indicators (0..100),
+ * not a probability of fraud (FR-RSK-05).
  */
 public record TransactionDetailResponse(
         UUID id,
