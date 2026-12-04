@@ -2944,7 +2944,7 @@ title: Pipeline stages 7 and 8 - SonarQube and Quality Gate
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T7-003, T6-005
 requires: DR-SNR-01, DR-SNR-02, DR-JEN-02
 est: 120

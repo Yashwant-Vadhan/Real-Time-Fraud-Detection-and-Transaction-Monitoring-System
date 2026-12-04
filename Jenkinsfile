@@ -87,6 +87,30 @@ pipeline {
         '''
       }
     }
+
+    stage('SonarQube analysis') {
+      when {
+        expression { return env.BRANCH_NAME == null || env.BRANCH_NAME == 'main' }
+      }
+      steps {
+        dir('backend') {
+          withSonarQubeEnv('SonarQube') {
+            sh './mvnw -B -ntp sonar:sonar -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.token="${SONAR_AUTH_TOKEN}"'
+          }
+        }
+      }
+    }
+
+    stage('Quality Gate') {
+      when {
+        expression { return env.BRANCH_NAME == null || env.BRANCH_NAME == 'main' }
+      }
+      steps {
+        timeout(time: 10, unit: 'MINUTES') {
+          waitForQualityGate abortPipeline: true
+        }
+      }
+    }
   }
 
   post {
