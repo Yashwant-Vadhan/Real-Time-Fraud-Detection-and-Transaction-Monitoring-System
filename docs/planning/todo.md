@@ -1931,7 +1931,7 @@ title: Authentication context, layouts and routing
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-003, T5-004
 requires: FR-UI-01, FR-AUTH-05
 est: 150
