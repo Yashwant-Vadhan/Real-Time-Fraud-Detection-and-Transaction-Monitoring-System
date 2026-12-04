@@ -791,7 +791,9 @@ title: Transaction domain, normalization utility and repository
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented TextNormalizer, Transaction entity and enums (TransactionType, TransactionStatus, RiskClassification, TransactionSource), and TransactionRepository; unit tests (TextNormalizerTest) and TransactionRepositoryIT (ddl-auto=validate against frauddb_test) passed.
+completed: 2026-12-04
 depends: T1-020
 requires: FR-TXN-01
 est: 90
