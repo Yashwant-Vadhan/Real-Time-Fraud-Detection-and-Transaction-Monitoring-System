@@ -892,7 +892,9 @@ title: Customer transaction list and detail
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Implemented C3 GET /api/v1/customer/transactions and C4 GET /api/v1/customer/transactions/{transactionId} (CustomerTransactionQueryController, TransactionQueryService, TransactionPaginationHelper, TransactionSpecifications, TransactionResponse, RiskAssessmentQueryService). Verified ./mvnw -B -ntp clean verify green on frauddb_test (all unit tests and 65 ITs passed, including TransactionPaginationHelperTest and CustomerTransactionQueryIT proving customer scoping, filters, inclusive date bounds, pagination cap 100, sort whitelist 400 rejection, customer-safe detail view, and 404 on foreign transaction ID).
+completed: 2026-12-04
 depends: T2-004
 requires: FR-TXN-03, NFR-PERF-02
 est: 120

@@ -1,0 +1,80 @@
+package com.frauddetection.transaction.service;
+
+import com.frauddetection.common.dto.PageResponse;
+import com.frauddetection.common.exception.ApiException;
+import com.frauddetection.common.exception.ErrorCode;
+import com.frauddetection.risk.dto.RiskAssessmentView;
+import com.frauddetection.risk.service.RiskAssessmentQueryService;
+import com.frauddetection.transaction.domain.RiskClassification;
+import com.frauddetection.transaction.domain.Transaction;
+import com.frauddetection.transaction.domain.TransactionStatus;
+import com.frauddetection.transaction.domain.TransactionType;
+import com.frauddetection.transaction.dto.TransactionDetailResponse;
+import com.frauddetection.transaction.dto.TransactionResponse;
+import com.frauddetection.transaction.repository.TransactionRepository;
+import com.frauddetection.transaction.repository.TransactionSpecifications;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.UUID;
+
+/**
+ * Customer-scoped read-only transaction query service (DESIGN §10.4 C3 & C4).
+ */
+@Service
+public class TransactionQueryService {
+
+    private final TransactionRepository transactionRepository;
+    private final RiskAssessmentQueryService riskAssessmentQueryService;
+
+    public TransactionQueryService(
+            TransactionRepository transactionRepository,
+            RiskAssessmentQueryService riskAssessmentQueryService) {
+        this.transactionRepository = transactionRepository;
+        this.riskAssessmentQueryService = riskAssessmentQueryService;
+    }
+
+    /**
+     * Lists transactions belonging strictly to {@code customerId} with optional filters,
+     * validated pagination (max 100), and whitelisted sorting.
+     */
+    @Transactional(readOnly = true)
+    public PageResponse<TransactionResponse> listForCustomer(
+            UUID customerId,
+            TransactionStatus status,
+            RiskClassification riskClassification,
+            TransactionType transactionType,
+            Instant from,
+            Instant to,
+            int page,
+            int size,
+            String sort) {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new ApiException(ErrorCode.VALIDATION_ERROR, "'from' timestamp must not be after 'to'.");
+        }
+        Pageable pageable = TransactionPaginationHelper.toPageable(page, size, sort);
+        Specification<Transaction> spec = TransactionSpecifications.forCustomer(
+                customerId, status, riskClassification, transactionType, from, to);
+        Page<TransactionResponse> result = transactionRepository.findAll(spec, pageable)
+                .map(TransactionResponse::forCustomer);
+        return PageResponse.from(result);
+    }
+
+    /**
+     * Returns customer-safe detail for a transaction owned by {@code customerId};
+     * missing or foreign transaction IDs throw 404 {@code NOT_FOUND}.
+     */
+    @Transactional(readOnly = true)
+    public TransactionDetailResponse getDetailForCustomer(UUID customerId, UUID transactionId) {
+        Transaction tx = transactionRepository.findByIdAndCustomerId(transactionId, customerId)
+                .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "Transaction not found."));
+        RiskAssessmentView assessmentView = riskAssessmentQueryService
+                .findCustomerViewByTransactionId(tx.getId())
+                .orElse(null);
+        return TransactionDetailResponse.forCustomer(tx, assessmentView, null);
+    }
+}
