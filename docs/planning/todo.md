@@ -263,7 +263,7 @@ title: Host setup guide for Windows with Docker Desktop and WSL2
 owner: YV
 support: VK, SK, YW
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
 depends: T0-001
 requires: DR-INF-02
