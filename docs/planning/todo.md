@@ -1531,7 +1531,9 @@ title: Alert module - entity, repository and creation service
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented alert domain, repositories, AlertService.createFor, AlertQueryService batch methods, AlertServiceTest (5/5) and AlertModuleIT (1/1)
+completed: 2026-12-04
 depends: T3-023, T1-006
 requires: FR-ALR-01, FR-INV-03
 est: 120
