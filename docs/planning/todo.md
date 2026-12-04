@@ -326,8 +326,9 @@ title: Phase 0 gate
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
-note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
+status: COMPLETED
+evidence: Phase 0 gate passed: all 4 services healthy and bound to 127.0.0.1 only (postgres:5432 accepting connections, sonarqube:9000 UP 26.11.0.134175, artifactory:8082 ping OK, jenkins:8090 /login HTTP 200); secret scan 0 hits; next_task.py validate 0 errors.
+completed: 2026-12-04
 depends: T0-002, T0-004, T0-005, T0-006, T0-007, T0-008, T0-009, T0-010, T0-011
 requires: DR-INF-01, DR-INF-02
 est: 45
