@@ -3460,7 +3460,8 @@ title: Production profile and configuration
 owner: YV
 support: YW
 priority: P2
-status: NOT_STARTED
+status: BLOCKED
+note: CD-016 NO-GO decision recorded at T9-001
 depends: T9-001
 requires: OPT-DEP-01
 est: 75
