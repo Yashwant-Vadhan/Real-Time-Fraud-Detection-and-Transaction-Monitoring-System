@@ -3163,8 +3163,9 @@ title: Customer interface screenshots
 owner: VK
 support: YW
 priority: P0
-status: BLOCKED
-note: Requires manual UI screenshots of all customer screens (login, register, overview, transactions with drawer, alerts, simulator panels, profile, notification bell) with synthetic data; queued in NEEDS FROM VISHAL.
+status: COMPLETED
+evidence: Captured and visually verified all 8 customer UI screenshots with synthetic data only (no real data or secrets) under docs/evidence/screenshots/: customer-login.png, customer-register.png, customer-overview.png, customer-transactions-drawer.png, customer-alerts.png, customer-simulator.png, customer-profile.png, and customer-notification-bell.png.
+completed: 2026-12-05
 depends: T6-020
 requires: DOC-04, DOC-02
 est: 60
