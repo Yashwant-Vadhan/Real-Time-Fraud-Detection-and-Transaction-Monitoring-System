@@ -1623,7 +1623,9 @@ title: Investigation notes
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented InvestigationNote, InvestigationNoteRepository, InvestigationNoteService, AdminInvestigationController (POST /notes), InvestigationNoteServiceTest (5/5) and InvestigationNotesIT (1/1)
+completed: 2026-12-04
 depends: T4-001
 requires: FR-INV-02
 est: 75
