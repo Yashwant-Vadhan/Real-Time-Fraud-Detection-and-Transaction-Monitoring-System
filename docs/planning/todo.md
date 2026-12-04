@@ -458,7 +458,9 @@ title: Migration V3 - rule configuration tables and seed
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created database/migrations/V3__create_rule_configuration_and_seed.sql (fraud_rule_configurations, risk_classification_config, PRD Appendix A seed, threshold CHECK constraint) and V3MigrationIT; ./mvnw -B -ntp clean verify green (5 ITs passed against frauddb_test)
+completed: 2026-12-04
 depends: T1-004
 requires: FR-DB-01, FR-CFG-01, FR-CFG-02
 est: 60
