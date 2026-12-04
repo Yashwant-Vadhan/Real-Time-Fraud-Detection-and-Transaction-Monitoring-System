@@ -417,7 +417,9 @@ title: Migration V1 - users and customer_profiles with entities
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created database/migrations/V1__create_users_and_customer_profiles.sql (DESIGN 5.2, uq_users_email_lower), UserRole, User, UserRepository, CustomerProfile (plain UUID userId), CustomerProfileRepository, and V1MigrationIT; added spring-boot-starter-flyway for Boot 4; ./mvnw -B -ntp clean verify green (3 unit + 3 IT passed against PostgreSQL 17.12 frauddb_test)
+completed: 2026-12-04
 depends: T1-002
 requires: FR-DB-01, FR-DB-02, FR-AUTH-01
 est: 90
