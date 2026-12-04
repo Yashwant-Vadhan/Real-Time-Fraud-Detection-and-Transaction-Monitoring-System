@@ -478,7 +478,9 @@ title: Migration V4 - alerts, cases, investigation and notifications
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created database/migrations/V4__create_alerts_cases_investigation_notifications.sql (fraud_alerts, fraud_cases with identity case_number, investigation_notes with 1..2000 CHECK, investigation_status_history, notifications) and V4MigrationIT; ./mvnw -B -ntp clean verify green (6 ITs passed against frauddb_test)
+completed: 2026-12-04
 depends: T1-005
 requires: FR-DB-01, FR-DB-02, FR-ALR-01, FR-INV-02, FR-INV-03, FR-CAS-01, FR-NTF-01
 est: 90
