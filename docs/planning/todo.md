@@ -2694,7 +2694,9 @@ title: JMeter test plan
 owner: VK
 support: YW
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: tests/jmeter/fraud-detection-load-plan.jmx, tests/jmeter/README.md (JMeter 5.6.3 non-GUI smoke run: 47/47 samples passed, 0.00% error)
+completed: 2026-12-04
 depends: T4-020, T0-012
 requires: NFR-PERF-01
 est: 150
