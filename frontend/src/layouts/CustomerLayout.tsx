@@ -1,4 +1,5 @@
 import { Activity, BellRing, LayoutDashboard, ListOrdered, UserCircle } from 'lucide-react';
+import { NotificationBell } from '../components/NotificationBell';
 import { SidebarShell, type NavItem } from './SidebarShell';
 
 const CUSTOMER_NAV_ITEMS: readonly NavItem[] = [
@@ -31,5 +32,11 @@ const CUSTOMER_NAV_ITEMS: readonly NavItem[] = [
 ];
 
 export function CustomerLayout() {
-  return <SidebarShell portalLabel="Customer Portal" navItems={CUSTOMER_NAV_ITEMS} />;
+  return (
+    <SidebarShell
+      portalLabel="Customer Portal"
+      navItems={CUSTOMER_NAV_ITEMS}
+      headerRight={<NotificationBell />}
+    />
+  );
 }

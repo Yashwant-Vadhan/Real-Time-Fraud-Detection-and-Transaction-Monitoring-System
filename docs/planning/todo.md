@@ -2129,7 +2129,9 @@ title: Notification bell
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented NotificationBell (unread badge, periodic 15s TanStack Query refresh, mark read on click, mark all read, Esc/outside-click keyboard handling, aria-live polite status) and wired it into CustomerLayout headerRight; npm run format, npm run lint, and npm run build green
+completed: 2026-12-04
 depends: T5-005, T4-005
 requires: FR-CDB-03, FR-NTF-01
 est: 90
