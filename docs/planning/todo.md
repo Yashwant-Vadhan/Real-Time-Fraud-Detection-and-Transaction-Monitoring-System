@@ -2835,7 +2835,9 @@ title: Vitest and React Testing Library setup with core tests
 owner: VK
 support: YW
 priority: P2
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Configured Vitest 5.1.2 + React Testing Library + @testing-library/jest-dom + @testing-library/user-event + jsdom in frontend/ (vitest.config.ts, src/test/setup.ts, npm test script) and added 4 test suites (17 tests): BadgesAndScore.test.tsx (RiskBadge, StatusBadge, SeverityBadge, InvestigationStatusBadge, RiskScoreLabel FR-RSK-05 wording/tooltip), UiPrimitives.test.tsx (Button, Input, Select, Table, Pagination, Modal, Drawer), RequireRole.test.tsx (loading, unauthenticated -> /login, role mismatch -> /403, allowed outlet), and LoginPage.test.tsx (client validation, customer/admin redirects, inline RFC 7807 error banner). Verified npm test (4 files, 17/17 passed), npm run format:check (clean), npm run lint (0 errors), and npm run build (tsc -b && vite build green).
+completed: 2026-12-04
 depends: T5-027
 requires: NFR-TST-04, OPT-TST-01
 est: 180
