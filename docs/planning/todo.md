@@ -1812,7 +1812,9 @@ title: Alert generation and visibility integration tests
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created AlertGenerationIT.java and NotificationIT.java; verified via ./mvnw.cmd -B -ntp verify -Dtest=AlertServiceTest -Dit.test=AlertGenerationIT,NotificationIT (2 ITs, 0 failures)
+completed: 2026-12-04
 depends: T4-003, T4-004, T4-005
 requires: FR-ALR-01, FR-NTF-01, NFR-TST-01
 est: 150
