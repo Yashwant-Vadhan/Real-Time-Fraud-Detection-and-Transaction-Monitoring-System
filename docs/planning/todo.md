@@ -2944,7 +2944,9 @@ title: Pipeline stages 7 and 8 - SonarQube and Quality Gate
 owner: YW
 support: SK
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Jenkinsfile stages 7-8 (SonarQube analysis + waitForQualityGate abortPipeline: true); Jenkins Build #6 Finished: SUCCESS (134s, JaCoCo 94.17% line, Quality Gate OK)
+completed: 2026-12-05
 depends: T7-003, T6-005
 requires: DR-SNR-01, DR-SNR-02, DR-JEN-02
 est: 120
