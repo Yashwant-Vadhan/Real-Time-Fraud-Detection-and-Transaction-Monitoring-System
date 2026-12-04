@@ -1182,7 +1182,9 @@ title: UNUSUAL_LOCATION rule
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented UnusualLocationRule (DESIGN s6.5, registered + approved lookback locations, excludes flagged/expired) and UnusualLocationRuleTest; ./mvnw -B -ntp test green (79 tests)
+completed: 2026-12-04
 depends: T3-002, T3-003
 requires: FR-FD-04
 est: 60
