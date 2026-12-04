@@ -1457,7 +1457,9 @@ title: Concurrency integration test
 owner: VK
 support: YV
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Added ConcurrencyIT (3 PostgreSQL ITs): (1) 20x repeated bursts of 10 simultaneous same-customer identical transactions verified identical deterministic outcomes across all 20 runs (2x score 0 NORMAL/APPROVED, 3x score 25 NORMAL/APPROVED REPEATED_TXN, 5x score 35 SUSPICIOUS/FLAGGED REPEATED_TXN+HIGH_FREQUENCY) with exact monotonic observedCount evidence {3..10} and {6..10}; (2) unrelated customers proceed in parallel (<5s) while another customer row lock is held; (3) held customer FOR UPDATE lock times out and maps end-to-end via POST /api/v1/customer/transactions to HTTP 503 RFC 7807 PROCESSING_BUSY with 0 partial rows persisted. Verified ./mvnw -B -ntp clean verify on frauddb_test: 98 unit + 92 ITs green (ConcurrencyIT 3/3 in 19.83s), 0 failures, JaCoCo OK.
+completed: 2026-12-04
 depends: T3-012
 requires: NFR-REL-01, NFR-TST-01
 est: 120
