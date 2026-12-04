@@ -20,8 +20,13 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collection;
+import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Customer-scoped read-only transaction query service (DESIGN §10.4 C3 & C4).
@@ -85,5 +90,36 @@ public class TransactionQueryService {
     @Transactional(readOnly = true)
     public long countSimulatedByCustomerId(UUID customerId) {
         return transactionRepository.countByCustomerIdAndSourceNot(customerId, TransactionSource.MANUAL);
+    }
+
+    /**
+     * Read-only transaction summary for customer alert views.
+     */
+    public record CustomerTransactionSummaryView(
+            UUID id,
+            BigDecimal amount,
+            String merchantName,
+            Instant transactionTimestamp,
+            TransactionStatus status) {
+    }
+
+    /**
+     * Batch-loads customer-owned transaction summaries keyed by transaction ID.
+     */
+    @Transactional(readOnly = true)
+    public Map<UUID, CustomerTransactionSummaryView> findCustomerSummariesByIds(
+            UUID customerId,
+            Collection<UUID> transactionIds) {
+        if (transactionIds == null || transactionIds.isEmpty()) {
+            return Map.of();
+        }
+        return transactionRepository.findByCustomerIdAndIdIn(customerId, transactionIds).stream()
+                .map(tx -> new CustomerTransactionSummaryView(
+                        tx.getId(),
+                        tx.getAmount(),
+                        tx.getMerchantName(),
+                        tx.getTransactionTimestamp(),
+                        tx.getStatus()))
+                .collect(Collectors.toMap(CustomerTransactionSummaryView::id, Function.identity()));
     }
 }

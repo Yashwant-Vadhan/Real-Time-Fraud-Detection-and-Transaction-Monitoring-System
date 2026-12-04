@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -22,6 +23,8 @@ import java.util.UUID;
 public interface TransactionRepository extends JpaRepository<Transaction, UUID>, JpaSpecificationExecutor<Transaction> {
 
     Optional<Transaction> findByIdAndCustomerId(UUID id, UUID customerId);
+
+    List<Transaction> findByCustomerIdAndIdIn(UUID customerId, Collection<UUID> ids);
 
     long countByCustomerId(UUID customerId);
 

@@ -1589,7 +1589,9 @@ title: Customer alert endpoints
 owner: VK
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented CustomerAlertQueryService, CustomerAlertController (C6/C7), DTOs, CustomerAlertQueryServiceTest (2/2) and CustomerAlertControllerIT (1/1)
+completed: 2026-12-04
 depends: T4-001, T3-013
 requires: FR-CDB-03, FR-AUTH-05
 est: 100
