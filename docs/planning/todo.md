@@ -498,7 +498,9 @@ title: Migration V5 - audit_logs
 owner: SK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created database/migrations/V5__create_audit_logs.sql (identity id, nullable actor columns, jsonb details, 3 indexes) and V5MigrationIT; ./mvnw -B -ntp clean verify green (7 ITs passed across V1..V5 against frauddb_test)
+completed: 2026-12-04
 depends: T1-006
 requires: FR-AUD-01, FR-DB-02
 est: 40
