@@ -4,6 +4,7 @@ import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import {
+  AlertDetailPage,
   AlertsPage as AdminAlertsPage,
   AuditLogsPage,
   OverviewPage as AdminOverviewPage,
@@ -65,15 +66,7 @@ export function App() {
           <Route index element={<AdminOverviewPage />} />
           <Route path="transactions" element={<AdminTransactionsPage />} />
           <Route path="alerts" element={<AdminAlertsPage />} />
-          <Route
-            path="alerts/:alertId"
-            element={
-              <PlaceholderPage
-                title="Alert Investigation"
-                description="Detailed investigation workflow for the selected alert."
-              />
-            }
-          />
+          <Route path="alerts/:alertId" element={<AlertDetailPage />} />
           <Route
             path="customers"
             element={

@@ -2284,7 +2284,9 @@ title: Admin alert detail and investigation page
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented AlertDetailPage.tsx with header, transaction/rule breakdown, customer panel with last 10 transactions, notes timeline + form, change-status panel with confirm modal and 409 handling, status history, case card, and immutability notice; verified format:check, lint, and build
+completed: 2026-12-04
 depends: T5-018, T4-006, T4-008, T4-009
 requires: FR-ADM-03, FR-INV-02, FR-INV-03, FR-INV-05
 est: 240
