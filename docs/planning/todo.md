@@ -438,7 +438,9 @@ title: Migration V2 - transactions and risk_assessments
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created database/migrations/V2__create_transactions_and_risk_assessments.sql (all 6 transaction indexes, CHECK constraints, UNIQUE(transaction_id) on risk_assessments) and V2MigrationIT; ./mvnw -B -ntp clean verify green (3 unit + 4 IT passed against frauddb_test)
+completed: 2026-12-04
 depends: T1-003
 requires: FR-DB-01, FR-DB-02, FR-TXN-01, FR-RSK-03
 est: 75
