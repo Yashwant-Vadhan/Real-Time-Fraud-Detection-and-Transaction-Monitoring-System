@@ -179,8 +179,9 @@ title: Docker Compose - SonarQube
 owner: YV
 support: SK, YW
 priority: P0
-status: NOT_STARTED
-note: reassigned YW->YV: YV completing Phase 0 infrastructure and setup
+status: COMPLETED
+evidence: Added sonarqube:26.11.0.134175-community (profile sonar) to infra/docker-compose.yml on 127.0.0.1:9000; verified UP, changed default admin password, generated GLOBAL_ANALYSIS_TOKEN stored in git-ignored .env, and verified token/settings persist across restart.
+completed: 2026-12-04
 depends: T0-004
 requires: DR-INF-01, DR-SNR-01
 est: 90
