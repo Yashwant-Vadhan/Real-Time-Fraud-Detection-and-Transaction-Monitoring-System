@@ -1571,7 +1571,9 @@ title: Integrate alert, notification and audit into the pipeline
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Integrated AlertService, NotificationService, and AuditService ALERT_CREATED into TransactionProcessingService step 11 and alertId into TransactionQueryService/AdminTransactionQueryService; verified TransactionProcessingServiceTest (2/2), PipelineAlertIntegrationIT (2/2), and PipelineIT (5/5)
+completed: 2026-12-04
 depends: T4-001, T4-002, T1-015
 requires: FR-ALR-01, FR-NTF-01, FR-AUD-01
 est: 90

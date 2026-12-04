@@ -1,5 +1,7 @@
 package com.frauddetection.transaction.service;
 
+import com.frauddetection.alert.dto.AlertSummaryView;
+import com.frauddetection.alert.service.AlertQueryService;
 import com.frauddetection.common.dto.PageResponse;
 import com.frauddetection.common.exception.ApiException;
 import com.frauddetection.common.exception.ErrorCode;
@@ -40,14 +42,17 @@ public class AdminTransactionQueryService {
     private final TransactionRepository transactionRepository;
     private final CustomerQueryService customerQueryService;
     private final RiskAssessmentQueryService riskAssessmentQueryService;
+    private final AlertQueryService alertQueryService;
 
     public AdminTransactionQueryService(
             TransactionRepository transactionRepository,
             CustomerQueryService customerQueryService,
-            RiskAssessmentQueryService riskAssessmentQueryService) {
+            RiskAssessmentQueryService riskAssessmentQueryService,
+            AlertQueryService alertQueryService) {
         this.transactionRepository = transactionRepository;
         this.customerQueryService = customerQueryService;
         this.riskAssessmentQueryService = riskAssessmentQueryService;
+        this.alertQueryService = alertQueryService;
     }
 
     /**
@@ -117,7 +122,10 @@ public class AdminTransactionQueryService {
         RiskAssessmentView assessmentView = riskAssessmentQueryService
                 .findAdminViewByTransactionId(tx.getId())
                 .orElse(null);
-        return TransactionDetailResponse.forAdmin(tx, customerName, assessmentView, null);
+        UUID alertId = alertQueryService.findByTransactionId(tx.getId())
+                .map(AlertSummaryView::id)
+                .orElse(null);
+        return TransactionDetailResponse.forAdmin(tx, customerName, assessmentView, alertId);
     }
 
     /**

@@ -1,9 +1,16 @@
 package com.frauddetection.transaction.service;
 
+import com.frauddetection.alert.domain.FraudAlert;
+import com.frauddetection.alert.service.AlertService;
+import com.frauddetection.audit.domain.AuditAction;
+import com.frauddetection.audit.service.AuditCommand;
+import com.frauddetection.audit.service.AuditService;
 import com.frauddetection.common.util.TextNormalizer;
 import com.frauddetection.customer.service.CustomerQueryService;
 import com.frauddetection.customer.service.CustomerService;
+import com.frauddetection.notification.service.NotificationService;
 import com.frauddetection.risk.dto.RiskAssessmentView;
+import com.frauddetection.risk.service.RiskAssessmentQueryService;
 import com.frauddetection.risk.service.RiskScreeningService;
 import com.frauddetection.transaction.domain.RiskClassification;
 import com.frauddetection.transaction.domain.Transaction;
@@ -18,6 +25,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -29,16 +37,28 @@ public class TransactionProcessingService {
     private final CustomerService customerService;
     private final TransactionRepository transactionRepository;
     private final RiskScreeningService riskScreeningService;
+    private final RiskAssessmentQueryService riskAssessmentQueryService;
+    private final AlertService alertService;
+    private final NotificationService notificationService;
+    private final AuditService auditService;
     private final Clock clock;
 
     public TransactionProcessingService(
             CustomerService customerService,
             TransactionRepository transactionRepository,
             RiskScreeningService riskScreeningService,
+            RiskAssessmentQueryService riskAssessmentQueryService,
+            AlertService alertService,
+            NotificationService notificationService,
+            AuditService auditService,
             Clock clock) {
         this.customerService = customerService;
         this.transactionRepository = transactionRepository;
         this.riskScreeningService = riskScreeningService;
+        this.riskAssessmentQueryService = riskAssessmentQueryService;
+        this.alertService = alertService;
+        this.notificationService = notificationService;
+        this.auditService = auditService;
         this.clock = clock;
     }
 
@@ -92,6 +112,36 @@ public class TransactionProcessingService {
 
         RiskAssessmentView assessmentView = riskScreeningService.persistAssessment(transaction.getId(), outcome);
 
-        return TransactionDetailResponse.forCustomer(transaction, assessmentView, null);
+        UUID alertId = null;
+        if (outcome.classification() == com.frauddetection.risk.domain.RiskClassification.SUSPICIOUS
+                || outcome.classification() == com.frauddetection.risk.domain.RiskClassification.HIGH_RISK) {
+            UUID assessmentId = riskAssessmentQueryService
+                    .findAssessmentIdByTransactionId(transaction.getId())
+                    .orElseThrow();
+            FraudAlert alert = alertService.createFor(
+                    transaction.getId(),
+                    command.customerId(),
+                    assessmentId,
+                    (short) outcome.riskScore(),
+                    outcome.classification());
+            notificationService.createFor(
+                    command.customerId(),
+                    alert.getId(),
+                    transaction.getId(),
+                    outcome.classification(),
+                    normalizedAmount,
+                    merchantTrimmed);
+            auditService.record(AuditCommand.system(
+                    AuditAction.ALERT_CREATED,
+                    "ALERT",
+                    alert.getId().toString(),
+                    Map.of(
+                            "transactionId", transaction.getId().toString(),
+                            "classification", outcome.classification().name(),
+                            "severity", alert.getSeverity().name())));
+            alertId = alert.getId();
+        }
+
+        return TransactionDetailResponse.forCustomer(transaction, assessmentView, alertId);
     }
 }

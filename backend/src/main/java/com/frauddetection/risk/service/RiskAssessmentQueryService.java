@@ -1,5 +1,6 @@
 package com.frauddetection.risk.service;
 
+import com.frauddetection.risk.domain.RiskAssessment;
 import com.frauddetection.risk.dto.RiskAssessmentView;
 import com.frauddetection.risk.repository.RiskAssessmentRepository;
 import org.springframework.stereotype.Service;
@@ -36,5 +37,12 @@ public class RiskAssessmentQueryService {
     public Optional<RiskAssessmentView> findAdminViewByTransactionId(UUID transactionId) {
         return riskAssessmentRepository.findByTransactionId(transactionId)
                 .map(viewMapper::toAdminView);
+    }
+
+    /** Returns the persisted {@code RiskAssessment} id for a transaction, if present. */
+    @Transactional(readOnly = true)
+    public Optional<UUID> findAssessmentIdByTransactionId(UUID transactionId) {
+        return riskAssessmentRepository.findByTransactionId(transactionId)
+                .map(RiskAssessment::getId);
     }
 }

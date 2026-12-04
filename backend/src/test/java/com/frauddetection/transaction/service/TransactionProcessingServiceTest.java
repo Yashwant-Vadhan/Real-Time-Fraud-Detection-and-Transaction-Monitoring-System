@@ -1,10 +1,17 @@
 package com.frauddetection.transaction.service;
 
+import com.frauddetection.alert.domain.AlertSeverity;
+import com.frauddetection.alert.domain.FraudAlert;
+import com.frauddetection.alert.domain.InvestigationStatus;
+import com.frauddetection.alert.service.AlertService;
+import com.frauddetection.audit.service.AuditService;
 import com.frauddetection.customer.service.CustomerQueryService;
 import com.frauddetection.customer.service.CustomerService;
+import com.frauddetection.notification.service.NotificationService;
 import com.frauddetection.risk.domain.AssessmentConfigSnapshot;
 import com.frauddetection.risk.domain.ScreeningTransactionStatus;
 import com.frauddetection.risk.dto.RiskAssessmentView;
+import com.frauddetection.risk.service.RiskAssessmentQueryService;
 import com.frauddetection.risk.service.RiskScreeningService;
 import com.frauddetection.transaction.domain.RiskClassification;
 import com.frauddetection.transaction.domain.Transaction;
@@ -27,12 +34,15 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyShort;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -49,6 +59,18 @@ class TransactionProcessingServiceTest {
     @Mock
     private RiskScreeningService riskScreeningService;
 
+    @Mock
+    private RiskAssessmentQueryService riskAssessmentQueryService;
+
+    @Mock
+    private AlertService alertService;
+
+    @Mock
+    private NotificationService notificationService;
+
+    @Mock
+    private AuditService auditService;
+
     private TransactionProcessingService processingService;
 
     @BeforeEach
@@ -57,6 +79,10 @@ class TransactionProcessingServiceTest {
                 customerService,
                 transactionRepository,
                 riskScreeningService,
+                riskAssessmentQueryService,
+                alertService,
+                notificationService,
+                auditService,
                 Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
@@ -141,6 +167,16 @@ class TransactionProcessingServiceTest {
         when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
         when(riskScreeningService.persistAssessment(any(), eq(outcome)))
                 .thenReturn(new RiskAssessmentView(65, null, "HIGH_RISK", null, List.of(), NOW, null));
+        UUID assessmentId = UUID.randomUUID();
+        UUID alertId = UUID.randomUUID();
+        when(riskAssessmentQueryService.findAssessmentIdByTransactionId(any()))
+                .thenReturn(Optional.of(assessmentId));
+        when(alertService.createFor(any(), eq(customerId), eq(assessmentId), anyShort(),
+                eq(com.frauddetection.risk.domain.RiskClassification.HIGH_RISK)))
+                .thenReturn(new FraudAlert(
+                        alertId, UUID.randomUUID(), customerId, assessmentId,
+                        (short) 65, com.frauddetection.risk.domain.RiskClassification.HIGH_RISK,
+                        AlertSeverity.URGENT, InvestigationStatus.UNDER_INVESTIGATION, NOW, NOW));
 
         TransactionDetailResponse response = processingService.process(new ProcessTransactionCommand(
                 customerId,
@@ -153,5 +189,11 @@ class TransactionProcessingServiceTest {
         assertThat(response.status()).isEqualTo(TransactionStatus.BLOCKED);
         assertThat(response.riskScore()).isEqualTo(65);
         assertThat(response.riskClassification()).isEqualTo(RiskClassification.HIGH_RISK);
+        assertThat(response.alertId()).isEqualTo(alertId);
+        verify(notificationService).createFor(
+                eq(customerId), eq(alertId), any(),
+                eq(com.frauddetection.risk.domain.RiskClassification.HIGH_RISK),
+                eq(new BigDecimal("120000.00")), eq("Luxury Store"));
+        verify(auditService).record(any());
     }
 }
