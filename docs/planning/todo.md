@@ -507,7 +507,7 @@ title: Integration-test infrastructure
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T1-002
 requires: NFR-TST-01, FR-DB-01
 est: 150
