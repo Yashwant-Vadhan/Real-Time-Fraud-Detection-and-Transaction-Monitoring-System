@@ -1360,7 +1360,9 @@ title: Scoring validation suite with PRD worked examples
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created ScoringValidationTest.java and verified ./mvnw.cmd -B -ntp clean verify (83 ITs, 0 failures, fraud 92.5%, risk 94.6%)
+completed: 2026-12-04
 depends: T3-009, T3-010, T3-011
 requires: FR-RSK-01, FR-RSK-02, FR-RSK-03, NFR-TST-01, NFR-TST-02
 est: 90
