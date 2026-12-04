@@ -538,7 +538,9 @@ title: Migration verification tests
 owner: VK
 support: SK
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: ./mvnw -B -ntp clean verify green on frauddb_test: 27 unit tests and 29 ITs passed, including MigrationSchemaIT (8 tests proving empty-schema V1-V5 apply, CHECK rejections for status/type/classification/amount<=0/score>100/threshold ordering/rule code/weight/note length, case-insensitive unique email, one alert per transaction) and RuleConfigSeedIT (2 tests proving exact PRD Appendix A seed equality on fresh V3 migration and failure on any mutation).
+completed: 2026-12-04
 depends: T1-007, T1-009
 requires: NFR-TST-01, FR-DB-01
 est: 90
