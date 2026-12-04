@@ -641,7 +641,9 @@ title: Login and current-user endpoints
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented POST /api/v1/auth/login and GET /api/v1/auth/me (LoginService, CustomerQueryService, LoginRequest/Response, CurrentUserResponse) with dummy hash compare, lastLoginAt update, LOGIN_SUCCESS/LOGIN_FAILURE (REQUIRES_NEW) audit, and Clock-aligned JwtDecoder; unit tests and AuthLoginIT passed against frauddb_test.
+completed: 2026-12-04
 depends: T1-011, T1-012
 requires: FR-AUTH-02
 est: 120
