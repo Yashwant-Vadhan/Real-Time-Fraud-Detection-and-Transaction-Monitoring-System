@@ -873,7 +873,9 @@ title: Create manual transaction endpoint
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented CreateTransactionRequest (PRD s5.2 validation), CustomerTransactionController (POST /api/v1/customer/transactions -> 201), and CustomerTransactionControllerIT (spoofed fields ignored, all 8 validation rules -> VALIDATION_ERROR, admin 403, anon 401); passed against frauddb_test.
+completed: 2026-12-04
 depends: T2-004
 requires: FR-TXN-01, FR-TXN-02, NFR-SEC-04
 est: 120
