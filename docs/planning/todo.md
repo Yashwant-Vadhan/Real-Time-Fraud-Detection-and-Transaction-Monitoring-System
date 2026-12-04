@@ -2809,7 +2809,9 @@ title: Index tuning migration if required
 owner: YW
 support: SK
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: Recorded Index Tuning Assessment in docs/evidence/db-explain-analyze.md: no V6 migration needed because all 7 history-adapter queries and 3 list queries use V2/V4 composite indexes (<6.4 ms on 100k rows) and analytics aggregations scan full windows cleanly (<134 ms).
+completed: 2026-12-04
 depends: T6-014
 requires: NFR-PERF-02
 est: 75

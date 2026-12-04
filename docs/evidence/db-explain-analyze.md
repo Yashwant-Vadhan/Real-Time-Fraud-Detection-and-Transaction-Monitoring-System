@@ -29,3 +29,10 @@
 3. **Slowest Queries (Analytics, Queries 11 & 13):**
    - `fetchDailyTrend` (`133.709 ms`) and `fetchTransactionCounts` (`66.568 ms`) performed full/parallel sequential scans when the 30-day range matched all 100,000 rows, and `fetchDailyTrend` spilled `2096 kB` to disk during `Sort` before `GroupAggregate`.
    - For interactive admin analytics over 100k rows, `< 140 ms` is well within latency budgets; `T6-017` can evaluate whether any covering/partial index or `work_mem` tuning is needed if the dataset grows further.
+
+## Index Tuning Assessment (`T6-017`)
+
+- **Decision:** **No `V6` index migration is needed.**
+- **Rationale:**
+  1. All 7 `JpaTransactionHistoryAdapter` queries and all 3 list queries already use their intended V2/V4 composite indexes (`idx_txn_customer_ts`, `idx_txn_customer_status_ts`, `idx_txn_customer_merchant_ts`, `idx_txn_ts`, `idx_fraud_alerts_created`) and execute in `0.036 ms – 6.334 ms` on 100,000 rows.
+  2. The 3 analytics queries (`fetchTransactionCounts`, `fetchAlertCounts`, `fetchDailyTrend`) aggregate across all rows in the requested time window (`100%` of the 100,000 rows in the 30-day test), where PostgreSQL's planner intentionally chooses `Parallel Seq Scan` / `Seq Scan` over an index scan (`5.075 ms – 133.709 ms`). Adding an extra index would add write overhead to `transactions` without improving full-window aggregation.
