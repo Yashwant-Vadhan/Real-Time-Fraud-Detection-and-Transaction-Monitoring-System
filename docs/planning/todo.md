@@ -2563,8 +2563,9 @@ title: Define and assign the Fraud Detection Quality Gate
 owner: YW
 support: SK
 priority: P0
-status: BLOCKED
-note: SONAR_TOKEN in .env is a Global Analysis Token (provisioning+scan only); creating and assigning the Fraud Detection Quality Gate requires SonarQube admin credentials or a User Token.
+status: COMPLETED
+evidence: docs/evidence/sonarqube-quality-gate.md (Fraud Detection Gate created with TECH_RULES 14.3 conditions and assigned to fraud-detection-system; verified via Web API)
+completed: 2026-12-04
 depends: T6-004
 requires: DR-SNR-02
 est: 60
