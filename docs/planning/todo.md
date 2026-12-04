@@ -2056,7 +2056,7 @@ title: My transactions page
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-005, T3-013
 requires: FR-CDB-02
 est: 150
