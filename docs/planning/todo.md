@@ -1622,7 +1622,9 @@ title: Audit log query endpoint
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented GET /api/v1/admin/audit-logs (D19) with AuditQueryService, AuditLogFilter, AuditLogResponse, AdminAuditLogController, unit & integration tests; mvnw verify green (37 unit + 37 IT passed)
+completed: 2026-12-04
 depends: T1-015
 requires: FR-AUD-02
 est: 90
