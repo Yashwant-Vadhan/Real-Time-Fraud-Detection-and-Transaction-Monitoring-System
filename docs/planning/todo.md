@@ -2716,7 +2716,7 @@ title: JMeter runs at 10, 25 and 50 users
 owner: VK
 support: YW
 priority: P1
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T6-010
 requires: NFR-PERF-01
 est: 120
