@@ -3439,7 +3439,9 @@ title: Evaluate free hosting and decide go or no-go
 owner: YW
 support: YV
 priority: P2
-status: NOT_STARTED
+status: COMPLETED
+evidence: CD-016 in docs/planning/todo.md: evaluated Vercel Hobby, Render Free, and Neon Free limits on 2026-12-04 and recorded NO-GO decision
+completed: 2026-12-04
 depends: T6-020
 requires: OPT-DEP-01
 est: 60
@@ -3592,3 +3594,4 @@ Proposed corrections found while reviewing PRD.md and DESIGN.md against the fina
 | CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Verified at T0-003: Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API). Accept JUnit `6.0.3` from the Boot BOM without overriding BOM versions. | APPROVED |
 | CD-014 | TECH_RULES 11.2, 11.4, T0-011 | Team works directly on `main` rather than feature-branch PRs (matching SonarQube Community single-branch `main` analysis in CD-008). | Team rule: all four members commit and push each task separately to `main` using Conventional Commits and `git pull --rebase`; `.github/pull_request_template.md` is retained for any optional PRs. | APPROVED |
 | CD-015 | TECH_RULES 15.1, 15.3, T7-002 | GitHub repository uses SHA-256 object format (64-char commit hashes); Jenkins git-client / JGit ObjectId.fromString rejects SHA-256 hashes. | Use CLI git (`GIT_DEFAULT_HASH=sha256`) in Jenkins pipeline bootstrap and Stage 1 Checkout instead of Jenkins GitSCM/JGit, keeping the SHA-256 repository unchanged. | APPROVED |
+| CD-016 | README, Phase 9 (`T9-001`) | Free-tier hosting limits checked on 2026-12-04: Vercel Hobby (non-commercial only, 100 GB bandwidth/mo, 1M invocations, 4 CPU-h/360 GB-h), Render Free (750 instance-h/mo, auto spin-down after 15 min idle with ~60s cold starts, no persistent disk, free Postgres expires in 30 days), Neon Free (1 GB storage, 100 CU-h/mo, scale-to-zero after 5 min). | **NO-GO** for public deployment in this academic release: Render 15-min spin-down / ~60s cold starts and 30-day DB limits degrade interactive demo UX; keep local Docker/Spring Boot/Vite execution as primary deliverable (Phase 9 remains optional P2). Sources: vercel.com/docs/limits, render.com/docs/free, neon.tech/docs/introduction/plans. | APPROVED |
