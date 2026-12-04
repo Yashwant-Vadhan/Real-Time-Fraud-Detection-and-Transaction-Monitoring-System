@@ -3,7 +3,12 @@ import { RequireRole } from './auth';
 import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
-import { AuditLogsPage, RulesPage, TransactionsPage as AdminTransactionsPage } from './pages/admin';
+import {
+  AlertsPage as AdminAlertsPage,
+  AuditLogsPage,
+  RulesPage,
+  TransactionsPage as AdminTransactionsPage,
+} from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
 import {
   AlertsPage,
@@ -66,15 +71,7 @@ export function App() {
             }
           />
           <Route path="transactions" element={<AdminTransactionsPage />} />
-          <Route
-            path="alerts"
-            element={
-              <PlaceholderPage
-                title="Fraud Alerts"
-                description="Review and investigate flagged and blocked alerts."
-              />
-            }
-          />
+          <Route path="alerts" element={<AdminAlertsPage />} />
           <Route
             path="alerts/:alertId"
             element={

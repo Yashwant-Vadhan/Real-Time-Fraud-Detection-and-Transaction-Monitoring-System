@@ -2261,7 +2261,9 @@ title: Admin fraud alerts list page
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented admin AlertsPage (investigationStatus, riskClassification, from/to filters, newest-first sort, pagination, SeverityBadge with icon+text, RiskBadge, RiskScoreLabel, InvestigationStatusBadge, link to /admin/alerts/:alertId) and wired /admin/alerts in App.tsx; npm run format, npm run lint, and npm run build green
+completed: 2026-12-04
 depends: T5-005, T4-006
 requires: FR-ADM-03
 est: 100
