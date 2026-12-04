@@ -1881,7 +1881,9 @@ title: UI primitive components
 owner: VK
 support: YW
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Built all DESIGN s11.3-11.4 UI primitives in frontend/src/components/ui/ (Button, Input, Select, Card, Badge, RiskBadge, StatusBadge, SeverityBadge, InvestigationStatusBadge, RiskScoreLabel, Table, Pagination, Modal, Drawer, Toast, ToastProvider, Skeleton, EmptyState, ErrorState, StatCard) plus hooks/useFocusTrap.ts and hooks/useToast.ts. Verified badges require icon+text (never color-only), Modal and Drawer share Tab/Shift+Tab focus trap and Escape close with focus restoration, Input/Select wire label/aria-invalid/aria-describedby, Toast uses aria-live=polite; npm run format:check, npm run lint, and npm run build (tsc -b && vite build) all passed.
+completed: 2026-12-04
 depends: T5-002
 requires: NFR-USA-01, FR-UI-01
 est: 240
