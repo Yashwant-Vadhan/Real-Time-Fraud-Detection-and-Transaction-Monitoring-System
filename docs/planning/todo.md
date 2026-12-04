@@ -831,7 +831,9 @@ title: Temporary RiskEvaluator port and no-op stub
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RiskEvaluator port and TEMPORARY NoOpRiskEvaluator stub (score 0, NORMAL, APPROVED) with T3-012 Javadoc; ./mvnw -B -ntp test passed (48 tests, 0 failures).
+completed: 2026-12-04
 depends: T2-001
 requires: FR-TXN-02
 est: 40
