@@ -3211,7 +3211,7 @@ title: Test evidence collection
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T6-020
 requires: DOC-04, DR-TST-01
 est: 60
