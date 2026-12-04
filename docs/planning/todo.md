@@ -2824,7 +2824,9 @@ title: SCM polling and multibranch job
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Configured fraud-detection-pipeline with H/5 * * * * polling (CLI-git SHA-256 change detection per CD-014/CD-015) and manual trigger; verified build #7 SUCCESS (Commit e665e7884de6) and documented job config in docs/infra/JENKINS_SETUP.md
+completed: 2026-12-04
 depends: T7-002, T0-011
 requires: DR-JEN-01
 est: 60
