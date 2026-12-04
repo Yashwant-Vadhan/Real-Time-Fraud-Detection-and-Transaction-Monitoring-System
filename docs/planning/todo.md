@@ -1666,7 +1666,9 @@ title: Fraud cases and case endpoints
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudCaseSpecifications, FraudCaseService, D10/D11 DTOs, AdminFraudCaseController, FraudCaseServiceTest (3/3) and FraudCasesIT (1/1)
+completed: 2026-12-04
 depends: T4-008
 requires: FR-CAS-01, FR-CAS-02
 est: 120
