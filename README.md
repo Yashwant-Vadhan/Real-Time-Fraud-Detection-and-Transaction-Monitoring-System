@@ -86,6 +86,20 @@ Local-only Docker Compose services: PostgreSQL, SonarQube, Artifactory OSS and J
 | **P1** | Postman API collection, JMeter load tests (10/25/50 users), concurrent-simulation checks, database performance checks, end-to-end validation |
 | **P2** | React component tests (Vitest + React Testing Library) |
 
+## Measured performance (`NFR-PERF-01`, `T6-011` / `T6-013`)
+Measured using Apache JMeter `5.6.3` (`tests/jmeter/fraud-detection-load-plan.jmx`) against Spring Boot `4.1.3` (`dev` profile, BCrypt cost `12`, HikariCP pool `10`) and PostgreSQL `17.12` (`frauddb`) on two single-host Windows 11 laptops:
+
+- **Host A (`docs/evidence/jmeter-baseline-results.md`):** AMD Ryzen 7 7840HS (8C/16T), 15.3 GB RAM, Windows 11, Java `21.0.13.1+2`.
+- **Host B (`docs/evidence/jmeter-load-results.md`):** Intel Core i7-10750H (6C/12T), 15.78 GiB RAM, Windows 11, Eclipse Temurin Java `21.0.12.1+1-LTS`.
+
+| Load level (unique + same-customer) | Error rate | Overall avg (ms) | Overall p95 (ms) | Throughput (req/s) | `POST /customer/transactions` p95 (unique / same-customer) |
+|---|---:|---:|---:|---:|---:|
+| **10 users** (+5 same-customer) | 0.00% | 80.5–183.9 *(cold JVM on Host B)* | 299–514 *(cold JVM on Host B)* | 16.92–18.94 | 34–270 ms / 45–405 ms |
+| **25 users** (+5 same-customer, warm) | 0.00% | 80.0–88.2 | 285–333 | 21.17–35.35 | 32–35 ms / 43–57 ms |
+| **50 users** (+5–10 same-customer, warm) | 0.00% | 82.4–106.4 | 289–408 | 29.02–63.45 | 32–35 ms / 49–99 ms |
+
+**Recorded target (`CD-010` / `CD-017`):** `p95 ≤ 450 ms` overall (including BCrypt-12 registration/login) and `p95 ≤ 100 ms` for `POST /api/v1/customer/transactions` at 25–50 virtual users with `< 1%` error rate on the documented local machine specifications. No throughput or latency claims are made beyond the measured 50-user single-host workload.
+
 ## Planned project structure
 ```
 fraud-detection-system/
