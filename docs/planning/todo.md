@@ -538,7 +538,7 @@ title: Migration verification tests
 owner: VK
 support: SK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T1-007, T1-009
 requires: NFR-TST-01, FR-DB-01
 est: 90
