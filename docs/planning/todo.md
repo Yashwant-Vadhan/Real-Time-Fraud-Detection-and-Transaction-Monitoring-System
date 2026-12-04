@@ -3184,7 +3184,9 @@ title: Administrator interface screenshots
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/Admin Interface/ (8 synthetic UI screenshots: Overview 1-2, Transactions, Fraud Transactions, Customers, Detection Rules, Fraud Cases, Audit logs)
+completed: 2026-12-05
 depends: T6-020
 requires: DOC-04, DOC-02
 est: 60
