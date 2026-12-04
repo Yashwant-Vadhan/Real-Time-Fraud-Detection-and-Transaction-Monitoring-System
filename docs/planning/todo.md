@@ -1339,7 +1339,9 @@ title: Rule configuration service and admin endpoints
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RuleConfigService, AdminRuleController (GET /admin/rules, PUT /admin/rules/{ruleCode}, PUT /admin/classification-thresholds), DTOs, optimistic version check (409 CONFIG_VERSION_CONFLICT), weightSum+warnings, RULE_CONFIG_UPDATED/CLASSIFICATION_THRESHOLDS_UPDATED audit with before/after, and AdminRuleControllerIT; ./mvnw -B -ntp clean verify green (83 ITs passed)
+completed: 2026-12-04
 depends: T3-014, T1-015, T3-003
 requires: FR-CFG-01, FR-CFG-02, FR-RSK-04
 est: 180
