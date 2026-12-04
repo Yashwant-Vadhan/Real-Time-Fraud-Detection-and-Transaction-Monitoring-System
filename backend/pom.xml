@@ -219,6 +219,92 @@
                             <goal>report</goal>
                         </goals>
                     </execution>
+                    <!-- Documented exclusions (TECH_RULES §10.4):
+                         - FraudDetectionApplication: Spring Boot main() bootstrapper
+                         - **/dto/**: Pure data-transfer records with no business logic
+                         - **/package-info.class: Package metadata -->
+                    <execution>
+                        <id>check-overall</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <excludes>
+                                <exclude>com/frauddetection/FraudDetectionApplication.class</exclude>
+                                <exclude>com/frauddetection/**/dto/**</exclude>
+                                <exclude>com/frauddetection/**/package-info.class</exclude>
+                            </excludes>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.70</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-fraud-package</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>com/frauddetection/fraud/**</include>
+                            </includes>
+                            <excludes>
+                                <exclude>com/frauddetection/fraud/dto/**</exclude>
+                                <exclude>com/frauddetection/fraud/**/package-info.class</exclude>
+                            </excludes>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.90</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-risk-package</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>com/frauddetection/risk/**</include>
+                            </includes>
+                            <excludes>
+                                <exclude>com/frauddetection/risk/dto/**</exclude>
+                                <exclude>com/frauddetection/risk/**/package-info.class</exclude>
+                            </excludes>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.90</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 

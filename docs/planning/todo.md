@@ -2479,7 +2479,9 @@ title: Enforce JaCoCo coverage thresholds
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Configured JaCoCo check executions in backend/pom.xml (70% overall, 90% fraud, 90% risk with documented exclusions) and verified ./mvnw.cmd -B -ntp clean verify passes (94.26% overall, 92.90% fraud, 96.50% risk)
+completed: 2026-12-04
 depends: T4-020
 requires: DR-TST-01, NFR-TST-02
 est: 60
