@@ -1894,7 +1894,9 @@ title: Phase 4 gate
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Phase 4 gate PASSED: ./mvnw -B -ntp clean verify green (140 unit + 141 IT = 281 tests, 0 failures/errors; updated V1MigrationIT to extend AbstractIntegrationTest for deterministic DB cleanup); JaCoCo line coverage 94.26% (3270/3469 lines across 214 classes: analytics 99.47%, notification 98.91%, investigation 97.44%, transaction 96.77%, risk 96.50%, alert 96.41%, audit 95.92%, auth 92.99%, fraud 92.90%, simulation 92.45%, common 91.35%, customer 86.70%); module boundaries reviewed and 0 secret files tracked in git.
+completed: 2026-12-04
 depends: T4-001, T4-002, T4-003, T4-004, T4-005, T4-006, T4-007, T4-008, T4-009, T4-010, T4-011, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T4-019
 requires: FR-INV-01, FR-AUD-01, FR-ALR-01
 est: 45

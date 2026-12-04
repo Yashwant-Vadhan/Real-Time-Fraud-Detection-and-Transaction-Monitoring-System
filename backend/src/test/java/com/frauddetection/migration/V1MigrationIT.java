@@ -5,42 +5,24 @@ import com.frauddetection.auth.domain.UserRole;
 import com.frauddetection.auth.repository.UserRepository;
 import com.frauddetection.customer.domain.CustomerProfile;
 import com.frauddetection.customer.repository.CustomerProfileRepository;
-import org.junit.jupiter.api.AfterEach;
+import com.frauddetection.support.AbstractIntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.ActiveProfiles;
 
-import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest
-@ActiveProfiles("test")
-class V1MigrationIT {
-
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+class V1MigrationIT extends AbstractIntegrationTest {
 
     @Autowired
     private UserRepository userRepository;
 
     @Autowired
     private CustomerProfileRepository customerProfileRepository;
-
-    @Autowired
-    private Clock clock;
-
-    @AfterEach
-    void cleanUp() {
-        customerProfileRepository.deleteAll();
-        userRepository.deleteAll();
-    }
 
     @Test
     void flywayRecordedV1Migration() {
