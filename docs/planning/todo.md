@@ -996,7 +996,9 @@ title: Simulation unit tests
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added SimulationCapServiceTest (2/2) and expanded AutoSimulationServiceTest (3/3) using fake ThreadPoolTaskScheduler and fixed Clock covering all state transitions, 400/409 rejections, account-disable stop, mid-run cap stop, and shutdown without sleeps or Spring context; ./mvnw -B -ntp clean verify green (73 ITs passed)
+completed: 2026-12-04
 depends: T2-010
 requires: NFR-TST-01, FR-SIM-03
 est: 120
