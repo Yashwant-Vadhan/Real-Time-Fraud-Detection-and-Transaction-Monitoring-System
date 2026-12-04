@@ -1445,7 +1445,9 @@ title: Screening pipeline integration tests
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added PipelineIT end-to-end REST screening pipeline integration tests covering Normal/Approved, Suspicious/Flagged, High-Risk/Blocked multi-rule rawScore>100 capping, persisted RiskAssessment immutability across subsequent config changes, atomic rollback on injected assessment save failure (0 orphan rows), and customer vs admin RiskAssessmentView serialization (5/5 green against frauddb_test).
+completed: 2026-12-04
 depends: T3-012, T3-013
 requires: FR-RSK-03, FR-STS-01, FR-STS-02, NFR-REL-01, NFR-TST-01
 est: 120
