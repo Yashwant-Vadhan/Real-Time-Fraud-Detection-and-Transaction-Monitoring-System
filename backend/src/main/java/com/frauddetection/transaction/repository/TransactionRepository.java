@@ -38,10 +38,28 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID>,
 
     List<Transaction> findByCustomerIdOrderByTransactionTimestampDesc(UUID customerId, Pageable pageable);
 
+    List<Transaction> findByCustomerIdAndTransactionTimestampGreaterThanEqualOrderByTransactionTimestampDesc(
+            UUID customerId,
+            Instant windowStart,
+            Pageable pageable);
+
     List<Transaction> findByCustomerIdAndStatusAndTransactionTimestampGreaterThanEqualOrderByTransactionTimestampDesc(
             UUID customerId,
             TransactionStatus status,
             Instant windowStart,
+            Pageable pageable);
+
+    @Query("""
+            select t.amount from Transaction t
+            where t.customerId = :customerId
+              and t.status = :status
+              and t.transactionTimestamp >= :windowStart
+            order by t.transactionTimestamp desc
+            """)
+    List<BigDecimal> findAmountsByCustomerIdAndStatusSince(
+            @Param("customerId") UUID customerId,
+            @Param("status") TransactionStatus status,
+            @Param("windowStart") Instant windowStart,
             Pageable pageable);
 
     @Query("""

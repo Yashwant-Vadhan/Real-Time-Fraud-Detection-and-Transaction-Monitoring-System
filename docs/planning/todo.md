@@ -1082,7 +1082,9 @@ title: Transaction history port adapter
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented JpaTransactionHistoryAdapter for all 6 TransactionHistoryPort methods with bounded V2-indexed queries in TransactionRepository; JpaTransactionHistoryAdapterIT verified inclusive window boundaries, approved vs all status filters, limits, and customer isolation against frauddb_test.
+completed: 2026-12-04
 depends: T3-001, T2-001
 requires: NFR-PERF-02, FR-FD-06
 est: 120
