@@ -41,6 +41,24 @@ public record TransactionResponse(
         return from(tx, customerName);
     }
 
+    /** Maps a customer {@link TransactionDetailResponse} to a customer {@link TransactionResponse}. */
+    public static TransactionResponse fromDetail(TransactionDetailResponse detail) {
+        return new TransactionResponse(
+                detail.id(),
+                detail.customerId(),
+                null,
+                detail.amount(),
+                detail.currency(),
+                detail.merchantName(),
+                detail.transactionType(),
+                detail.location(),
+                detail.transactionTimestamp(),
+                detail.status(),
+                detail.riskScore(),
+                detail.riskClassification(),
+                detail.source());
+    }
+
     private static TransactionResponse from(Transaction tx, String customerName) {
         return new TransactionResponse(
                 tx.getId(),

@@ -1404,7 +1404,9 @@ title: Fraud scenario service and endpoints
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudScenarioService, FraudScenarioCode, FraudScenarioDescriptor, FraudScenarioRunResponse, and C15/C16 endpoints in CustomerSimulatorController for all 8 DESIGN §7.5 scenarios (config-derived amounts, FRAUD_SCENARIO source through TransactionProcessingService, history seeding, maxScenarioTransactions/cap/SCENARIO_NOT_READY with wait seconds, expectedRules vs triggeredRules, SCENARIO_RUN audit), verified via FraudScenarioServiceTest (8/8), FraudScenarioControllerIT (3/3 covering all 8 scenarios and all guards), and SimulatorApiIT (3/3).
+completed: 2026-12-04
 depends: T3-012, T2-009
 requires: FR-SIM-02, FR-SIM-03
 est: 210
