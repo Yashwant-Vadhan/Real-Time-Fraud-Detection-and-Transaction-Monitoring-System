@@ -1607,7 +1607,9 @@ title: Customer notification endpoints
 owner: YW
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented CustomerNotificationController (C8 GET /customer/notifications with unreadOnly and paging, C9 POST /{id}/read returning 204 or 404 on cross-customer access, C10 POST /read-all scoped to caller) and NotificationResponse; CustomerNotificationControllerIT green (2/2 passed)
+completed: 2026-12-04
 depends: T4-002, T1-016
 requires: FR-NTF-01
 est: 75
