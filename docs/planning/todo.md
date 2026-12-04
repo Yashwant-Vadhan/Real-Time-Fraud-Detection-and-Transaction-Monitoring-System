@@ -2226,7 +2226,9 @@ title: Admin overview page
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented admin OverviewPage (6 StatCards from D1, RiskDistributionChart from D2, ActivityTrendChart with 7/14/30d selector from D3, recent 5 alerts table from D6 linking to /admin/alerts/:alertId) and wired /admin index in App.tsx; npm run format, npm run lint, and npm run build green
+completed: 2026-12-04
 depends: T5-008, T5-005, T4-013, T4-006
 requires: FR-ADM-01
 est: 150

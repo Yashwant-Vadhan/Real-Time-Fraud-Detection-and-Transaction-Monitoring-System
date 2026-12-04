@@ -6,6 +6,7 @@ import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import {
   AlertsPage as AdminAlertsPage,
   AuditLogsPage,
+  OverviewPage as AdminOverviewPage,
   RulesPage,
   TransactionsPage as AdminTransactionsPage,
 } from './pages/admin';
@@ -61,15 +62,7 @@ export function App() {
       {/* Admin routes (ROLE_ADMIN) */}
       <Route element={<RequireRole role="ADMIN" />}>
         <Route path="/admin" element={<AdminLayout />}>
-          <Route
-            index
-            element={
-              <PlaceholderPage
-                title="Overview"
-                description="System-wide transaction and alert analytics."
-              />
-            }
-          />
+          <Route index element={<AdminOverviewPage />} />
           <Route path="transactions" element={<AdminTransactionsPage />} />
           <Route path="alerts" element={<AdminAlertsPage />} />
           <Route
