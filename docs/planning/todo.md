@@ -2141,7 +2141,9 @@ title: Simulator - automatic simulation panel
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added AutoSimulationPanel (count/interval inputs clamped to /simulator/limits incl. remaining cap, Start/Stop, status polled every 2 s only while RUNNING via refetchInterval, 409 SIMULATION_ALREADY_RUNNING/CAPACITY_REACHED/CAP_REACHED mapped to readable messages) wired into SimulatorPage; npm run lint (0 problems), prettier check on changed files, tsc -b && vite build passed.
+completed: 2026-12-04
 depends: T5-012, T2-010
 requires: FR-SIM-01, FR-CDB-04
 est: 100

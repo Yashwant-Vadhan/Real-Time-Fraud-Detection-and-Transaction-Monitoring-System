@@ -1,6 +1,7 @@
 import { FlaskConical, Info, PlayCircle, Send, Zap } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Card } from '../../../components/ui';
+import { AutoSimulationPanel } from './AutoSimulationPanel';
 import { ManualTransactionPanel } from './ManualTransactionPanel';
 
 export type SimulatorTab = 'manual' | 'auto' | 'scenarios';
@@ -81,17 +82,7 @@ export function SimulatorPage() {
       >
         {activeTab === 'manual' && <ManualTransactionPanel />}
 
-        {activeTab === 'auto' && (
-          <Card
-            title="Automatic Simulation"
-            description="Configure bounded batches of synthetic transactions at a chosen interval."
-          >
-            <div className="flex items-center gap-3 rounded-base border border-dashed border-border bg-background p-6 text-sm text-text-muted">
-              <FlaskConical className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              <span>Automatic simulation controls will appear here once enabled.</span>
-            </div>
-          </Card>
-        )}
+        {activeTab === 'auto' && <AutoSimulationPanel />}
 
         {activeTab === 'scenarios' && (
           <Card
