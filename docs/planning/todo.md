@@ -1221,7 +1221,9 @@ title: Fraud rule engine
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudRuleEngine (evaluates enabled FraudRule beans in fixed RuleCode order, skips disabled rules) and FraudRuleEngineTest; ./mvnw -B -ntp clean verify green (81 ITs passed)
+completed: 2026-12-04
 depends: T3-004, T3-005, T3-006, T3-007, T3-008
 requires: FR-FD-06
 est: 90
