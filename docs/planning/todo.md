@@ -1770,7 +1770,9 @@ title: Customer overview endpoint
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented CustomerOverviewController (C2 GET /api/v1/customer/overview), CustomerOverviewService, CustomerOverviewResponse, and customer-scoped read-only aggregations in AnalyticsQueryRepository (totals, riskDistribution, totalApprovedAmount, 14-day trend in Asia/Kolkata, top 5 recentTransactions via TransactionQueryService, unreadNotifications, openAlerts); CustomerOverviewControllerIT green (2/2 passed)
+completed: 2026-12-04
 depends: T4-013, T4-002
 requires: FR-ANA-02
 est: 120
