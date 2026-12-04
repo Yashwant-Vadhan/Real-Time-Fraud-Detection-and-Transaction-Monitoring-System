@@ -912,7 +912,7 @@ title: Admin transaction search and detail
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T2-006, T1-016
 requires: FR-TXN-04
 est: 150
