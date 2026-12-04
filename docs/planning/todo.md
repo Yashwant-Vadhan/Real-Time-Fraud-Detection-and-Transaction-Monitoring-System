@@ -2415,7 +2415,9 @@ title: Frontend-backend integration pass
 owner: VK
 support: YV, SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/frontend-backend-integration-notes.md
+completed: 2026-12-04
 depends: T5-025, T4-020
 requires: FR-UI-01, FR-CDB-04, FR-ADM-03
 est: 180
