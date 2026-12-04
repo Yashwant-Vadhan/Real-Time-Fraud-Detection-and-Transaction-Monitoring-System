@@ -1425,7 +1425,9 @@ title: Scenario integration tests
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created ScenarioIT.java and verified via ./mvnw.cmd -B -ntp test-compile failsafe:integration-test failsafe:verify -Dit.test=ScenarioIT (3 tests, 0 failures)
+completed: 2026-12-04
 depends: T3-018, T3-009
 requires: FR-SIM-02, NFR-TST-01
 est: 150
