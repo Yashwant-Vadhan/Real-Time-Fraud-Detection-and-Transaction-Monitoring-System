@@ -23,9 +23,9 @@
             <stringProp name="Argument.value">${__P(port,8080)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="threads" elementType="Argument">
-            <stringProp name="Argument.name">threads</stringProp>
-            <stringProp name="Argument.value">${__P(threads,10)}</stringProp>
+          <elementProp name="uniqueUsers" elementType="Argument">
+            <stringProp name="Argument.name">uniqueUsers</stringProp>
+            <stringProp name="Argument.value">${__P(uniqueUsers,10)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="rampUp" elementType="Argument">
@@ -131,8 +131,8 @@ props.put("pSharedEmail", sharedEmail)</stringProp>
 
       <!-- Thread Group 1: Unique Customer per Thread -->
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="TG1 - Unique Customers Flow" enabled="true">
-        <stringProp name="ThreadGroup.num_threads">${threads}</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">${rampUp}</stringProp>
+        <stringProp name="ThreadGroup.num_threads">${__P(uniqueUsers,10)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${__P(rampUp,5)}</stringProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
@@ -194,7 +194,7 @@ props.put("pSharedEmail", sharedEmail)</stringProp>
           <hashTree/>
         </hashTree>
         <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="Transaction &amp; List Loop" enabled="true">
-          <stringProp name="LoopController.loops">${loops}</stringProp>
+          <stringProp name="LoopController.loops">${__P(loops,3)}</stringProp>
           <boolProp name="LoopController.continue_forever">false</boolProp>
         </LoopController>
         <hashTree>

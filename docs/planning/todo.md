@@ -2717,7 +2717,9 @@ title: JMeter runs at 10, 25 and 50 users
 owner: VK
 support: YW
 priority: P1
-status: IN_PROGRESS
+status: COMPLETED
+evidence: docs/evidence/jmeter-baseline-results.md (10/25/50 virtual users, 0.00% error, 25-user p95 333ms overall / 32-43ms transactions)
+completed: 2026-12-04
 depends: T6-010
 requires: NFR-PERF-01
 est: 120

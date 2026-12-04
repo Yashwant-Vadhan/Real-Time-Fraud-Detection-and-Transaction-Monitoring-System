@@ -14,7 +14,7 @@
 | `protocol` | `http` | Target protocol |
 | `host` | `localhost` | Backend hostname |
 | `port` | `8080` | Backend port |
-| `threads` | `10` | Virtual users in TG1 (unique customers) |
+| `uniqueUsers` | `10` | Virtual users in TG1 (unique customers) |
 | `rampUp` | `5` | Ramp-up seconds for TG1 |
 | `loops` | `3` | Iterations per user in TG1 |
 | `sameCustomerThreads` | `5` | Concurrent threads in TG2 (same customer) |
@@ -24,7 +24,7 @@
 ## Non-GUI Execution
 ```bash
 jmeter -n -t tests/jmeter/fraud-detection-load-plan.jmx \
-  -Jhost=localhost -Jport=8080 -Jthreads=10 -JrampUp=5 -Jloops=3 \
+  -Jhost=localhost -Jport=8080 -JuniqueUsers=10 -JrampUp=5 -Jloops=3 \
   -JsameCustomerThreads=5 -JsameCustomerLoops=3 \
   -l docs/evidence/jmeter-results.jtl
 ```
