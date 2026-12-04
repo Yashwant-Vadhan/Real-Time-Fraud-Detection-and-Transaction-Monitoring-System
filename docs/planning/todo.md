@@ -2655,7 +2655,9 @@ title: Postman collection
 owner: VK
 support: YV
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: tests/postman/fraud-detection.postman_collection.json, tests/postman/fraud-detection.postman_environment.json (Newman: 43 requests, 83/83 assertions passed)
+completed: 2026-12-04
 depends: T4-020, T0-012
 requires: NFR-TST-03
 est: 180
