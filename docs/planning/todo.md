@@ -1505,7 +1505,9 @@ title: Phase 3 gate (fraud validation gate)
 owner: YV
 support: SK, VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Phase 3 gate PASSED: ./mvnw -B -ntp clean verify green (108 unit + 105 IT, 0 failures/errors); JaCoCo line coverage fraud=92.90% (497/535), risk=96.48% (274/284), transaction=96.62%, simulation=92.45%, overall=93.20% (2274/2440); static audit confirmed 0 fraud->transaction imports and 0 NoOpRiskEvaluator/RiskEvaluator stub references; PRD §6 vs DESIGN §6 behaviour verified across all 5 rules, boundary conditions, scoring/classification/status separation, immutability, and role-specific views.
+completed: 2026-12-04
 depends: T3-012, T3-013, T3-015, T3-016, T3-017, T3-018, T3-019, T3-020, T3-021, T3-022
 requires: FR-FD-06, FR-RSK-01, NFR-MNT-01
 est: 60
