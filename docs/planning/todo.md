@@ -2742,7 +2742,9 @@ title: Jenkinsfile with stages 1 to 5
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created root Jenkinsfile with options, pollSCM, and stages 1-5 (Checkout via CLI git per CD-015, Verify tooling, Build, Unit tests, Integration tests & coverage check using fraud-test-db against postgres:5432); Jenkins fraud-detection-pipeline build #6 green (73 ITs passed, JaCoCo report 102 classes, Finished: SUCCESS)
+completed: 2026-12-04
 depends: T7-001, T1-020
 requires: DR-JEN-01, DR-TST-01, DR-MVN-01
 est: 180
@@ -3416,3 +3418,4 @@ Proposed corrections found while reviewing PRD.md and DESIGN.md against the fina
 | CD-012 | Phase gates | Strict phase gates would idle DevOps and frontend members. | Allow the parallel tracks stated in section 1 (frontend foundation after T1-020; pipeline build-out after T1-020; Phase 6 backend quality after T4-020). | APPROVED |
 | CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Verified at T0-003: Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API). Accept JUnit `6.0.3` from the Boot BOM without overriding BOM versions. | APPROVED |
 | CD-014 | TECH_RULES 11.2, 11.4, T0-011 | Team works directly on `main` rather than feature-branch PRs (matching SonarQube Community single-branch `main` analysis in CD-008). | Team rule: all four members commit and push each task separately to `main` using Conventional Commits and `git pull --rebase`; `.github/pull_request_template.md` is retained for any optional PRs. | APPROVED |
+| CD-015 | TECH_RULES 15.1, 15.3, T7-002 | GitHub repository uses SHA-256 object format (64-char commit hashes); Jenkins git-client / JGit ObjectId.fromString rejects SHA-256 hashes. | Use CLI git (`GIT_DEFAULT_HASH=sha256`) in Jenkins pipeline bootstrap and Stage 1 Checkout instead of Jenkins GitSCM/JGit, keeping the SHA-256 repository unchanged. | APPROVED |
