@@ -929,7 +929,9 @@ title: Synthetic transaction generator
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented SyntheticTransactionGenerator (22 DESIGN s7.3 merchants, log-uniform 50-5000 INR, 60/40 UPI/CARD, 90/10 familiar/allowed location, seedable Random); ./mvnw -B -ntp test passed (52 tests, 0 failures, 10k-sample distribution verified).
+completed: 2026-12-04
 depends: T1-020
 requires: FR-SIM-03
 est: 90
