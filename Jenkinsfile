@@ -1,0 +1,79 @@
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    timeout(time: 45, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  triggers {
+    pollSCM('H/5 * * * *')
+  }
+
+  tools {
+    jdk 'JDK 21'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Verify tooling') {
+      steps {
+        sh 'java -version'
+        dir('backend') {
+          sh 'chmod +x mvnw && ./mvnw -B -ntp -v'
+        }
+        sh '''
+          bash -c 'echo > /dev/tcp/postgres/5432'
+          curl -fsS http://sonarqube:9000/api/system/status | grep -q '"status":"UP"'
+        '''
+      }
+    }
+
+    stage('Build') {
+      steps {
+        dir('backend') {
+          sh './mvnw -B -ntp clean compile'
+        }
+      }
+    }
+
+    stage('Unit tests') {
+      steps {
+        dir('backend') {
+          sh './mvnw -B -ntp test'
+        }
+      }
+    }
+
+    stage('Integration tests & coverage check') {
+      steps {
+        dir('backend') {
+          withCredentials([
+            usernamePassword(
+              credentialsId: 'fraud-test-db',
+              usernameVariable: 'SPRING_DATASOURCE_USERNAME',
+              passwordVariable: 'SPRING_DATASOURCE_PASSWORD'
+            )
+          ]) {
+            withEnv(['SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/frauddb_test']) {
+              sh './mvnw -B -ntp verify -DskipUnitTests=true'
+            }
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    failure {
+      echo 'Pipeline failed. Inspect stage logs above for compilation, test, or coverage errors.'
+    }
+  }
+}
