@@ -546,7 +546,9 @@ title: Error model and global exception handling
 owner: YV
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented ErrorCode (exact 16 DESIGN s10.1 codes), ApiError (RFC 7807), ApiException, GlobalExceptionHandler (application/problem+json with requestId, no stack trace on 500), and PageResponse; ./mvnw -B -ntp test passed (15 tests, 0 failures).
+completed: 2026-12-04
 depends: T1-002
 requires: NFR-SEC-02
 est: 120
