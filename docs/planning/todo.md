@@ -1228,7 +1228,9 @@ title: Scoring engine, classifier and status mapper
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented ScreeningTransactionStatus, RiskScoringEngine (rawScore, min(100, rawScore), disabled rules skipped), RiskClassifier (configurable thresholds), TransactionStatusMapper, RiskScoringEngineTest, and RiskClassifierAndStatusMapperTest; ./mvnw -B -ntp clean verify green (80 ITs passed)
+completed: 2026-12-04
 depends: T3-003, T3-001
 requires: FR-RSK-01, FR-RSK-02, FR-STS-01, FR-STS-02
 est: 90
