@@ -139,8 +139,8 @@ It never recommends a task with incomplete dependencies or an unavailable owner,
 ## Deployment
 *Placeholder.* Public deployment is **optional** (Phase 9) and will be attempted only if a suitable free hosting option exists. Live URL: _not deployed_.
 
-## Future enhancements (documented only — not planned for this project)
-Email/SMS/push notifications · audited release of blocked transactions · calibration of weights and thresholds with labelled data · ML-assisted scoring alongside the rule engine · refresh tokens, MFA and password reset · administrator-managed admin accounts · profile editing.
+## Future enhancements (documented only — not implemented)
+Email notifications (in-app notifications are implemented; outbound email/SMTP delivery is a future enhancement only and is not implemented) · SMS/push notifications · audited release of blocked transactions · calibration of weights and thresholds with labelled data · ML-assisted scoring alongside the rule engine · refresh tokens, MFA and password reset · administrator-managed admin accounts · profile editing.
 
 ## Team
 | Member | Focus |

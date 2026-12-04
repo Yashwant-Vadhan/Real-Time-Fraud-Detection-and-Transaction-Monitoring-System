@@ -3413,8 +3413,9 @@ title: Document email notifications as a future enhancement
 owner: SK
 support: YV
 priority: P2
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: README.md and docs/report/03-fraud-engine-limitations-and-future-work.md explicitly document email notifications as a future enhancement only (not implemented)
+completed: 2026-12-04
 depends: T8-008
 requires: OPT-EML-01
 est: 30
