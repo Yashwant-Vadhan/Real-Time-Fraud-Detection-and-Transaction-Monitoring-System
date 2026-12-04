@@ -1122,7 +1122,9 @@ title: HIGH_VALUE rule
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented HighValueRule (DESIGN s6.2), FakeTransactionHistoryPort, and HighValueRuleTest (2/2 covering exact limit, +1 cent, customer history basis, and both bases); ./mvnw -B -ntp test green (74 tests)
+completed: 2026-12-04
 depends: T3-002, T3-003
 requires: FR-FD-01
 est: 90
