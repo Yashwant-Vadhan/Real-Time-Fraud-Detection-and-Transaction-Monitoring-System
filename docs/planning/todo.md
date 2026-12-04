@@ -2353,7 +2353,9 @@ title: Admin fraud cases pages
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudCasesPage (defaults to CONFIRMED_FRAUD & FALSE_POSITIVE with status and date filters, pagination) and FraudCaseDetailPage (final findings, alert & transaction summaries, investigation notes, full status history timeline, and links to alert, transaction, and customer) wired into App.tsx; npm run lint, prettier check on changed files, and tsc -b && vite build passed.
+completed: 2026-12-04
 depends: T5-005, T4-009
 requires: FR-ADM-06, FR-CAS-02
 est: 120

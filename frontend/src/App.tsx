@@ -9,6 +9,8 @@ import {
   AuditLogsPage,
   CustomerDetailPage,
   CustomersPage,
+  FraudCaseDetailPage,
+  FraudCasesPage,
   OverviewPage as AdminOverviewPage,
   RulesPage,
   TransactionsPage as AdminTransactionsPage,
@@ -23,7 +25,6 @@ import {
 } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 
 function RootRedirect() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -72,24 +73,8 @@ export function App() {
           <Route path="customers" element={<CustomersPage />} />
           <Route path="customers/:customerId" element={<CustomerDetailPage />} />
           <Route path="rules" element={<RulesPage />} />
-          <Route
-            path="cases"
-            element={
-              <PlaceholderPage
-                title="Fraud Cases"
-                description="Confirmed fraud and false-positive investigation cases."
-              />
-            }
-          />
-          <Route
-            path="cases/:caseId"
-            element={
-              <PlaceholderPage
-                title="Case Detail"
-                description="Persisted fraud case findings and status history."
-              />
-            }
-          />
+          <Route path="cases" element={<FraudCasesPage />} />
+          <Route path="cases/:caseId" element={<FraudCaseDetailPage />} />
           <Route path="audit-logs" element={<AuditLogsPage />} />
         </Route>
       </Route>
