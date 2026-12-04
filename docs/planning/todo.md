@@ -2792,7 +2792,9 @@ title: End-to-end workflow validation
 owner: VK
 support: YV, SK, YW
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/evidence/e2e-workflow-validation.md (all 8 scenarios, notifications, CONFIRMED_FRAUD/reopen/FALSE_POSITIVE, rule tuning, cases & audits passed)
+completed: 2026-12-04
 depends: T5-027, T6-009
 requires: NFR-TST-03
 est: 150
