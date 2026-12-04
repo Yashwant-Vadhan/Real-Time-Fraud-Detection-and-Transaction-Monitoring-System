@@ -2517,7 +2517,9 @@ title: Test and coverage reporting
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Standardized Surefire, Failsafe, and JaCoCo report paths and recorded measured test counts (281 tests, 0 failures) and coverage (94.26% overall, 92.90% fraud, 96.50% risk) in docs/evidence/test-and-coverage-summary.md
+completed: 2026-12-04
 depends: T6-001
 requires: DR-TST-01, DOC-04
 est: 60
