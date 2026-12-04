@@ -155,6 +155,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <skipTests>${skipUnitTests}</skipTests>
+                    <argLine>@{argLine} -Duser.timezone=UTC</argLine>
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
@@ -166,6 +167,7 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <configuration>
                     <skipITs>${skipITs}</skipITs>
+                    <argLine>@{argLine} -Duser.timezone=UTC</argLine>
                     <forkCount>1</forkCount>
                     <reuseForks>true</reuseForks>
                     <includes>
