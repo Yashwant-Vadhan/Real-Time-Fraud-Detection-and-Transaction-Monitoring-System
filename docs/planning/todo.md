@@ -3302,8 +3302,9 @@ title: Project report - fraud engine, limitations and future work
 owner: SK
 support: YV
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: docs/report/03-fraud-engine-limitations-and-future-work.md (fraud engine, uncalibrated weights/non-probability disclosure, synthetic data & security limitations, documented future work)
+completed: 2026-12-04
 depends: T6-020
 requires: DOC-03
 est: 150
