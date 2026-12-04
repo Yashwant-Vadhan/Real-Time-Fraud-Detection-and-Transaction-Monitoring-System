@@ -1687,7 +1687,9 @@ title: Admin alert list and detail endpoints
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudAlertSpecifications, AdminAlertQueryService, D6/D7 endpoints on AdminInvestigationController, AdminAlertQueryServiceTest (2/2) and AdminAlertControllerIT (1/1)
+completed: 2026-12-04
 depends: T4-001, T4-007, T4-008, T4-009, T3-013, T1-016
 requires: FR-ALR-02
 est: 150
