@@ -1142,7 +1142,9 @@ title: REPEATED_TXN rule
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented RepeatedTxnRule (DESIGN s6.3) and RepeatedTxnRuleTest (2/2 covering inclusive window boundary, 1ms outside, 0% and >0% tolerance); ./mvnw -B -ntp test green (76 tests)
+completed: 2026-12-04
 depends: T3-002, T3-003
 requires: FR-FD-02
 est: 90
