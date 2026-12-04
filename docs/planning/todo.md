@@ -1903,7 +1903,7 @@ title: API client, types and formatters
 owner: VK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-001, T1-013
 requires: FR-UI-01, NFR-SEC-02
 est: 120
