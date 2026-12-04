@@ -1790,7 +1790,9 @@ title: Investigation and case integration tests
 owner: VK
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created InvestigationIT.java and FraudCaseIT.java; verified via ./mvnw.cmd -B -ntp verify -Dtest=InvestigationServiceTest -Dit.test=InvestigationIT,FraudCaseIT (2 ITs, 0 failures)
+completed: 2026-12-04
 depends: T4-008, T4-009, T4-006
 requires: FR-INV-01, FR-INV-02, FR-INV-03, FR-INV-04, FR-INV-05, FR-CAS-01, FR-CAS-02, NFR-TST-01
 est: 180
