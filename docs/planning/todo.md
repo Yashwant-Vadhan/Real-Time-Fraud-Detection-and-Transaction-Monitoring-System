@@ -1202,7 +1202,9 @@ title: HIGH_FREQUENCY rule
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented HighFrequencyRule (DESIGN s6.6, all statuses counted within inclusive window, strict > maxTransactions) and HighFrequencyRuleTest; ./mvnw -B -ntp test green (80 tests)
+completed: 2026-12-04
 depends: T3-002, T3-003
 requires: FR-FD-05
 est: 60
