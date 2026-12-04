@@ -2763,8 +2763,7 @@ title: Record measured performance targets
 owner: VK
 support: YV
 priority: P1
-status: BLOCKED
-note: Requires editing PRD.md section 7 via an approved Change and Decision Log entry; queued in NEEDS FROM VISHAL.
+status: IN_PROGRESS
 depends: T6-011, T6-012, T6-014
 requires: NFR-PERF-01
 est: 75
