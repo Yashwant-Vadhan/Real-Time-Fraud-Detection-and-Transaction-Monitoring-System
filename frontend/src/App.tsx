@@ -4,6 +4,7 @@ import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import { LoginPage, RegisterPage } from './pages/auth';
+import { ProfilePage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -73,15 +74,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="profile"
-            element={
-              <PlaceholderPage
-                title="My Profile"
-                description="Read-only customer profile details."
-              />
-            }
-          />
+          <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>
 

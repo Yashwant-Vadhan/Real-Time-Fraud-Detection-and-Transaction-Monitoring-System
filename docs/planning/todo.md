@@ -2123,7 +2123,9 @@ title: My profile page
 owner: YW
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented read-only customer ProfilePage (C1: name, email, registeredLocation, memberSince) with loading/empty/error states and wired /customer/profile in App.tsx; npm run format, npm run lint, and npm run build green
+completed: 2026-12-04
 depends: T5-005, T1-016
 requires: FR-CDB-05
 est: 40
