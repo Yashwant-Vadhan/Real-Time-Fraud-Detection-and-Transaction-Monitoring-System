@@ -2,6 +2,7 @@ package com.frauddetection.common.exception;
 
 import com.frauddetection.common.web.RequestIdFilter;
 import jakarta.persistence.LockTimeoutException;
+import jakarta.persistence.PessimisticLockException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
@@ -115,7 +116,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             PessimisticLockingFailureException.class,
             CannotAcquireLockException.class,
-            LockTimeoutException.class
+            LockTimeoutException.class,
+            PessimisticLockException.class
     })
     public ResponseEntity<ApiError> handleLockTimeout(Exception ex, HttpServletRequest request) {
         return problem(

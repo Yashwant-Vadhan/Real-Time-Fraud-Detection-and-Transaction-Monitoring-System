@@ -852,7 +852,9 @@ title: Transaction processing pipeline skeleton with customer lock
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented CustomerService.lockForUpdate (PESSIMISTIC_WRITE + SET LOCAL lock_timeout 10s), RiskAssessmentService, ProcessTransactionCommand, TransactionDetailResponse, and TransactionProcessingService.process; unit tests and TransactionProcessingIT (atomicity, rollback, and real 10s lock timeout -> 503 PROCESSING_BUSY) passed.
+completed: 2026-12-04
 depends: T2-001, T2-002, T2-003, T1-016
 requires: FR-TXN-02, NFR-REL-01, FR-STS-01
 est: 180
