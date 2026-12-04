@@ -1479,7 +1479,9 @@ title: Configuration-change behaviour tests
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Created ConfigChangeIT.java and verified via ./mvnw.cmd -B -ntp test-compile failsafe:integration-test failsafe:verify -Dit.test=ConfigChangeIT (1 test, 0 failures)
+completed: 2026-12-04
 depends: T3-015, T3-012
 requires: FR-CFG-01, FR-RSK-03, FR-FD-06
 est: 90
