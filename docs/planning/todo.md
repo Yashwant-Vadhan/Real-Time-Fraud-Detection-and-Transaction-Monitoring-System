@@ -1880,7 +1880,7 @@ title: UI primitive components
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T5-002
 requires: NFR-USA-01, FR-UI-01
 est: 240
