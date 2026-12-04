@@ -94,8 +94,10 @@ pipeline {
       }
       steps {
         dir('backend') {
-          withSonarQubeEnv('SonarQube') {
-            sh './mvnw -B -ntp sonar:sonar -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.token="${SONAR_AUTH_TOKEN}"'
+          withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+            withSonarQubeEnv('SonarQube') {
+              sh './mvnw -B -ntp sonar:sonar -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.token="${SONAR_TOKEN}"'
+            }
           }
         }
       }
