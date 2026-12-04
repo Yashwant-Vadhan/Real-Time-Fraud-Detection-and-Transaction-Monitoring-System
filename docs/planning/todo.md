@@ -975,7 +975,9 @@ title: Automatic simulation service and endpoints
 owner: YV
 support: SK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented AutoSimulationService (bounded ThreadPoolTaskScheduler, IDLE/RUNNING/COMPLETED/STOPPED, all 3 409 conflicts, error handling, @PreDestroy shutdown, SIMULATION_STARTED/STOPPED audit) and POST /auto/start (202), POST /auto/stop, GET /auto/status; 60 unit tests and AutoSimulationControllerIT passed.
+completed: 2026-12-04
 depends: T2-005, T2-009
 requires: FR-SIM-01, NFR-REL-02
 est: 210

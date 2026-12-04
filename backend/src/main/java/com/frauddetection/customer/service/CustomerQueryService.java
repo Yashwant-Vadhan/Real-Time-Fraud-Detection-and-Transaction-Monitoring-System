@@ -85,4 +85,19 @@ public class CustomerQueryService {
                 .limit(effectiveLimit)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
+
+    /**
+     * Read-only projection of a customer profile for cross-module callers.
+     */
+    public record CustomerSummaryView(UUID customerId, UUID userId, String registeredLocation) {
+    }
+
+    /**
+     * Returns a customer summary by customer profile id, if present.
+     */
+    @Transactional(readOnly = true)
+    public Optional<CustomerSummaryView> findSummaryByCustomerId(UUID customerId) {
+        return customerProfileRepository.findById(customerId)
+                .map(p -> new CustomerSummaryView(p.getId(), p.getUserId(), p.getRegisteredLocation()));
+    }
 }
