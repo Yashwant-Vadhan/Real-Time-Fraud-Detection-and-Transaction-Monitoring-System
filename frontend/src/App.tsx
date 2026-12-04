@@ -5,7 +5,13 @@ import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import { AuditLogsPage, RulesPage, TransactionsPage as AdminTransactionsPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
-import { AlertsPage, ProfilePage, SimulatorPage, TransactionsPage } from './pages/customer';
+import {
+  AlertsPage,
+  OverviewPage,
+  ProfilePage,
+  SimulatorPage,
+  TransactionsPage,
+} from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -39,15 +45,7 @@ export function App() {
       {/* Customer routes (ROLE_CUSTOMER) */}
       <Route element={<RequireRole role="CUSTOMER" />}>
         <Route path="/customer" element={<CustomerLayout />}>
-          <Route
-            index
-            element={
-              <PlaceholderPage
-                title="Personal Overview"
-                description="Customer statistics and recent transactions."
-              />
-            }
-          />
+          <Route index element={<OverviewPage />} />
           <Route path="transactions" element={<TransactionsPage />} />
           <Route path="alerts" element={<AlertsPage />} />
           <Route path="simulator" element={<SimulatorPage />} />

@@ -2069,7 +2069,9 @@ title: Customer personal overview page
 owner: VK
 support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented OverviewPage.tsx with 4 StatCards, RiskDistributionChart, SpendTrendChart, recent 5 transactions table, unread/open-alert badges, and loading/empty/error states; verified format:check, lint, and build
+completed: 2026-12-04
 depends: T5-005, T5-008, T4-014
 requires: FR-CDB-01
 est: 120
