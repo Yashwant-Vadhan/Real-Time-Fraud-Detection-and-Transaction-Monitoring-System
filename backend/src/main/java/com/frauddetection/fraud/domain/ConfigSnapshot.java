@@ -1,15 +1,32 @@
 package com.frauddetection.fraud.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
 
 public record ConfigSnapshot(
         Map<RuleCode, RuleConfigEntry> rules,
-        int suspiciousMin,
-        int highRiskMin
+        Thresholds thresholds
 ) {
     public ConfigSnapshot {
-        rules = rules == null ? Map.of() : Map.copyOf(rules);
+        rules = rules == null ? Map.of() : Map.copyOf(new EnumMap<>(rules));
+        Objects.requireNonNull(thresholds, "thresholds must not be null");
+    }
+
+    public ConfigSnapshot(Map<RuleCode, RuleConfigEntry> rules, int suspiciousMin, int highRiskMin) {
+        this(rules, new Thresholds(suspiciousMin, highRiskMin));
+    }
+
+    @JsonIgnore
+    public int suspiciousMin() {
+        return thresholds.suspiciousMin();
+    }
+
+    @JsonIgnore
+    public int highRiskMin() {
+        return thresholds.highRiskMin();
     }
 
     public RuleConfigEntry rule(RuleCode code) {
@@ -21,7 +38,7 @@ public record ConfigSnapshot(
     }
 
     public record RuleConfigEntry(
-            RuleCode ruleCode,
+            @JsonIgnore RuleCode ruleCode,
             boolean enabled,
             int weight,
             Map<String, Object> params
@@ -30,5 +47,11 @@ public record ConfigSnapshot(
             Objects.requireNonNull(ruleCode, "ruleCode must not be null");
             params = params == null ? Map.of() : Map.copyOf(params);
         }
+    }
+
+    public record Thresholds(
+            int suspiciousMin,
+            int highRiskMin
+    ) {
     }
 }

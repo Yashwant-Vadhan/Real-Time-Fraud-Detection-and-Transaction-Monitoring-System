@@ -1100,7 +1100,9 @@ title: Rule configuration entities and immutable snapshot reader
 owner: SK
 support: YV
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented FraudRuleConfiguration (@Version), RiskClassificationConfig (@Version), RuleParams typed records, repositories, FraudRuleConfigReader returning immutable ConfigSnapshot, and FraudRuleConfigReaderIT (verifying PRD Appendix A seed and DESIGN s5.2 JSON shape); ./mvnw -B -ntp clean verify green (80 ITs passed)
+completed: 2026-12-04
 depends: T3-001, T1-005
 requires: FR-CFG-01, FR-RSK-03
 est: 120
