@@ -115,8 +115,9 @@ title: Verify tool versions and availability, pin versions
 owner: YV
 support: YW
 priority: P0
-status: NOT_STARTED
-note: reassigned YW->YV: YV taking over Phase 0 version pinning to unblock T0-002
+status: COMPLETED
+evidence: Pinned all TECH_RULES s2/s13.1 versions: pulled postgres:17 (17.12) and jenkins/jenkins:lts-jdk21 (2.580.3, Temurin 21.0.13.1+2-LTS); verified manifests for sonarqube:26.11.0.134175-community and releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:7c5db680e7361a9f1f7e0fe7ced10cb1928900b9c8c1a70e114a4cb244ce7dee; resolved Spring Boot 4.1.3 BOM (JUnit 6.0.3), JaCoCo 0.8.16, Maven 3.9.16, JMeter 5.6.3, and npm packages; confirmed CD-008.
+completed: 2026-12-04
 depends: -
 requires: DR-MVN-01, DR-ART-01, DR-SNR-01, DR-JEN-01, DR-INF-01
 est: 120
@@ -3297,9 +3298,9 @@ Proposed corrections found while reviewing PRD.md and DESIGN.md against the fina
 | CD-005 | DESIGN 2.4 | Admin transaction search by customer name/email, alert lists with customer names and customer lists with counts would need cross-module joins. | Batch service methods per TECH_RULES 3.2 rule 8; no joins outside analytics. | PROPOSED |
 | CD-006 | DESIGN 10.1 | Login of a disabled account is unspecified. | Return the generic 401 INVALID_CREDENTIALS (TECH_RULES 8.3). | PROPOSED |
 | CD-007 | PRD section 6 | Worked examples (for example "high value alone = 30") are weight arithmetic; end to end HIGH_VALUE alone needs a high-spend history, a new customer also triggers UNUSUAL_SPENDING (50). | Test the examples at scoring-unit level; DESIGN 7.5 scenario table already shows the end to end outcomes. | PROPOSED |
-| CD-008 | DESIGN D-13, D-14 | SonarQube Community Build may not support branch analysis or branch quality gates. | Sonar and Quality Gate stages run on main only unless T0-003 shows otherwise; publishing is main-only anyway. | PROPOSED |
+| CD-008 | DESIGN D-13, D-14 | SonarQube Community Build may not support branch analysis or branch quality gates. | Confirmed at T0-003: SonarQube Community Build natively supports single-branch (`main`) analysis only. Sonar and Quality Gate stages run on `main` only; publishing is `main`-only anyway. | PROPOSED |
 | CD-009 | DESIGN D-05 | A fresh alert nobody has looked at is labelled "Under Investigation". | Keep the data model; label the UI "Open (under investigation)" for unreviewed alerts. | PROPOSED |
 | CD-010 | PRD section 7 | p95 500 ms at 25 users is a hypothesis. | Replace with measured values in T6-013; until then quote no figure. | PROPOSED |
 | CD-011 | DESIGN D-12 | The shared PostgreSQL does not cover Artifactory's database. | Artifactory OSS uses its default embedded database unless T0-003 decides otherwise. | PROPOSED |
 | CD-012 | Phase gates | Strict phase gates would idle DevOps and frontend members. | Allow the parallel tracks stated in section 1 (frontend foundation after T1-020; pipeline build-out after T1-020; Phase 6 backend quality after T4-020). | PROPOSED |
-| CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Decide in T0-003: pin Jupiter 5.x if compatible, otherwise document the newer generation (same API). | PROPOSED |
+| CD-013 | DESIGN D-01 | Spring Boot 4.x BOM ships a newer JUnit generation than the brief's "JUnit 5". | Verified at T0-003: Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API). Accept JUnit `6.0.3` from the Boot BOM without overriding BOM versions. | PROPOSED |

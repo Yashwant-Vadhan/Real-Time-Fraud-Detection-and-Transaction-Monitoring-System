@@ -28,26 +28,26 @@ Versions below are the **planning baseline**. Task `T0-003` verifies availabilit
 
 | Layer | Technology | Baseline | Pinned (set at T0-003) | Notes |
 |---|---|---|---|---|
-| Language/runtime | Java (Temurin) | **21 LTS** | — | Records, switch expressions and pattern matching allowed |
-| Backend framework | Spring Boot | **4.1.x** (D-01) | — | Spring Framework, Spring Security, Hibernate, Jackson, Flyway, Hikari versions come from the Boot BOM; never override without a logged reason |
-| Persistence | Spring Data JPA / Hibernate | BOM | — | PostgreSQL dialect |
-| Security | Spring Security + OAuth2 Resource Server (Nimbus JOSE) | BOM | — | JWT HS256 (D-03) |
-| Database | PostgreSQL | **17** | — | Dev, test and prod; no H2 or other in-memory DB |
-| Migrations | Flyway (+ `flyway-database-postgresql`) | BOM | — | SQL files only |
-| Build | Maven via **Maven Wrapper** | 3.9.x | — | `./mvnw` always; never a system Maven |
-| Unit tests | JUnit Jupiter ("JUnit 5") + AssertJ | 5.x | — | If the Boot BOM ships a newer Jupiter generation, T0-003 decides: pin 5.x if compatible, else accept the newer one with a documented note (D-01) |
-| Mocking | Mockito | BOM | — | |
-| Coverage | JaCoCo | ≥ 0.8.12 | — | |
-| Static analysis | SonarQube (Community Build) + SonarScanner for Maven | latest LTA/stable | — | Image tag pinned at T0-003 |
-| Artifact repo | JFrog Artifactory **OSS** | verify (D-22) | — | Fallback rules in D-22 |
-| CI | Jenkins LTS (JDK 21 image) | latest LTS | — | Declarative pipeline |
-| Containers | Docker Desktop + WSL2, Docker Compose v2 | current | — | Local only |
-| Frontend runtime | Node.js | current Active LTS | — | |
-| Frontend | React 19, TypeScript (strict), Vite | current | — | D-02 |
-| Frontend libs | React Router, TanStack Query, Axios, Tailwind CSS, Recharts, lucide-react | current | — | No other UI library without approval |
-| Frontend tests (P2) | Vitest + React Testing Library | current | — | |
-| API testing (P1) | Postman | current | — | Collection stored in repo |
-| Performance (P1) | Apache JMeter | 5.6.x | — | Plans stored in repo |
+| Language/runtime | Java (Temurin) | **21 LTS** | `21.0.13.1+2-LTS` | Records, switch expressions and pattern matching allowed (host JDK 21 install tracked for `T0-009` / Phase 1) |
+| Backend framework | Spring Boot | **4.1.x** (D-01) | `4.1.3` | Spring Framework, Spring Security (`7.1.3`), Hibernate (`7.4.15.Final`), Jackson, Flyway (`12.4.0`), Hikari versions come from the Boot BOM; never override without a logged reason |
+| Persistence | Spring Data JPA / Hibernate | BOM | `7.4.15.Final` (BOM) | PostgreSQL dialect; `postgresql` JDBC `42.7.14` (BOM) |
+| Security | Spring Security + OAuth2 Resource Server (Nimbus JOSE) | BOM | `7.1.3` (BOM) | JWT HS256 (D-03) |
+| Database | PostgreSQL | **17** | `17.12` (`postgres:17.12`) | Dev, test and prod; no H2 or other in-memory DB |
+| Migrations | Flyway (+ `flyway-database-postgresql`) | BOM | `12.4.0` (BOM) | SQL files only |
+| Build | Maven via **Maven Wrapper** | 3.9.x | `3.9.16` | `./mvnw` always; never a system Maven |
+| Unit tests | JUnit Jupiter ("JUnit 5") + AssertJ | 5.x | `6.0.3` (BOM, D-01) | Spring Boot `4.1.3` BOM ships JUnit Jupiter `6.0.3` (same Jupiter API); accepted per D-01 / CD-013 without overriding the BOM |
+| Mocking | Mockito | BOM | `5.23.0` (BOM) | |
+| Coverage | JaCoCo | ≥ 0.8.12 | `0.8.16` | |
+| Static analysis | SonarQube (Community Build) + SonarScanner for Maven | latest LTA/stable | `sonarqube:26.11.0.134175-community` / `sonar-maven-plugin:5.9.0.7382` | Single-branch (`main`) analysis only in Community Build (CD-008 confirmed) |
+| Artifact repo | JFrog Artifactory **OSS** | verify (D-22) | `releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:7c5db680e7361a9f1f7e0fe7ced10cb1928900b9c8c1a70e114a4cb244ce7dee` | Registry manifest verified anonymously (`v2/tags/list` requires auth, manifest inspect/pull works); no D-22 fallback needed |
+| CI | Jenkins LTS (JDK 21 image) | latest LTS | `jenkins/jenkins:2.580.3-lts-jdk21` | Declarative pipeline |
+| Containers | Docker Desktop + WSL2, Docker Compose v2 | current | Docker Engine `29.10.1` (CLI `29.9.2`) | Local only |
+| Frontend runtime | Node.js | current Active LTS | `24.12.0` (`npm 11.6.2`) | |
+| Frontend | React 19, TypeScript (strict), Vite | current | `react 19.3.1`, `typescript 7.0.2`, `vite 8.4.1` | D-02 |
+| Frontend libs | React Router, TanStack Query, Axios, Tailwind CSS, Recharts, lucide-react | current | `react-router-dom 7.18.7`, `@tanstack/react-query 5.108.4`, `axios 1.22.0`, `tailwindcss 4.3.5`, `recharts 3.11.3`, `lucide-react 1.87.0` | No other UI library without approval |
+| Frontend tests (P2) | Vitest + React Testing Library | current | `vitest 5.1.2`, `@testing-library/react 16.3.3` | |
+| API testing (P1) | Postman | current | verified at `T0-012` | Collection stored in repo |
+| Performance (P1) | Apache JMeter | 5.6.x | `5.6.3` | Plans stored in repo |
 
 **Backend dependencies allowed (Maven):** `spring-boot-starter-web`, `-validation`, `-data-jpa`, `-security`, `-oauth2-resource-server`, `-actuator`, `-test`, `spring-security-test`, `postgresql`, `flyway-core`, `flyway-database-postgresql`. **Not allowed without a decision:** Lombok, MapStruct, ArchUnit, Testcontainers, H2, springdoc/Swagger, Kafka/RabbitMQ, Redis, any ML library, any email library.
 
@@ -268,10 +268,10 @@ Surefire/Failsafe XML, JaCoCo HTML/XML, Sonar dashboard screenshot, Jenkins stag
 ### 13.1 Compose services (local only; `infra/docker-compose.yml`, profiles for staged startup)
 | Service | Profile | Image (pin at T0-003) | Host port (bound to `127.0.0.1`) | Persistent volume | Health check |
 |---|---|---|---|---|---|
-| `postgres` | `db` | `postgres:17` | 5432 | `pgdata` | `pg_isready` |
-| `sonarqube` | `sonar` | SonarQube Community pinned tag | 9000 | `sonar_data`, `sonar_extensions`, `sonar_logs` | `/api/system/status` = UP |
-| `artifactory` | `artifactory` | Artifactory OSS pinned tag (D-22) | 8082 (UI/router) | `artifactory_data` | router health endpoint |
-| `jenkins` | `jenkins` | Custom image on `jenkins/jenkins:lts-jdk21` + pinned plugins (`infra/jenkins/`) | 8090 → container 8080 | `jenkins_home` | `/login` returns 200 |
+| `postgres` | `db` | `postgres:17.12` | 5432 | `pgdata` | `pg_isready` |
+| `sonarqube` | `sonar` | `sonarqube:26.11.0.134175-community` | 9000 | `sonar_data`, `sonar_extensions`, `sonar_logs` | `/api/system/status` = UP |
+| `artifactory` | `artifactory` | `releases-docker.jfrog.io/jfrog/artifactory-oss@sha256:7c5db680e7361a9f1f7e0fe7ced10cb1928900b9c8c1a70e114a4cb244ce7dee` (D-22) | 8082 (UI/router) | `artifactory_data` | router health endpoint |
+| `jenkins` | `jenkins` | Custom image on `jenkins/jenkins:2.580.3-lts-jdk21` + pinned plugins (`infra/jenkins/`) | 8090 → container 8080 | `jenkins_home` | `/login` returns 200 |
 
 Backend `8080` and Vite dev server `5173` run on the developer machine, not in Compose. All services share the Compose network `frauddetection-net`; Jenkins reaches PostgreSQL, SonarQube and Artifactory by service name. **The Docker socket is never mounted into any container.** Jenkins runs Maven inside its own container with JDK 21.
 
