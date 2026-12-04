@@ -2102,7 +2102,9 @@ title: My alerts page
 owner: SK
 support: VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Implemented AlertsPage.tsx with status filter, alert cards, C7 detail drawer (no notes/findings), loading/empty/error states; verified format:check, lint, and build
+completed: 2026-12-04
 depends: T5-005, T4-004
 requires: FR-CDB-03
 est: 100

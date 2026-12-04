@@ -5,7 +5,7 @@ import { useAuth } from './hooks/useAuth';
 import { AdminLayout, AuthLayout, CustomerLayout } from './layouts';
 import { AuditLogsPage, RulesPage, TransactionsPage as AdminTransactionsPage } from './pages/admin';
 import { LoginPage, RegisterPage } from './pages/auth';
-import { ProfilePage, SimulatorPage, TransactionsPage } from './pages/customer';
+import { AlertsPage, ProfilePage, SimulatorPage, TransactionsPage } from './pages/customer';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -49,15 +49,7 @@ export function App() {
             }
           />
           <Route path="transactions" element={<TransactionsPage />} />
-          <Route
-            path="alerts"
-            element={
-              <PlaceholderPage
-                title="My Alerts"
-                description="Alerts raised on your simulated transactions."
-              />
-            }
-          />
+          <Route path="alerts" element={<AlertsPage />} />
           <Route path="simulator" element={<SimulatorPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
