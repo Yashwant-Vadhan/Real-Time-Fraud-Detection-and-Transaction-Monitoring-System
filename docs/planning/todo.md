@@ -3081,10 +3081,12 @@ deliverables:
 ```task
 id: T7-011
 title: DevOps exposure and secret hardening check
-owner: YW
-support: SK
+owner: YV
+support: SK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Verified loopback-only DevOps ports (127.0.0.1:8082, 8090, 9000), zero docker.sock mounts on all 4 containers, Jenkins anonymous access disabled, zero secrets in build #53 consoleText (456309 chars) or 657 archived artifacts, and zero secrets in git; recorded in docs/evidence/devops-hardening-checklist.md.
+completed: 2026-12-05
 depends: T7-005
 requires: NFR-SEC-01, DR-INF-01, DR-JEN-02
 est: 60
