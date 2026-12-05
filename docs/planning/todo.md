@@ -2863,8 +2863,9 @@ title: Expanded frontend component tests
 owner: YV
 support: VK
 priority: P2
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Added expanded frontend component tests for data tables (CustomersPage.test.tsx, TransactionsPage.test.tsx), simulator panels (SimulatorPanels.test.tsx), and investigation form (AlertDetailPage.test.tsx) using mocked APIs; verified npm run lint, npm test (9 files, 27/27 passed), and npm run build (tsc -b && vite build).
+completed: 2026-12-05
 depends: T6-018
 requires: OPT-TST-01, NFR-TST-04
 est: 180
