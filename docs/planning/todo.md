@@ -3024,10 +3024,12 @@ deliverables:
 ```task
 id: T7-008
 title: Demonstrate that a failed Quality Gate blocks publishing
-owner: YW
-support: SK
+owner: YV
+support: SK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Assigned temporary Strict Demo Gate (coverage < 100) to fraud-detection-system without editing Fraud Detection Gate, ran Jenkins build #50 which aborted at Stage 8 (waitForQualityGate ERROR) and skipped Package/Publish to Artifactory (Artifactory unchanged at 11 items), restored Fraud Detection Gate (7 conditions verified) and deleted demo gate; recorded in docs/evidence/failed-quality-gate-blocks-publishing.md.
+completed: 2026-12-05
 depends: T7-005
 requires: DR-JEN-02, DR-SNR-02
 est: 75
