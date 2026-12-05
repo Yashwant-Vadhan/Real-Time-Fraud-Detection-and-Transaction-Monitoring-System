@@ -3156,7 +3156,9 @@ title: Frontend CI stage
 owner: YW
 support: VK
 priority: P2
-status: NOT_STARTED
+status: COMPLETED
+evidence: Installed pinned Node.js v24.13.1 LTS (npm 11.8.0) in infra/jenkins/Dockerfile and added Stage 11 'Frontend CI (optional)' to Jenkinsfile after Stage 10 wrapped in catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') so frontend checks (npm ci, lint, build, test) report status without ever blocking Stages 1-10 or backend JAR publishing (D-21). Verified live on local Jenkins fraud-detection-pipeline Build #14 (SUCCESS, 235.0s): 146 unit + 144 ITs green, all 3 JaCoCo checks met, SonarQube Quality Gate OK (task 9c0b22c3-4fd3-402e-8ed0-93e753cf4a44, coverage 89.6%), published fraud-detection-backend-1.0.0-20261205.151640-1.jar to fraud-detection-maven-local, and Stage 11 ran npm ci + lint + Vite build (1.84s) + Vitest (9 files, 27/27 passed).
+completed: 2026-12-05
 depends: T7-005, T6-018
 requires: NFR-TST-04
 est: 90
