@@ -246,6 +246,12 @@ class AuthorizationMatrixIT extends AbstractIntegrationTest {
                 new MatrixRow(HttpMethod.GET, "/api/v1/admin/customers/{customerId}/transactions",
                         () -> "/api/v1/admin/customers/" + customerA.customerId() + "/transactions",
                         null, 401, 403, 403, 200),
+                new MatrixRow(HttpMethod.PATCH, "/api/v1/admin/customers/{customerId}/status",
+                        () -> "/api/v1/admin/customers/" + customerB.customerId() + "/status",
+                        () -> """
+                                { "enabled": true }
+                                """,
+                        401, 403, 403, 200),
                 new MatrixRow(HttpMethod.GET, "/api/v1/admin/rules",
                         () -> "/api/v1/admin/rules", null, 401, 403, 403, 200),
                 new MatrixRow(HttpMethod.PUT, "/api/v1/admin/rules/{ruleCode}",
