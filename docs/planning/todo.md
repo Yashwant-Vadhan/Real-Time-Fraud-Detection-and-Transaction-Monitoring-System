@@ -3136,10 +3136,12 @@ deliverables:
 ```task
 id: T7-013
 title: Persistence and restart validation of DevOps services
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: Validated full Compose down/up and Jenkins restart persistence: all 4 Postgres DBs, Jenkins job/credentials/history, SonarQube project/gate/webhook, and Artifactory 17 snapshot items survived, and post-restart Jenkins build #64 finished SUCCESS (221.1s); recorded in docs/evidence/devops-persistence-validation.md.
+completed: 2026-12-05
 depends: T7-010
 requires: DR-INF-01
 est: 60
