@@ -3103,7 +3103,7 @@ title: End-to-end DevOps lifecycle walkthrough for every member
 owner: YW
 support: YV, SK, VK
 priority: P0
-status: NOT_STARTED
+status: IN_PROGRESS
 depends: T7-005, T0-009
 requires: DR-GIT-01, DR-JEN-01, DOC-04
 est: 90
