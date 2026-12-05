@@ -40,6 +40,7 @@ pipeline {
         sh '''
           bash -c 'echo > /dev/tcp/postgres/5432'
           curl -fsS http://sonarqube:9000/api/system/status | grep -q '"status":"UP"'
+          curl -fsS http://artifactory:8082/artifactory/api/system/ping | grep -q 'OK'
         '''
       }
     }
@@ -114,6 +115,36 @@ pipeline {
         }
       }
     }
+
+    stage('Package') {
+      steps {
+        dir('backend') {
+          sh '''
+            ./mvnw -B -ntp -DskipTests -DskipITs -DskipUnitTests=true -Djacoco.skip=true package
+            sha256sum target/fraud-detection-backend-1.0.0-SNAPSHOT.jar > target/fraud-detection-backend-1.0.0-SNAPSHOT.jar.sha256
+          '''
+        }
+      }
+    }
+
+    stage('Publish to Artifactory') {
+      when {
+        expression { return env.BRANCH_NAME == null || env.BRANCH_NAME == 'main' }
+      }
+      steps {
+        dir('backend') {
+          withCredentials([
+            usernamePassword(
+              credentialsId: 'artifactory-credentials',
+              usernameVariable: 'ARTIFACTORY_USER',
+              passwordVariable: 'ARTIFACTORY_PASSWORD'
+            )
+          ]) {
+            sh './mvnw -B -ntp -s ../infra/jenkins/maven-settings.xml -DskipTests -DskipITs -DskipUnitTests=true -Djacoco.skip=true -Dartifactory.url=http://artifactory:8082/artifactory deploy'
+          }
+        }
+      }
+    }
   }
 
   post {
@@ -125,7 +156,7 @@ pipeline {
         sourcePattern: 'backend/src/main/java',
         exclusionPattern: '**/FraudDetectionApplication.class,**/dto/**,**/package-info.class'
       )
-      archiveArtifacts artifacts: 'backend/target/site/jacoco/**,backend/target/surefire-reports/*.xml,backend/target/failsafe-reports/*.xml', allowEmptyArchive: true
+      archiveArtifacts artifacts: 'backend/target/*.jar,backend/target/*.sha256,backend/target/site/jacoco/**,backend/target/surefire-reports/*.xml,backend/target/failsafe-reports/*.xml', allowEmptyArchive: true
     }
     failure {
       echo 'Pipeline failed. Inspect stage logs above for compilation, test, or coverage errors.'
