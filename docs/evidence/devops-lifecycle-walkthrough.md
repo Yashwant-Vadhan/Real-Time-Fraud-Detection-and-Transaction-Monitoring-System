@@ -16,7 +16,7 @@ This document tracks each team member's end-to-end walkthrough across Git branch
 ## 2. Sushil Kumar (`SK`) — Completed
 
 - **Commits / Branch on `main`:** `d027854` (`T8-008`), `c2c2b18` (`T8-009`), `17494cb` (`AuthorizationMatrixIT` fix), `17e051c` (Jenkins Sonar credentials persistence), branch `docs/T7-012-sk-walkthrough`
-- **Pull Request:** Pending merge on `docs/T7-012-sk-walkthrough` -> `main`
+- **Pull Request:** [#2](https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System/pull/2) (`docs/T7-012-sk-walkthrough` -> `main`)
 - **Jenkins Build:** `fraud-detection-pipeline` `#9` (`SUCCESS`, all 10 stages green, `217s`, JaCoCo `94.35%` line coverage)
 - **SonarQube Result:** Project `fraud-detection-system` at `http://localhost:9000/dashboard?id=fraud-detection-system` with `Fraud Detection Gate` (`OK`, `89.4%` coverage, `0` open issues, `0` bugs/vulnerabilities)
 - **Artifactory Artifact:** `fraud-detection-maven-local/com/frauddetection/fraud-detection-backend/1.0.0-SNAPSHOT/fraud-detection-backend-1.0.0-20261205.102028-1.jar`
