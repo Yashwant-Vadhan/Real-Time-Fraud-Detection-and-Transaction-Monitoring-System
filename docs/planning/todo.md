@@ -3139,7 +3139,9 @@ title: Persistence and restart validation of DevOps services
 owner: YW
 support: VK
 priority: P1
-status: NOT_STARTED
+status: COMPLETED
+evidence: Executed full docker compose down + up -d --wait across all 4 profiles (db, sonar, artifactory, jenkins) preserving named volumes. Confirmed all 4 containers recreated with new IDs and reached healthy; verified Jenkins job fraud-detection-pipeline (lastSuccess #14) + all 3 credentials (sonar-token, artifactory-credentials, fraud-test-db), SonarQube project fraud-detection-system + Fraud Detection Gate (OK, 89.6% coverage) + jenkins webhook, and Artifactory fraud-detection-maven-local + deployer access + prior JAR fraud-detection-backend-1.0.0-20261205.151640-1.jar all survived. Re-ran fraud-detection-pipeline Build #16 post-restart (SUCCESS, 213.7s, all 11 stages green, SonarQube QG OK, published fraud-detection-backend-1.0.0-20261205.153237-2.jar). Recorded in docs/evidence/devops-persistence-and-restart.md.
+completed: 2026-12-05
 depends: T7-010
 requires: DR-INF-01
 est: 60
