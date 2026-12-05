@@ -22,9 +22,11 @@ if (sonarConfig != null) {
             'http://sonarqube:9000',
             'sonar-token',
             null,
+            null,
             '',
-            new TriggersConfig(),
-            ''
+            '',
+            '',
+            new TriggersConfig()
     )
     def credField = SonarInstallation.class.getDeclaredField('credentialsId')
     credField.setAccessible(true)

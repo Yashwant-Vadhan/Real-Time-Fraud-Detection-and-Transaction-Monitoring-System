@@ -3056,10 +3056,12 @@ deliverables:
 ```task
 id: T7-010
 title: Pipeline reliability
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Achieved 3 consecutive green 10-stage main builds in Jenkins (#32 228.9s, #34 210.2s, #36 209.1s) with timeouts, disableConcurrentBuilds, log rotation, workspace hygiene, zero retry wrappers, and flaky-test policy documented in docs/evidence/jenkins-pipeline-reliability.md; fixed SonarInstallation credentialsId in 02-configure-tools-and-sonar.groovy.
+completed: 2026-12-05
 depends: T7-005, T7-006
 requires: DR-JEN-01, DR-JEN-02
 est: 90
