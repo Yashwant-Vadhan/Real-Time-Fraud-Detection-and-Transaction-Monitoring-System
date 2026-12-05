@@ -3004,10 +3004,12 @@ deliverables:
 ```task
 id: T7-007
 title: Demonstrate that a failing test blocks publishing
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Demonstrated failing test blocks publishing on temporary branch demo/t7-007-failing-test via Jenkins job fraud-detection-pipeline-t7-007-demo #1 (failed at Stage 4 Unit tests on FailingPipelineGateDemoTest, Stages 5-10 skipped, Artifactory 1.0.0-SNAPSHOT unchanged); deleted demo branch and temp job, recorded evidence in docs/evidence/failing-test-blocks-publishing.md.
+completed: 2026-12-05
 depends: T7-005
 requires: DR-JEN-02, DR-TST-01
 est: 75
