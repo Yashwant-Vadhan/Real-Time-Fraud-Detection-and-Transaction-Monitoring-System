@@ -2968,7 +2968,9 @@ title: Pipeline stages 9 and 10 - package and publish
 owner: YW
 support: SK
 priority: P0
-status: IN_PROGRESS
+status: COMPLETED
+evidence: Jenkinsfile stages 9-10 + infra/jenkins/maven-settings.xml; Jenkins Build #9 Finished: SUCCESS (217s, 94.35% JaCoCo, Quality Gate OK, JAR + SHA-256 archived, deployed to fraud-detection-maven-local as deployer)
+completed: 2026-12-05
 depends: T7-004, T0-006
 requires: DR-ART-01, DR-JEN-02
 est: 150
