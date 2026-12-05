@@ -3155,10 +3155,12 @@ deliverables:
 ```task
 id: T7-014
 title: Frontend CI stage
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P2
-status: NOT_STARTED
+status: COMPLETED
+evidence: Added Node.js 22.14.0 to infra/jenkins/Dockerfile and optional Frontend CI stage (npm ci, lint, test, build wrapped in catchError so stages 1-10 are never blocked) to Jenkinsfile; verified Jenkins build #78 finished SUCCESS (all 10 backend stages + 9 frontend test files / 27 tests + vite build).
+completed: 2026-12-05
 depends: T7-005, T6-018
 requires: NFR-TST-04
 est: 90
