@@ -145,6 +145,21 @@ pipeline {
         }
       }
     }
+
+    stage('Frontend CI (optional)') {
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          dir('frontend') {
+            sh '''
+              npm ci
+              npm run lint
+              npm test
+              npm run build
+            '''
+          }
+        }
+      }
+    }
   }
 
   post {
