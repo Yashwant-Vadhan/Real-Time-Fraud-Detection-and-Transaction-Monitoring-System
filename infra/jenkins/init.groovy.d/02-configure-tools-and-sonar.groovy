@@ -26,6 +26,9 @@ if (sonarConfig != null) {
             new TriggersConfig(),
             ''
     )
+    def credField = SonarInstallation.class.getDeclaredField('credentialsId')
+    credField.setAccessible(true)
+    credField.set(sonarInstall, 'sonar-token')
     sonarConfig.setInstallations(sonarInstall)
     sonarConfig.setBuildWrapperEnabled(false)
     sonarConfig.save()
