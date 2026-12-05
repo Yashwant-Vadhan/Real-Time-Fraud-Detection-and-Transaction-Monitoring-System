@@ -3043,10 +3043,12 @@ deliverables:
 ```task
 id: T7-009
 title: Retrieve and run the published artifact
-owner: YW
-support: YV
+owner: YV
+support: YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Verified anonymous Artifactory download returns 401; downloaded fraud-detection-backend-1.0.0-20261205.134624-6.jar with deployer credentials, matched Jenkins #53 SHA-256 (de747282114de76d1eabda19145a2507565cfc560551e1fff5a988a989b4e4da), started via java -jar with env config and verified /actuator/health UP; recorded in docs/evidence/artifactory-artifact-verification.md.
+completed: 2026-12-05
 depends: T7-005
 requires: DR-ART-01
 est: 75
