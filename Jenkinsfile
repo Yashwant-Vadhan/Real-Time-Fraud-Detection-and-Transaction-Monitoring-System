@@ -20,12 +20,16 @@ pipeline {
     stage('Checkout') {
       steps {
         sh '''
+          TARGET_REPO="${REPO_URL:-https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System.git}"
+          TARGET_BRANCH="${BRANCH_NAME:-main}"
           if [ ! -d .git ]; then
             rm -rf ./* ./.[!.]* 2>/dev/null || true
-            GIT_DEFAULT_HASH=sha256 git clone --branch main --single-branch https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System.git .
+            GIT_DEFAULT_HASH=sha256 git clone --branch "${TARGET_BRANCH}" --single-branch "${TARGET_REPO}" .
           else
-            git fetch origin main
-            git reset --hard origin/main
+            git remote set-url origin "${TARGET_REPO}"
+            git fetch origin "${TARGET_BRANCH}"
+            git checkout -B "${TARGET_BRANCH}" FETCH_HEAD
+            git reset --hard FETCH_HEAD
           fi
         '''
       }

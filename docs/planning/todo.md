@@ -3140,6 +3140,7 @@ owner: YV
 support: VK, YW
 priority: P1
 status: COMPLETED
+evidence: Executed full docker compose down + up -d --wait across all 4 profiles (db, sonar, artifactory, jenkins) preserving named volumes. Confirmed all 4 containers recreated with new IDs and reached healthy; verified Jenkins job fraud-detection-pipeline (lastSuccess #14) + all 3 credentials (sonar-token, artifactory-credentials, fraud-test-db), SonarQube project fraud-detection-system + Fraud Detection Gate (OK, 89.6% coverage) + jenkins webhook, and Artifactory fraud-detection-maven-local + deployer access + prior JAR fraud-detection-backend-1.0.0-20261205.151640-1.jar all survived. Re-ran fraud-detection-pipeline Build #16 post-restart (SUCCESS, 213.7s, all 11 stages green, SonarQube QG OK, published fraud-detection-backend-1.0.0-20261205.153237-2.jar). Recorded in docs/evidence/devops-persistence-and-restart.md.
 evidence: Validated full Compose down/up and Jenkins restart persistence: all 4 Postgres DBs, Jenkins job/credentials/history, SonarQube project/gate/webhook, and Artifactory 17 snapshot items survived, and post-restart Jenkins build #64 finished SUCCESS (221.1s); recorded in docs/evidence/devops-persistence-validation.md.
 completed: 2026-12-05
 depends: T7-010
@@ -3159,6 +3160,7 @@ owner: YV
 support: VK, YW
 priority: P2
 status: COMPLETED
+evidence: Installed pinned Node.js v24.13.1 LTS (npm 11.8.0) in infra/jenkins/Dockerfile and added Stage 11 'Frontend CI (optional)' to Jenkinsfile after Stage 10 wrapped in catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') so frontend checks (npm ci, lint, build, test) report status without ever blocking Stages 1-10 or backend JAR publishing (D-21). Verified live on local Jenkins fraud-detection-pipeline Build #14 (SUCCESS, 235.0s): 146 unit + 144 ITs green, all 3 JaCoCo checks met, SonarQube Quality Gate OK (task 9c0b22c3-4fd3-402e-8ed0-93e753cf4a44, coverage 89.6%), published fraud-detection-backend-1.0.0-20261205.151640-1.jar to fraud-detection-maven-local, and Stage 11 ran npm ci + lint + Vite build (1.84s) + Vitest (9 files, 27/27 passed).
 evidence: Added Node.js 22.14.0 to infra/jenkins/Dockerfile and optional Frontend CI stage (npm ci, lint, test, build wrapped in catchError so stages 1-10 are never blocked) to Jenkinsfile; verified Jenkins build #78 finished SUCCESS (all 10 backend stages + 9 frontend test files / 27 tests + vite build).
 completed: 2026-12-05
 depends: T7-005, T6-018
