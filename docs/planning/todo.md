@@ -3119,10 +3119,12 @@ deliverables:
 ```task
 id: T7-015
 title: Phase 7 gate
-owner: YW
-support: YV, SK, VK
+owner: YV
+support: SK, VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Phase 7 gate verified: green 10-stage + Frontend CI build (#78 SUCCESS, 266.3s), Artifactory JAR verified (#53 / T7-009), both failure demonstrations on record (T7-007 & T7-008), hardening (T7-011), persistence (T7-013), and all 3 member walkthroughs (T7-012); recorded in docs/evidence/phase-7-gate.md.
+completed: 2026-12-06
 depends: T7-001, T7-002, T7-003, T7-004, T7-005, T7-006, T7-007, T7-008, T7-009, T7-010, T7-011, T7-012, T6-020
 requires: DR-JEN-01, DR-JEN-02
 est: 45
