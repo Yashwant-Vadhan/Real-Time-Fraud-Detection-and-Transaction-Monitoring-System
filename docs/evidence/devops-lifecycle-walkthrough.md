@@ -1,6 +1,6 @@
 # End-to-End DevOps Lifecycle Walkthrough (`T7-012`)
 
-This document tracks each team member's end-to-end walkthrough across Git branch/PR/review, Jenkins build, SonarQube analysis/Quality Gate, and Artifactory publishing. **`T7-012` remains `IN_PROGRESS` until VK's PR #1 is reviewed/merged and the post-merge `main` build is recorded.**
+This document tracks each team member's end-to-end walkthrough across Git branch/PR/review, Jenkins build, SonarQube analysis/Quality Gate, and Artifactory publishing. VK's PR #1 (`18f5ab0`) and SK's PR #2 (`3dd4d45`) are merged with post-merge `main` builds verified; **`T7-012` remains `IN_PROGRESS` until YV's open PR #3 is merged into `main` so all three rows hold merged PR links.**
 
 ## Summary Status
 
@@ -8,7 +8,7 @@ This document tracks each team member's end-to-end walkthrough across Git branch
 |---|---|---|---|---|---|
 | **Yashwant Vadhan (`YV`)** | Recorded (`main`) | Commits `4f36d03`..`8d8cc72` on `main` | `fraud-detection-pipeline` `#53` (`SUCCESS`) | `Fraud Detection Gate` `OK` (`89.6%`) | `fraud-detection-maven-local/.../fraud-detection-backend-1.0.0-20261205.134624-6.jar` |
 | **Sushil Kumar (`SK`)** | Recorded (`main`) | Branch `docs/T7-012-sk-walkthrough`; commits `d027854`, `c2c2b18`, `17494cb`, `17e051c` | `fraud-detection-pipeline` `#9` (`SUCCESS`, `217s`) | `Fraud Detection Gate` `OK` (`89.4%`, `0` issues) | `fraud-detection-maven-local/.../fraud-detection-backend-1.0.0-20261205.102028-1.jar` |
-| **Vishal Khanna (`VK`)** | PR Open — awaiting teammate review/merge & post-merge `main` build | PR #1: https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System/pull/1 (`docs/T7-012-vk-walkthrough`) | Branch `#18` (`SUCCESS`, `145.5s`); pre-merge `main` `#16` (`SUCCESS`, `213.7s`); post-merge `main`: _pending merge_ | Branch `#18`: skipped (`CD-008`); `main` `#16`: `Fraud Detection Gate` `OK` (`89.6%`, `0` new violations); post-merge: _pending merge_ | Branch `#18`: skipped (`DR-JEN-02`); `main` `#16`: `fraud-detection-maven-local/com/frauddetection/fraud-detection-backend/1.0.0-SNAPSHOT/fraud-detection-backend-1.0.0-20261205.153237-2.jar`; post-merge: _pending merge_ |
+| **Vishal Khanna (`VK`)** | Completed | PR #1: https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System/pull/1 (`docs/T7-012-vk-walkthrough`, merged on `origin/main` by `YV` at `18f5ab0`) | Post-merge `main` `#27` (`SUCCESS`, `223.0 s`, commit `3dd4d45`); pre-merge record: branch `#18` (`SUCCESS`, `145.5 s`), `main` `#16` (`SUCCESS`, `213.7 s`) | Post-merge `main` `#27`: `Fraud Detection Gate` `OK` (`89.6%`, `0` new violations, CE task `0d5e19b4-2092-42a2-9cd6-191a8148581b`); pre-merge record: branch `#18` skipped (`CD-008`), `main` `#16` `OK` (`89.6%`) | Post-merge `main` `#27`: `fraud-detection-maven-local/com/frauddetection/fraud-detection-backend/1.0.0-SNAPSHOT/fraud-detection-backend-1.0.0-20261206.155036-10.jar` (`HEAD 200`, SHA-256 `27033cf8d47246864ef21bf7072d5fc01e0e97a7d786a7e2ec00ac969d77a117`); pre-merge record: branch `#18` skipped (`DR-JEN-02`), `main` `#16` `fraud-detection-backend-1.0.0-20261205.153237-2.jar` |
 
 ---
 
@@ -39,13 +39,17 @@ This document tracks each team member's end-to-end walkthrough across Git branch
 
 ---
 
-## 3. Vishal Khanna (`VK`) — PR Open (Awaiting Teammate Review/Merge & Post-Merge `main` Build)
+## 3. Vishal Khanna (`VK`) — Completed
 
-- **Branch / PR / Review:** Branch `docs/T7-012-vk-walkthrough` (`339465e`, adding [`docs/evidence/vk-devops-walkthrough-note.md`](vk-devops-walkthrough-note.md)) — Pull Request https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System/pull/1 (`OPEN`, awaiting teammate review & merge into `Yashwant-Vadhan:main`).
+- **Branch / PR / Review:** Branch `docs/T7-012-vk-walkthrough` (`339465e`..`9d826cc`, adding [`docs/evidence/vk-devops-walkthrough-note.md`](vk-devops-walkthrough-note.md)) — Pull Request https://github.com/Yashwant-Vadhan/Real-Time-Fraud-Detection-and-Transaction-Monitoring-System/pull/1 reviewed and merged into `origin/main` (`Yashwant-Vadhan:main`) by `YV` at `18f5ab0` (`2026-12-06T15:40:51Z`).
 - **Jenkins Build:**
-  - Branch build: `fraud-detection-pipeline` `#18` (`http://127.0.0.1:8090/job/fraud-detection-pipeline/18/`, **`SUCCESS`**, `145.5 s`) — Stages 1–6, 9, and 11 passed (`146` unit tests, `144` PostgreSQL ITs, all 3 JaCoCo checks met, JAR + `.sha256` packaged, optional Stage 11 Frontend CI `npm ci` + `lint` + Vite build `646 ms` + Vitest `9` files / `27` tests); Stages 7/8/10 skipped on feature branch per `CD-008` / `DR-JEN-02`.
-  - Pre-merge `main` baseline: `fraud-detection-pipeline` `#16` (`SUCCESS`, `213.7 s`, all 11 stages green).
-  - Post-merge `main` build: _Pending PR #1 merge into `origin/main`_.
-- **SonarQube Result:** Project `fraud-detection-system` (`http://localhost:9000/dashboard?id=fraud-detection-system`) — `main` Build `#16` passed `Fraud Detection Gate` **`OK`** (`coverage: 89.6%`, `new_reliability_rating=1`, `new_security_rating=1`, `new_maintainability_rating=1`, `new_violations=0`); post-merge run pending merge.
-- **Artifactory Artifact:** `main` Build `#16` published `fraud-detection-maven-local/com/frauddetection/fraud-detection-backend/1.0.0-SNAPSHOT/fraud-detection-backend-1.0.0-20261205.153237-2.jar` (least-privilege `deployer` credential); post-merge artifact pending merge.
+  - **Post-merge `main` build:** `fraud-detection-pipeline` `#27` (`http://127.0.0.1:8090/job/fraud-detection-pipeline/27/`, **`SUCCESS`**, `223.0 s` / `222,965 ms`, built `origin/main` commit `3dd4d45` containing merged PR #1 `18f5ab0` and PR #2 `3dd4d45`) — all 11 stages green (`146` Surefire unit tests, `144` PostgreSQL Failsafe ITs, all 3 JaCoCo checks met, SonarQube analysis + Quality Gate `OK`, JAR + `.sha256` packaged and published to Artifactory, optional Stage 11 Frontend CI `npm ci` + `npm run lint` + Vitest `9` files / `27` tests + Vite build `690 ms`).
+  - **Pre-merge record — branch build:** `fraud-detection-pipeline` `#18` (`http://127.0.0.1:8090/job/fraud-detection-pipeline/18/`, **`SUCCESS`**, `145.5 s`) — Stages 1–6, 9, and 11 passed (`146` unit tests, `144` PostgreSQL ITs, all 3 JaCoCo checks met, JAR + `.sha256` packaged, optional Stage 11 Frontend CI `npm ci` + `lint` + Vite build `646 ms` + Vitest `9` files / `27` tests); Stages 7/8/10 skipped on feature branch per `CD-008` / `DR-JEN-02`.
+  - **Pre-merge record — `main` baseline:** `fraud-detection-pipeline` `#16` (`SUCCESS`, `213.7 s`, all 11 stages green).
+- **SonarQube Result:**
+  - **Post-merge `main` (`#27`):** Project `fraud-detection-system` (`http://localhost:9000/dashboard?id=fraud-detection-system`, CE task `0d5e19b4-2092-42a2-9cd6-191a8148581b`) passed `Fraud Detection Gate` **`OK`** (`coverage: 89.6%`, `new_reliability_rating=1`, `new_security_rating=1`, `new_maintainability_rating=1`, `new_violations=0`).
+  - **Pre-merge record (`#16`):** `Fraud Detection Gate` **`OK`** (`coverage: 89.6%`, `new_reliability_rating=1`, `new_security_rating=1`, `new_maintainability_rating=1`, `new_violations=0`).
+- **Artifactory Artifact:**
+  - **Post-merge `main` (`#27`):** `fraud-detection-maven-local/com/frauddetection/fraud-detection-backend/1.0.0-SNAPSHOT/fraud-detection-backend-1.0.0-20261206.155036-10.jar` (`HEAD HTTP 200`, `61,845,140` bytes, SHA-256 `27033cf8d47246864ef21bf7072d5fc01e0e97a7d786a7e2ec00ac969d77a117` verified matching Jenkins `#27` archived `.sha256`; deployed via least-privilege `deployer` credential).
+  - **Pre-merge record (`#16`):** `fraud-detection-maven-local/com/frauddetection/fraud-detection-backend/1.0.0-SNAPSHOT/fraud-detection-backend-1.0.0-20261205.153237-2.jar` (retained untouched).
 - **Observations:** Recorded in full across all 11 stages in [`docs/evidence/vk-devops-walkthrough-note.md`](vk-devops-walkthrough-note.md).
