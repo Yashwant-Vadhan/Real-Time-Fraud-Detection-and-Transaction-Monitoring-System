@@ -155,12 +155,10 @@ pipeline {
         catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
           dir('frontend') {
             sh '''
-              node -v
-              npm -v
               npm ci
               npm run lint
-              npm run build
               npm test
+              npm run build
             '''
           }
         }
