@@ -3282,8 +3282,9 @@ title: Finalize README with real status
 owner: YV
 support: VK, SK
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks; reassigned SK->YV: Reassigned to YV per user request
+status: COMPLETED
+evidence: Finalized README.md with real implemented status, T8-010 verified setup instructions, root next_task.py commands, linked customer/admin screenshots and DevOps/test/JMeter evidence, and CD-016 NO-GO deployment note.
+completed: 2026-12-15
 depends: T8-001, T8-002, T8-003, T8-004, T8-010
 requires: DOC-02
 est: 120
