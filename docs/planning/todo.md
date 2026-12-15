@@ -3222,10 +3222,12 @@ deliverables:
 ```task
 id: T8-003
 title: DevOps evidence capture
-owner: YW
-support: SK
+owner: YV
+support: SK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Captured live Jenkins #80 11-stage console markers (SUCCESS, 235.9s), SonarQube Fraud Detection Gate (OK, 89.6% coverage, 0 bugs, 0 code smells), Artifactory fraud-detection-maven-local latest snapshot (1.0.0-20261205.154618-12), and links to T7-007/T7-008 failure demos with zero secrets in docs/evidence/devops-evidence-capture.md.
+completed: 2026-12-15
 depends: T7-015
 requires: DOC-04, DR-JEN-01, DR-SNR-02, DR-ART-01
 est: 75
@@ -3275,11 +3277,11 @@ deliverables:
 ```task
 id: T8-005
 title: Finalize README with real status
-owner: SK
-support: VK
+owner: YV
+support: VK, SK
 priority: P0
 status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+note: out of scope: not needed for YW/VK tasks; reassigned SK->YV: Reassigned to YV per user request
 depends: T8-001, T8-002, T8-003, T8-004, T8-010
 requires: DOC-02
 est: 120
