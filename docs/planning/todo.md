@@ -3359,8 +3359,9 @@ title: Bring planning documents to final state
 owner: YV
 support: SK
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: next_task.py validate passes (174 tasks, 93 reqs, 0 errors, 0 warnings); Change and Decision Log CD-001..CD-017 all APPROVED; PRD, DESIGN, TECH_RULES, README, and todo.md verified in final state
+completed: 2026-12-15
 depends: T6-020, T7-015
 requires: DOC-01, NFR-MNT-02
 est: 90
