@@ -3416,8 +3416,9 @@ title: Phase 8 gate
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Phase 8 gate passed: all P0 tasks COMPLETED, zero unsatisfied P0 requirements, docs/evidence/phase-8-gate.md written
+completed: 2026-12-15
 depends: T8-001, T8-002, T8-003, T8-004, T8-005, T8-006, T8-007, T8-008, T8-010, T8-011, T8-012, T8-013
 requires: DOC-01, DOC-02, DOC-03, DOC-04
 est: 30
