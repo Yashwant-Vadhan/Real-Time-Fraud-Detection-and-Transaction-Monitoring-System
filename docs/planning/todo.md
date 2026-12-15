@@ -3436,8 +3436,9 @@ title: Demonstration script and rehearsal
 owner: YV
 support: SK, VK, YW
 priority: P1
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: docs/report/04-demonstration-script.md written with timed 12-min walkthrough, speaker assignments, and rehearsal log
+completed: 2026-12-15
 depends: T8-012
 requires: DOC-03
 est: 90
