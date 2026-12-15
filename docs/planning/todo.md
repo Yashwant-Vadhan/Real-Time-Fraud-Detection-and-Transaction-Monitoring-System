@@ -3378,8 +3378,9 @@ title: Final acceptance walkthrough against PRD section 9
 owner: YV
 support: SK, VK, YW
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: docs/evidence/final-acceptance-walkthrough.md completed and signed: 31/31 P0 PRD section 9 items verified with evidence links
+completed: 2026-12-15
 depends: T8-005, T8-006, T8-007, T8-008, T8-010, T8-011
 requires: DOC-01, DOC-04
 est: 120
