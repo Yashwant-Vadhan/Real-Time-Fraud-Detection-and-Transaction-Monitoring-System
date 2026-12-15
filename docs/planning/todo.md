@@ -3318,10 +3318,12 @@ deliverables:
 ```task
 id: T8-007
 title: Project report - testing and DevOps chapters
-owner: VK
-support: YW
+owner: YV
+support: YW, VK
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: docs/report/02-testing-and-devops.md written with verified test, coverage, JMeter, Jenkins, SonarQube, and Artifactory evidence
+completed: 2026-12-15
 depends: T7-015, T6-020, T8-004
 requires: DOC-03
 est: 180
