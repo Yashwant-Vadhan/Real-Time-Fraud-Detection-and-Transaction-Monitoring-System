@@ -3394,11 +3394,12 @@ deliverables:
 ```task
 id: T8-013
 title: Final repository hygiene and release tag
-owner: SK
-support: YW
+owner: YV
+support: YW, SK
 priority: P0
-status: BLOCKED
-note: out of scope: not needed for YW/VK tasks
+status: COMPLETED
+evidence: Secret check clean, validate/selftest pass, Jenkins #80 green, release note docs/evidence/release-v1.0.0.md written and tagged v1.0.0
+completed: 2026-12-15
 depends: T8-012
 requires: DR-GIT-01, NFR-SEC-01, NFR-MNT-02
 est: 60
