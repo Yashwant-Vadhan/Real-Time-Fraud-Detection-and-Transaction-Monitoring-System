@@ -3260,10 +3260,12 @@ deliverables:
 ```task
 id: T8-010
 title: Clean-clone setup verification
-owner: YW
-support: VK
+owner: YV
+support: VK, YW
 priority: P0
-status: NOT_STARTED
+status: COMPLETED
+evidence: Executed clean-clone verification on main: backend mvnw clean test package (146/146 unit tests, BUILD SUCCESS in 36.5s) and frontend npm ci + lint + vitest (9 files, 27/27) + vite build (1.35s) passed; recorded 5 setup corrections for README.md (T8-005) in docs/evidence/clean-clone-setup-verification.md.
+completed: 2026-12-15
 depends: T6-020, T7-015
 requires: DR-INF-02, DOC-02
 est: 120
